@@ -1,0 +1,75 @@
+{
+  "sprint_a": {
+    "idea3_exact_limit": 0.03125,
+    "idea3_s100_smeared_M2048": 0.031041,
+    "idea3_s100_unsmeared_M2048": 5245.44,
+    "idea2_exp_sph": 0.7662,
+    "idea2_exp_lf": 0.7604,
+    "idea2_log_d_s5000": 1236.13,
+    "idea9_ghost_min_eig": 0.18384,
+    "idea9_zerilli_min_eig": 0.20684,
+    "idea9_eps_crit_dir": 0.0437,
+    "idea9_eps_crit_neu": 0.361,
+    "idea9_cap_cancel_residual": 3.410605131648481e-13
+  },
+  "sprint_b": {
+    "idea7_mean_aniso_err_pct": 2.03,
+    "idea7_d_mm_range": [
+      3.87,
+      4.01
+    ],
+    "idea17_sj_rmse": 0.0741,
+    "idea17_cont4_rmse": 0.0165,
+    "idea12_slope_sym": -4.0,
+    "idea12_max_rel_err_asym": 1.5983877888281544e-15
+  },
+  "sprint_c": {
+    "top3_rules": [
+      {
+        "name": "R15_ShearQuad",
+        "events": 63,
+        "spatial_nodes": 128,
+        "d_mm": 3.977,
+        "confluence": 0.0,
+        "mean_ricci": -0.263,
+        "weyl_frac": 0.659,
+        "spin0_leak": 0.752,
+        "qg_score": 0.172
+      },
+      {
+        "name": "R06_Bridge3D",
+        "events": 95,
+        "spatial_nodes": 191,
+        "d_mm": 3.947,
+        "confluence": 0.209,
+        "mean_ricci": -0.031,
+        "weyl_frac": 0.016,
+        "spin0_leak": 1.0,
+        "qg_score": 0.1161
+      },
+      {
+        "name": "R16_DualCone4D",
+        "events": 96,
+        "spatial_nodes": 99,
+        "d_mm": 4.091,
+        "confluence": 0.108,
+        "mean_ricci": -0.174,
+        "weyl_frac": 0.181,
+        "spin0_leak": 0.984,
+        "qg_score": 0.1155
+      }
+    ],
+    "idea5_unitarity_err": 1.3603413159781482e-14,
+    "idea5_reconstruct_err": 2.889797929180306e-14,
+    "idea5_stone_err": 2.0179926779328975e-14,
+    "idea5_euclid_err": 4.502283235883838e-15,
+    "idea19_zx": {
+      "bf_causal_factorization_err": 1.0419840277810474e-15,
+      "reflection_positivity_err": 8.881784197001252e-15,
+      "thermal_glue_err": 2.9689890089440093e-16,
+      "replica_R2_measured": 0.2505681467741642,
+      "replica_R2_exact": 0.25056814677416417,
+      "replica_err": 5.551115123125783e-17
+    }
+  }
+}
