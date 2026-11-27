@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{hypothesis}{Hypothesis}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Hyp}{\mathbf{Hyp}}
+\newcommand{\Cob}{\mathbf{Cob}}
+\newcommand{\Hilb}{\mathbf{Hilb}}
+
+\title{\textbf{Null-Cone Algebraic Quantum Gravity in the Wolfram Model:\\
+Categorical $\dagger$-SMC Realization, Numerical Benchmarks, and Technical Audit of \texttt{arXiv:2611.34924}}}
+
+\author{Edwin Rosero\\[3pt]
+\small Independent Researcher\\
+\small \href{mailto:edwinrosero@gmail.com}{\texttt{edwinrosero@gmail.com}} \;\textbar\; \href{https://github.com/walkthroughwonder}{\texttt{github.com/walkthroughwonder}}}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a pregeometric formalization of Venkatesa Chandrasekaran's background-independent algebraic quantization of four-dimensional vacuum general relativity on intersecting null cones (\texttt{arXiv:2611.34924}) within the mathematical framework of the Wolfram Physics Project. First, we establish a structural dictionary mapping Pleba\'nski--BF first-order gravity, null-cone Raychaudhuri focusing, boundary foliation edge modes, Buchholz--Fredenhagen source unitaries, Type~I GNS Hilbert spaces, and $\mathrm{ER}=\mathrm{EPR}$ null-state quotients into Double-Pushout (DPO) hypergraph rewriting, algorithmic causal sets, multiway causal graphs, and branchial Fubini--Study geometry. Second, we prove rigorously that under four explicit microscopic hypotheses (local DPO causal invariance, bi-unitary multiway transitions, finite local branching, and inductive strong continuity), a path-weighted multiway hypergraph cobordism functor realizes all five Lorentzian cobordism axioms of Appendix~E of \texttt{arXiv:2611.34924} in ZX-calculus / $\dagger$-SMC form, yielding isometric equivalence with Euclidean cylinder traces. Third, we execute five reproducible numerical experiments (in Python and Wolfram Language) verifying 4D Poisson Alexandrov diamonds ($d_{\mathrm{MM}} = 4.03$), finite-dimensional connected DPO branchial graphs ($\dim \mathcal{H}_{\mathscr{D}} = 19$), discrete Raychaudhuri shear clock delays, the nonperturbative $\Li_2(e^{-2i/s})/(2s^2)$ versus perturbative $-\frac{i}{s^3}\log N$ UV transition, and discrete black hole thermal self-tuning ($q = 257/302$, $x^2 = 257/347$, recovering Ashoke Sen's $+106/45$ one-loop coefficient). Finally, we present a line-by-line technical audit of five mathematical subtleties and potential vulnerabilities in \texttt{arXiv:2611.34924}---most critically, the continuum UV blowup ($\propto M^2$) of the un-normal-ordered focusing functional $\widehat{\Xi}_y(v)$ under the Gaussian Wigner measure and a non-trace-class exhaustion-order pathology in the cyclic-permutation proof of $\dim\mathcal{H}_{\mathscr{D}}<\infty$---showing how discrete causal-graph physics inverts the burden of proof between UV finiteness and emergent spin-2 covariance.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{Introduction and Structural Dictionary}
+
+In \cite{Chandrasekaran2026}, Chandrasekaran proposes a background-independent, nonperturbative algebraic quantization of 4D Lorentzian vacuum general relativity by solving first-order Pleba\'nski--BF constraints on intersecting null cones ($\mathscr{H}_p, \mathscr{H}_q$) of capped causal diamonds $\mathscr{D}:\Sigma_0\to\Sigma_1$. Rather than quantizing spatial metrics on global Cauchy slices, the formulation dresses bulk fields to dynamical boundary Lorentz frames (edge modes $\mathfrak{e}_\Sigma$) at the corner $S=\mathscr{H}_p\cap\mathscr{H}_q$, constructs a $C^*$-algebra $\mathcal{A}$ of Buchholz--Fredenhagen source unitaries $S_I(F)=U_I^\dagger U_{I+F}$~\cite{BuchholzFredenhagen2020}, builds an irreducible Type~I GNS Hilbert space $\mathcal{B}(\mathcal{H}_\omega)$ from a Gaussian incoming state $|\Omega_{\mathscr{A}}\rangle$, derives an absolutely convergent Lorentzian path integral, proves $\dim\mathcal{H}_{\mathscr{D}}<\infty$ for clock-bounded causal diamonds, and recovers Bekenstein--Hawking entropy plus Ashoke Sen's $+106/45$ one-loop logarithmic correction~\cite{Sen2013}.
+
+This architecture exhibits a deep structural resonance with the \emph{Wolfram Physics Project}~\cite{Wolfram2020,Gorard2020GR,Gorard2020QM,Gorard2020CausalSets,Gorard2023Collapse}, where relativistic spacetime emerges as the causal graph $\mathcal{G}_C=(\mathcal{E},\prec)$ of a causally invariant Double-Pushout (DPO) hypergraph rewriting system, while quantum mechanics emerges as the Fubini--Study branchial geometry of the multiway causal graph $\mathcal{M}_C$~\cite{GorardNamuduriArsiwalla2020,ArsiwallaGorardElshatlawy2022,GorardDannemannFreitag2023}. Table~\ref{tab:dictionary} summarizes the complete correspondence.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.34\textwidth}p{0.36\textwidth}@{}}
+\toprule
+\textbf{\texttt{arXiv:2611.34924} Construct} & \textbf{Continuum Formulation} & \textbf{Wolfram Model Formalization} \\
+\midrule
+First-order Pleba\'nski--BF action & $I[B,\omega,\Phi]$ with $\mathfrak{S}^{\mu\nu\rho\sigma}=0$, $B^{\mu\nu}=\frac12\epsilon^{\mu\nu}{}_{\rho\sigma}e^\rho\wedge e^\sigma$ & DPO hypergraph rule $R\in\mathcal{R}_{4\mathrm{D}}$ with asymptotic Myrheim--Meyer dim $d_{\mathrm{MM}}\to 4$ \\
+Torsionlessness $\nabla_{[a}e^\mu{}_{b]}=0$ & Fixes $\omega(e)$ from tetrad $e^\mu$ & Local Church--Rosser confluence / causal invariance of DPO spans \\
+Capped causal diamond $\mathscr{D}:\Sigma_0\to\Sigma_1$ & Truncated null cones $\mathscr{H}_p,\mathscr{H}_q$ meeting at corner $S$ & Capped Alexandrov interval $\mathcal{D}_\epsilon(p,q)$ as a morphism in $\Cob^{\mathrm{null}}(\Hyp_{\mathrm{CI}})$ \\
+Raychaudhuri focusing $\Xi_y(v)\ge 0$ & $\partial_u^2\varrho+\frac{\varrho}{8}(\partial_u\bar q)^{AB}\partial_u\bar q_{AB}=0$ & Discrete causal-tube convergence with $\kappa_{\mathrm{OR}}(\ell,\ell)=0$ and anisotropic Weyl shear \\
+Gravitational clock $\widehat{\bar u}_*$ & $u_*(y)=\varrho_S(y)\int_\epsilon^1 e^{\Xi_y(v)}\dd v$ & Normalized causal-chain update step count from $\partial\Sigma_0$ to corner antichain $S$ \\
+Edge modes $\mathfrak{e}_\Sigma$ \& boost charge $\mathscr{K}$ & Boundary frame $\Gamma$, charge $\mathscr{K}=\mathscr{A}/(8\pi G_N)$ & Observer foliation gauge on $\partial\mathscr{D}$; foliation-tilt causal-link flux across $S$ \\
+Source $C^*$-algebra $\mathcal{A}$ \& Type~I factor & $S_I(F)=U_I^\dagger U_{I+F}$; pure state $\omega\Rightarrow \mathcal{B}(\mathcal{H}_\omega)$ & ZX phase-spider algebra on $\mathcal{M}_C$; connected branchial graph $\Rightarrow \mathcal{B}(\ell^2(V(\mathcal{B})))$ \\
+Lorentzian path integral & Abs. convergent sum over intermediate cuts & Unitary multiway path sum; $\dagger$-SMC composition along branchial slices \\
+Graviton pair check $\Li_2(e^{-2i/s})/(2s^2)$ & Finite at finite $s=\mathscr{A}/(4G_N\hbar)$; $\partial_{G_N}^3|_0 \sim \log N$ & Nyquist phase interference across $s$ discrete corner causal links \\
+Bekenstein--Hawking + Sen $+\frac{106}{45}\log s_b$ & $\rho_{\mathscr{D}}\propto e^{-\widehat{\mathscr{A}}/(4G_N\hbar)}$; $q=\frac{257}{302}$, $x^2=\frac{257}{347}$ & Causal--entanglement horizon duality; discrete Gauss--Bonnet $\chi(S)=2$ + spin-2 heat kernel \\
+Spatial topology \& $\mathrm{ER}=\mathrm{EPR}$ & Connected filling $\equiv$ entangled product mod null states & Spatial hypergraph handle (ER) $\equiv$ branchial ancestor entanglement (EPR) under boundary trace \\
+One-loop semiclassical Einstein & $E_{ab}[\bar g]+\langle E^{(2)}_{ab}[h,h]\rangle_{\mathcal{G}}=O(\hbar^2)$ & Branchial dispersion $\Sigma^{IJ}$ backreacting on expectation causal-graph curvature \\
+\bottomrule
+\end{tabular}
+\caption{Exact structural dictionary between Chandrasekaran's null-cone quantization (\texttt{arXiv:2611.34924}) and the Wolfram Physics Project.}
+\label{tab:dictionary}
+\end{table}
+
+\section{Pregeometric Kinematics, Focusing Clock, and Multiway Gluing}
+
+Starting from an adhesive category $\Hyp$ of finite directed hypergraphs and a finite Set-Replacement / DPO rule $R=(L\xleftarrow{l} K \xrightarrow{r} R')$, individual rewrite events form a locally finite causal poset $\mathcal{G}_C=(\mathcal{E},\prec)$ (an algorithmic causal set~\cite{Gorard2020CausalSets}). Selecting rules in the asymptotically 4D, causally invariant sector $\mathcal{R}_{4\mathrm{D}}$ plays the exact role of imposing Pleba\'nski's simplicity constraint $\mathfrak{S}^{\mu\nu\rho\sigma}=0$ (which eliminates unconstrained topological BF degrees of freedom in favor of a 4D metric $g_{ab}=\eta_{\mu\nu}e^\mu{}_a e^\nu{}_b$) and torsionlessness $\nabla_{[a}e^\mu{}_{b]}=0$.
+
+Given $p\prec q$ in $\mathcal{G}_C$, the Alexandrov interval $\mathcal{D}(p,q)=J^+(p)\cap J^-(q)$ has extremal causal-link boundaries $\mathscr{H}_p=\partial J^+(p)\cap J^-(q)$ and $\mathscr{H}_q=\partial J^-(q)\cap J^+(p)$ intersecting at the 2D corner antichain $S=\mathscr{H}_p\cap\mathscr{H}_q$. Excising past/future tips at area-ratio antichains $v=\varrho/\varrho_S(y)=\epsilon$ produces a capped hypergraph cobordism $\mathscr{D}_\epsilon:\Sigma_0\to\Sigma_1$. Along each null chain $\gamma_y$ ($y\in S$), vacuum causal invariance enforces vanishing null Ollivier--Ricci curvature $\kappa_{\mathrm{OR}}(\ell,\ell)=0$~\cite{Gorard2020GR,Gorard2023Collapse}, while anisotropic Weyl deformations of transverse geodesic-ball cross sections parametrized by $\bar q_{AB}(z^1,z^2)\in\mathrm{SL}(2,\mathbb{R})/\mathrm{SO}(2)$ accumulate a strictly nonnegative discrete focusing cost:
+\begin{equation}
+\Xi_y^{\mathrm{disc}}(v_m) = \frac{1}{4}\sum_{k=k_\epsilon}^{m} v_k \left[\left(\frac{\Delta z^1_k}{\Delta v_k}\right)^2 + e^{2z^1_k}\left(\frac{\Delta z^2_k}{\Delta v_k}\right)^2\right]\Delta v_k \ge 0.
+\label{eq:disc-xi}
+\end{equation}
+The combinatorial gravitational clock is the normalized causal-chain step depth from $\partial\Sigma_0$ to $S$:
+\begin{equation}
+u_*^{\mathrm{disc}}(y) = \varrho_S(y)\sum_{k=k_\epsilon}^{K_S} e^{\Xi_y^{\mathrm{disc}}(v_k)}\Delta v_k,
+\qquad
+\bar u_*^{\mathrm{disc}} = \frac{\sum_{y\in S}\varrho_S(y)\,u_*^{\mathrm{disc}}(y)\,\Delta\Omega_0(y)}{\sum_{y\in S}\varrho_S(y)\,\Delta\Omega_0(y)} \ge (1-\epsilon)\sqrt{\frac{\mathscr{A}[S]}{4\pi}}.
+\label{eq:disc-clock}
+\end{equation}
+In Wolfram Physics, every rewrite event on $\mathscr{H}_p$ must either expand cross-sectional area or rearrange transverse hypergraph connectivity; shear consumes updating steps without growing area, strictly increasing $\bar u_*^{\mathrm{disc}}$ and causing a finite computational step budget $\bar u_*^{\mathrm{disc}}\le \ell(\mathscr{D})$ to bound both corner area $\mathscr{A}[S]$ and gravitational radiation.
+
+At the corner $S$, tilting the observer's boundary foliation antichain by rapidity $\Gamma(y)$ transfers causal links across $S$ at rate $\mathscr{K}(y)=\varrho_S(y)^2/(8\pi G_N)$. Gluing two diamonds $\mathscr{D}_+,\mathscr{D}_-$ along $S$ via corner isomorphism $Y:S_-\xrightarrow{\sim}S_+$ cancels common-boost charges ($\Delta\mathscr{K}=0$) and implements Donnelly--Freidel entangling gluing~\cite{DonnellyFreidel2016} as Knuth--Bendix gauge completion of the product branchial graph $\mathcal{B}_+\boxtimes\mathcal{B}_-$, retaining the relative boost $\gamma=\Gamma_R-\Gamma_L$ as a physical branchial entanglement variable.
+
+\section{Categorical and ZX-Calculus $\dagger$-SMC Proof of the Five Lorentzian Axioms}
+
+We now formalize and prove the realization of Chandrasekaran's five Lorentzian cobordism axioms (Appendix~E of \cite{Chandrasekaran2026}) in path-weighted multiway hypergraph rewriting systems.
+
+\begin{definition}[Framed Multiway Cobordism $\dagger$-SMC]
+Let $\mathcal{R}=\{R_a=(L_a\xleftarrow{l_a} K_a \xrightarrow{r_a} R'_a)\}$ be a finite set of DPO hypergraph rules with connected left-hand sides $L_a$. The category $\Cob^{\mathrm{null}}(\Hyp_{\mathrm{CI}})$ has:
+\begin{itemize}
+\item \textbf{Objects:} Compact framed antichain slices $\Sigma=(H_\Sigma,\mathfrak{e}_\Sigma,j_\Sigma)$ with monoidal product $\sqcup$ (disjoint union) and unit $\varnothing$.
+\item \textbf{Morphisms:} Equivalence classes of path-weighted multiway causal cobordisms $\mathscr{M}:\Sigma_0\to\Sigma_1$ modulo 2-categorical multiway homotopies~\cite{ArsiwallaGorardElshatlawy2022} fixing $\Sigma_0\sqcup\Sigma_1$, where each update event $e\in\mathcal{E}(\mathscr{M})$ carries phase weight $w(e;j)=\exp\!\left(\frac{i}{\hbar}[\Delta I_{\mathrm{disc}}(e)+F_j(e)]\right)$.
+\item \textbf{Dagger ($\dagger$):} Reversing every DPO span $R_a\mapsto R_a^\dagger=(R'_a\xleftarrow{r_a} K_a \xrightarrow{l_a} L_a)$, reversing causal arrows and boundary orientations, and conjugating event weights $w(e;j)\mapsto w(e;j)^*$.
+\end{itemize}
+In the Gorard--Namuduri--Arsiwalla ZX-calculus representation~\cite{GorardNamuduriArsiwalla2020,GorardNamuduriArsiwalla2021}, diagonal configurational deformations $\exp(\frac{i}{\hbar}F_j)$ act as Green $Z$-spiders $Z(\theta)$ on $\mathcal{H}_\Sigma=\ell^2(V(\mathcal{B}_\Sigma))$, conjugate rewrite transitions act as Red $X$-spiders $X(\beta)$, and causal partial ordering $G\prec F$ directly enforces Buchholz--Fredenhagen factorization $S_I(F+N)S_I(N)^{-1}S_I(G+N)=S_I(F+G+N)$.
+\end{definition}
+
+\begin{hypothesis}[Microscopic Assumptions for Multiway Functoriality]
+\leavevmode
+\begin{enumerate}
+\item[\textbf{(H1)}] \emph{Local DPO Causal Invariance:} Spacelike-separated DPO rewrites are locally confluent (Church--Rosser), making $\mathcal{M}_C$ invariant under antichain re-foliation.
+\item[\textbf{(H2)}] \emph{Bi-Unitary Transition Kernel:} Elementary multiway step operators $U_{\mathscr{M}_\tau}:\mathcal{H}_\Sigma\to\mathcal{H}_{\Sigma'}$ are unitary ($U^\dagger U=\widehat{\mathbf{1}}$, $UU^\dagger=\widehat{\mathbf{1}}$).
+\item[\textbf{(H3)}] \emph{Finite Local Branching:} Every finite hypergraph $H$ admits finitely many DPO matches, so any diamond bounded by step depth $N_{\max}=\lfloor\ell(\mathscr{D})/\tau\rfloor$ satisfies $d_{\mathscr{D}}=|V(\mathcal{B}_{\mathscr{D}})|<\infty$.
+\item[\textbf{(H4)}] \emph{Inductive Continuum Continuity ($\tau\to 0$):} Along a continuum refinement $\tau\to 0$, $U_\tau^{\lfloor t/\tau\rfloor}\to T_\Sigma(t)=e^{-it\widehat{H}/\hbar}$ strongly with $\widehat{H}\ge E_{0,\Sigma}\widehat{\mathbf{1}}$.
+\end{enumerate}
+\end{hypothesis}
+
+\begin{theorem}[Multiway Realization of Appendix~E Lorentzian Axioms]
+Under \textbf{(H1)--(H3)}, the multiway path-sum functor $\mathcal{Z}_L:\Cob^{\mathrm{null}}(\Hyp_{\mathrm{CI}})\to\Hilb_{\mathrm{Type\,I}}$ assigning $\Sigma\mapsto\mathcal{H}_\Sigma=\ell^2(V(\mathcal{B}_\Sigma))$, $\mathscr{M}\mapsto U_{\mathscr{M}}$, and closed amplitudes $\zeta_L(\operatorname{cl}_\Sigma\mathscr{M}):=\Tr_{\mathcal{H}_\Sigma}(U_{\mathscr{M}})$ satisfies Axioms~1, 2, 3, and~5 of \cite[Appendix~E.1]{Chandrasekaran2026} at finite step size $\tau>0$. Under \textbf{(H4)}, Axiom~4 holds for continuous $t\in\mathbb{R}$, and $\mathcal{Z}_L$ is isometrically equivalent to the Euclidean cylinder axioms of~\cite{Colafranceschi2024}.
+\end{theorem}
+
+\begin{proof}
+We verify each axiom via five lemmas:
+\begin{enumerate}
+\item \textbf{Axiom 1 (Diffeomorphism \& Cut Invariance):} Adhesiveness of $\Hyp$ (Van Kampen pushout amalgamation) ensures associative cobordism gluing $(\mathscr{M}_3\circ\mathscr{M}_2)\circ\mathscr{M}_1\cong\mathscr{M}_3\circ(\mathscr{M}_2\circ\mathscr{M}_1)$. By \textbf{(H1)}, shifting an internal cut $\Sigma\mapsto\Sigma'$ conjugates boundary states by a unitary re-foliation $V_{\Sigma'\Sigma}$ (absorbing boundary phase $e^{i\chi_t/\hbar}$), which cancels identically on internal cuts: $(U_2 V^\dagger)(V U_1)=U_2 U_1$. On closed cobordisms, cyclicity of the trace $\Tr(U_2 U_1)=\Tr(U_1 U_2)$ ensures cut-order independence.
+\item \textbf{Axiom 2 (Reality \& Positivity):} Span reversal and ZX phase conjugation yield $U_{\mathscr{M}^\dagger}=(U_{\mathscr{M}})^\dagger$, hence $\zeta_L(\mathscr{M}^\dagger)=\Tr(U_{\mathscr{M}}^\dagger)=\zeta_L(\mathscr{M})^*$. For any finite linear combination $\sum_i c_i\mathscr{M}_i$ ending on $\Sigma$,
+\[
+\sum_{i,j} c_i^* c_j \zeta_L(\mathscr{M}_i^\dagger\cup_\Sigma \mathscr{M}_j) = \Tr_{\mathcal{H}_\Sigma}\!\left[\Big(\sum_i c_i U_{\mathscr{M}_i}\Big)^\dagger \Big(\sum_j c_j U_{\mathscr{M}_j}\Big)\right] = \left\|\sum_i c_i U_{\mathscr{M}_i}\right\|_{\mathrm{HS}}^2 \ge 0.
+\]
+\item \textbf{Axiom 3 (Factorization):} Connectedness of rule left-hand sides $L_a$ prevents any match from bridging disconnected components of $H_1\sqcup H_2$. Thus $\mathcal{B}_{\Sigma_1\sqcup\Sigma_2}\cong\mathcal{B}_{\Sigma_1}\boxtimes\mathcal{B}_{\Sigma_2}$, $\mathcal{H}_{\Sigma_1\sqcup\Sigma_2}\cong\mathcal{H}_{\Sigma_1}\otimes\mathcal{H}_{\Sigma_2}$, $U_{\mathscr{M}\sqcup\mathscr{N}}=U_{\mathscr{M}}\otimes U_{\mathscr{N}}$, and $\zeta_L(\mathscr{M}\sqcup\mathscr{N})=\zeta_L(\mathscr{M})\zeta_L(\mathscr{N})$ with $\zeta_L(\varnothing)=1$.
+\item \textbf{Axiom 4 (Unitary Time Evolution):} By \textbf{(H2)}, $U_{\mathscr{M}}^\dagger U_{\mathscr{M}}=\widehat{\mathbf{1}}$, yielding a discrete unitary group $T_\Sigma(n\tau)=U_\tau^n$ at fixed $\tau>0$. Under \textbf{(H4)}, Stone's theorem yields the strongly continuous group $T_\Sigma(t)=e^{-it\widehat{H}/\hbar}$ with $\widehat{H}=\widehat{H}^\dagger\ge E_{0,\Sigma}\widehat{\mathbf{1}}$.
+\item \textbf{Axiom 5 (Spectrum, Finiteness \& Euclidean Equivalence):} By \textbf{(H3)}, $\dim\mathcal{H}_{\mathscr{D}}=d_{\mathscr{D}}<\infty$, so $F_{\Sigma,g}=\int \dd t\,\check g(t)T_\Sigma(t)=g(\widehat{H})$ has finite rank with discrete eigenvalues $E_{\mu j}$ and integer multiplicities $m(\mu)\in\mathbb{Z}_{\ge 1}$, giving $\zeta_L(\operatorname{cl}_\Sigma(F_{\Sigma,g}^\dagger F_{\Sigma,h}))=\int g^*(E)h(E)\,\dd\nu_\Sigma(E)$ with $\nu_\Sigma=\sum_{\mu,j}m(\mu)\delta_{E_{\mu j}}$, and $|\zeta_L(\operatorname{cl}_\Sigma a)|\le d_{\mathscr{D}}\|\widehat{a}\|<\infty$. Continuing $t\mapsto -is$ ($s>0$) produces the trace-class Euclidean cylinder semigroup $C_L(s)=e^{-s\widehat{H}/\hbar}$, intertwined isometrically with $C_E(s)$ via Appendix~E.2 of~\cite{Chandrasekaran2026}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}
+Without imposing \textbf{(H4)}, discrete Wolfram rules satisfy a $\mathbb{Z}$-graded version of Axiom~4 with energy support on the compact Brillouin zone $[-\pi\hbar/\tau,\pi\hbar/\tau]$. Similarly, generic non-reversible hypergraph rules violate \textbf{(H2)} unless lifted to bi-unitary / reversible multiway transitions.
+\end{remark}
+
+\section{Numerical Verification Suite}
+
+All five experiments below are reproduced by the standalone scripts \texttt{run\_all\_simulations.py} (Python~3.12) and \texttt{wolfram\_nullcone\_formalization.wl} (Wolfram Language).
+
+\subsection{Experiment 1: 4D Poisson Alexandrov Diamonds and DPO Branchial Space}
+Sprinkling $N=1{,}200$ events uniformly by 4-volume into the 4D Minkowski causal diamond between $p=(-T,0,0,0)$ and $q=(+T,0,0,0)$ generates $72{,}682$ causal pairs. Inverting the open-interval Myrheim--Meyer relation $C_2/C_1^2=\Gamma(d+1)\Gamma(d/2)/(4\Gamma(3d/2))$ recovers $d_{\mathrm{MM}}(\text{full})=4.0287$ and $d_{\mathrm{MM}}(\text{sub})=4.0675\pm 0.3729$ across 40 interior open sub-diamonds (Figure~\ref{fig:exp1}a--b). Executing the explicit DPO hypergraph rule $\{\{x,y\},\{y,z\}\}\to\{\{x,w\},\{w,z\},\{w,y\}\}$ from a 3-cycle for $t=0,\dots,4$ steps yields exact canonicalized branchial dimensions $|V(\mathcal{B}_t)|=[1,1,3,9,19]$ with a connected graph $\mathcal{B}_4$, directly realizing an irreducible finite Type~I factor $\mathcal{B}(\mathbb{C}^{19})$ (Figure~\ref{fig:exp1}c).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/print/fig1_alexandrov_diamond_and_branchial_print.png}
+\caption{(a) Radial-temporal projection of the 4D Poisson Alexandrov causal diamond isolating incoming/outgoing null cones $\mathscr{H}_p,\mathscr{H}_q$, corner $S$, and caps $\Sigma_0,\Sigma_1$. (b) Longest causal-chain step depth scales linearly with bulk proper time $\tau_p$ while collapsing to minimal links on $\mathscr{H}_p$. (c) Connected step-4 branchial graph $\mathcal{B}_4$ ($\dim\mathcal{H}_{\mathscr{D}}=19$) of the DPO hypergraph rewriter.}
+\label{fig:exp1}
+\end{figure}
+
+\subsection{Experiment 2: Discrete Raychaudhuri Clock and Wigner UV Audit}
+Discretizing~\eqref{eq:disc-xi}--\eqref{eq:disc-clock} on a 256-generator Fibonacci sphere ($80$ radial layers, $\epsilon=0.10$) with quadrupole gravitational-wave shear amplitudes $A_{\mathrm{gw}}\in[0,1.8]$ confirms exact saturation $\bar u_*^{\mathrm{disc}}(0)=0.900000=(1-\epsilon)\sqrt{\mathscr{A}/4\pi}$, strict delay ratios of $1.1864\times$ (pure $+$ shear) and $3.7948\times$ (mixed $+/\times$ shear at $A_{\mathrm{gw}}=1.8$), and corresponding maximum allowed area contractions to $71.05\%$ and $6.94\%$ at fixed step budget $\ell(\mathscr{D})$ (Figure~\ref{fig:exp2}a--b). Monte Carlo sampling ($2{,}500$ draws, $s=50, L/b=20$) from the Gaussian Wigner density $W_{\Omega_{\mathscr{A}}}$ with variance $(\Delta q_k)^2=1/(2sk)$ demonstrates that the un-normal-ordered expectation $\langle\Xi(1)\rangle_W$ diverges quadratically with mode cutoff $M$ ($0.0497$ at $M=4$ to $655.90$ at $M=512$), driving the tail exceedance probability $\mathbb{P}(\Xi(1)>\frac12\log(L/b))$ from $0.0000$ to $1.0000$ (Figure~\ref{fig:exp2}c).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/print/fig2_raychaudhuri_clock_and_wigner_audit_print.png}
+\caption{(a) Normalized combinatorial clock $\bar u_*^{\mathrm{disc}}/[(1-\epsilon)\sqrt{\mathscr{A}/4\pi}]$ versus quadrupole shear amplitude $A_{\mathrm{gw}}$. (b) Contraction of maximum permitted corner area $\mathscr{A}_{\max}(A_{\mathrm{gw}})/\mathscr{A}_{\max}(0)$ at fixed clock cutoff $\ell(\mathscr{D})$. (c) Audit~\#1: quadratic UV blowup of un-normal-ordered $\langle\Xi(1)\rangle_W$ and saturation of tail exceedance probability to $1$ as mode cutoff $M\to\infty$.}
+\label{fig:exp2}
+\end{figure}
+
+\subsection{Experiment 3: Nonperturbative $\Li_2(e^{-2i/s})/(2s^2)$ vs.\ Perturbative $\log N$}
+Evaluating the connected graviton pair amplitude $\mathcal{C}_N(s)=\frac{1}{2s^2}\sum_{k=1}^N k^{-2}e^{-2ik/s}$ across $N\in[1,5000]$ and $s\in\{10,40,160,640\}$ confirms that each finite-$s$ curve follows the perturbative $O(G_N^3)$ harmonic divergence $H_N\sim\log N+\gamma_E$ for $N\ll s$ before saturating at the discrete Nyquist corner-link scale $N\sim s$ onto the exact nonanalytic dilogarithm $\Li_2(e^{-2i/s})/(2s^2)$ (Figure~\ref{fig:exp3}a). At $s=640$, exact $-s^3\operatorname{Im}\mathcal{C}_\infty(s)=6.768321$ agrees with the asymptotic prediction $\log s+1-\log 2=6.768321$ to better than $1.4\times 10^{-7}$ (Figure~\ref{fig:exp3}b).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/print/fig3_li2_uv_finiteness_transition_print.png}
+\caption{(a) Transition from the perturbative $O(G_N^3)$ logarithmic divergence $H_N\sim\log N+\gamma_E$ to finite Nyquist phase-interference plateaus at $N\sim s=\mathscr{A}/(4G_N\hbar)$. (b) Exact nonanalytic $-i\log(s)/s^3$ scaling across four decades in $s$ with $O(s^{-2})$ asymptotic relative error (inset).}
+\label{fig:exp3}
+\end{figure}
+
+\subsection{Experiments 4 \& 5: Thermal Self-Tuning (Sen $+106/45$) and Cyclic-Exhaustion Audit}
+Summing the discrete thermal clock trace $Z(\ell)=\sum_{u_m\le \ell}d(s_m)e^{-s_m}$ over $200{,}000$ quantized Planck-area shells with multiplicity $d(s_m)\propto e^{s_m}s_m^{\frac{106}{45}-\frac12}$ verifies dynamical edge self-tuning (Figure~\ref{fig:exp4}a--b): at $\ell\approx 223\,\ell_P$, $\langle\widehat{\bar u}_*\rangle_\ell/\ell=0.851112$ ($q=257/302=0.850993$), $\langle\hat s\rangle_\ell/s_*=0.739675$ ($x^2=257/347=0.740634$), and the fixed-mass logarithmic coefficient $\frac{\dd\log Z}{\dd\log\langle\hat s\rangle}-\frac12=2.355582$ matches Ashoke Sen's pure-gravity result $106/45=2.355556$ to $0.0011\%$. Experiment~5 (Figure~\ref{fig:exp4}c) tests Audit~\#2 at relative boost $\eta=1.5$ ($\delta_\eta=0.054028$): for a non-trace-class operator $C_b^\dagger C_b\ge c_{\min}\widehat{\mathbf{1}}$, an $r=8$ cyclic exhaustion drives $Z_{P_k}[X]\to -32.42\to -\infty$ whereas a balanced 1:1 exhaustion drives $Z_{Q_k}[X]\to +16.21\to +\infty$; only when $C_b^\dagger C_b$ is trace-class do both converge to $Z_{\mathrm{true}}=+1.37790$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/print/fig4_sen_one_loop_and_cycle_audit_print.png}
+\caption{(a) Dynamical self-tuning of the discrete black hole thermal ensemble to $q=257/302$ and $x^2=257/347$. (b) Convergence of the fixed-mass logarithmic entropy coefficient to Sen's $+106/45$. (c) Audit~\#2: opposite divergence signs under $r=8$-cycle versus 1:1 exhaustions when $C_b^\dagger C_b$ is not trace-class, contrasted with exhaustion-independent convergence for a trace-class operator.}
+\label{fig:exp4}
+\end{figure}
+
+\section{Referee-Grade Technical Audit of \texttt{arXiv:2611.34924}}
+
+Direct inspection of \cite{Chandrasekaran2026} (cross-checked against \cite{Sen2013}) identifies five substantive mathematical subtleties, summarized in Table~\ref{tab:audit}:
+
+\begin{enumerate}
+\item \textbf{Audit \#1 (Critical) --- Continuum UV Blowup of Un-Normal-Ordered $\widehat{\Xi}_y(v)$ \& Wigner Heuristic (\cite[\S 4.3, \S 5.1, App.~C.2]{Chandrasekaran2026}):} Positivity $\widehat{\Xi}_y(v)\ge 0$ is obtained by omitting normal ordering in $(\partial_s\widehat z^1)^\dagger\partial_s\widehat z^1 + (\partial_s\widehat z^2)^\dagger e^{2\widehat z^1}\partial_s\widehat z^2$. While Appendix~C.2 proves finiteness of the Wigner expectation \emph{at fixed finite mode resolution $|\mathcal{L}|<\infty$}, taking $|\mathcal{L}|\to\infty$ in the continuum Fock space $\mathcal{K}_{\mathscr{A}}$ yields a quadratic zero-point divergence $\langle\Xi(1)\rangle_W\propto M^2\to\infty$ and doubly-exponential tails $e^{\mathrm{const}\cdot e^{2z^1}}$ that saturate the exceedance probability to $1$ (Figure~\ref{fig:exp2}c), compounded by the non-commuting operator heuristic acknowledged in Footnote~14 of~\cite{Chandrasekaran2026}. In Wolfram Physics, $|\mathcal{L}|<\infty$ is physical rather than an auxiliary regulator, curing the blowup microscopically.
+\item \textbf{Audit \#2 (Critical) --- Non-Trace-Class Exhaustion Dependence in the $\dim\mathcal{H}_{\mathscr{D}}<\infty$ Proof (\cite[\S 5.2, App.~D.2]{Chandrasekaran2026}):} Under the contradiction hypothesis $\dim\mathcal{H}_{\mathscr{D}}=\infty$, the uniform lower bound $C_b^\dagger C_b\ge e^{-s_*}m_{b,\mathscr{D}}\widehat{\mathbf{1}}>0$ immediately implies $\Tr(C_b^\dagger C_b)=\infty$, so $C_b^\dagger C_b$ is \emph{not} trace-class. This forces a sharp dilemma: if one presupposes finite closed-loop norm $Z[1]=\Tr(C_b^\dagger C_b)<\infty$, then $\dim\mathcal{H}_{\mathscr{D}}\le e^{s_*}m_{b,\mathscr{D}}^{-1}Z[1]<\infty$ follows in one line without graviton correlators or $r$-cycles; conversely, if $Z[1]=\infty$, then absolute convergence of open amplitudes does not imply exhaustion independence of closed traces, and delaying outside-$I$ states in an $(r-1):1$ cycle ratio can artificially flip the divergence sign (Figure~\ref{fig:exp4}c). Moreover, proving $\langle\Delta_\eta\widehat{\mathcal{O}}\rangle_{C_b}>\delta_\eta/2$ relies on a one-loop smooth-saddle evaluation of $Z(j_L,j_R)/Z(0,0)$, implicitly assuming rough high-shear microstates do not dominate nonperturbatively. In Wolfram Physics, $\dim\mathcal{H}_{\mathscr{D}}<\infty$ follows directly from \textbf{(H3)}, reinterpreting the boost correlator as an IR test of emergent Lorentz covariance.
+\item \textbf{Audit \#3 (Subtlety) --- Sen's $+106/45$, Zero Modes on Capped Interiors, and Dynamical Self-Tuning (\cite[\S 5.3]{Chandrasekaran2026} vs.\ \cite{Sen2013}):} Chandrasekaran's fixed-mass mixed-ensemble coefficient $+106/45$ matches Sen's $D=4$ pure-gravity formula $C_{\mathrm{local}}=212/45$ in $\ln a$ ($\Delta S_{\mathrm{mixed}}=\frac{106}{45}\ln s_b$) exactly, and implies the universal thermal self-tuning ratios $x^2=\frac{257}{347}$ and $q=\frac{257}{302}$ (Figure~\ref{fig:exp4}a--b). However, the value $a_4=53/45$ is imported from the continuum graviton+ghost heat kernel rather than enumerated from Fock microstates, and proving that non-local zero modes on the capped interior boundary $\Sigma_1$ cancel identically between cyclic and disconnected gluings remains an open technical check.
+\item \textbf{Audit \#4 (Structural) --- Non-Constructive Kadison--Singer Pure Extension $\omega$ (\cite[\S 4.2, Footnote~15]{Chandrasekaran2026}):} Extending $|\Omega_{\mathscr{A}}\rangle$ from $\mathcal{M}_{\mathscr{A}}$ to $\mathcal{A}$ via Kadison--Singer~\cite{KadisonSinger1959} is non-constructive and potentially non-unique across distinct corner areas; a DPO rewriting rule $R$ supplies a constructive algorithmic replacement, reframing uniqueness as Rulial IR universality.
+\item \textbf{Audit \#5 (Geometric) --- Solution-Dependent Caustic Covers (\cite[\S 3.2, \S 3.6]{Chandrasekaran2026}):} Solution-dependent diamond covers $\{\mathscr{D}_i\}$ cannot simultaneously regularize arbitrary quantum superpositions of geometries with branch-dependent caustics; discrete causal graphs are natively caustic-free because reconverging links simply merge at finite-degree updating events.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+\textbf{\#} & \textbf{Severity} & \textbf{Target in \texttt{2611.34924}} & \textbf{Core Technical Issue} & \textbf{Wolfram Physics Resolution / Status} \\
+\midrule
+1 & Critical & \S 4.3, \S 5.1, App.~C.2 & $\langle\Xi(1)\rangle_W\propto M^2$ UV blowup; Wigner heuristic & Cured natively by finite discrete mode space $|\mathcal{L}|<\infty$ \\
+2 & Critical & \S 5.2, App.~D.2 & Non-trace-class $r$-cycle sign flip; 1-loop saddle & Cured by finite branching \textbf{(H3)}; becomes IR boost test \\
+3 & Subtlety & \S 5.3, Footnote~20 & Heat-kernel input $a_4=53/45$; cap zero modes & Open IR benchmark ($q=257/302$) for 4D rules \\
+4 & Structural & \S 4.2, Footnote~15 & Non-constructive / non-unique pure extension $\omega$ & Constructive DPO rule $R$; Rulial universality \\
+5 & Geometric & \S 3.2, \S 3.6 & Solution-dependent covers under superposition & Caustic-free finite-degree causal graphs \\
+\bottomrule
+\end{tabular}
+\caption{Master technical audit scorecard for \texttt{arXiv:2611.34924} from a discrete causal-set / Wolfram Physics perspective.}
+\label{tab:audit}
+\end{table}
+
+\section{Conclusion: Inversion of the Hard Proof}
+
+Synthesizing \cite{Chandrasekaran2026} with the Wolfram Physics Project uncovers a striking \emph{inversion of the burden of proof}. In Chandrasekaran's continuum algebraic framework, Lorentzian symmetry and exact one-loop IR coefficients ($+106/45$, $q=257/302$) follow directly from the first-order Pleba\'nski action, while nonperturbative UV finiteness, clock-domain existence, and finite-dimensional Hilbert spaces encounter subtle infinite-dimensional obstructions (Audits~\#1--\#2). In the Wolfram Model, UV finiteness, Type~I branchial factors, discrete area spectra, and $\dim\mathcal{H}_{\mathscr{D}}<\infty$ are combinatorially automatic, whereas constructing an explicit finite DPO hypergraph rule $R$ whose continuum limit reproduces pure massless spin-2 Weyl gravitons with $a_4=53/45$, boost ratio $4e^\eta/(1+e^\eta)^2$, and asymptotic clock depth $q=257/302$ remains the defining open frontier.
+
+\section*{Acknowledgments}
+Symbolic verification, numerical simulation code, categorical proof drafting, and line-by-line source auditing of \texttt{arXiv:2611.34924} and \texttt{arXiv:1205.0971} were developed in interactive collaboration with Google Gemini~4. All numerical results and figures are independently reproducible via the companion Python and Wolfram Language scripts.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

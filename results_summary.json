@@ -1,0 +1,20 @@
+{
+  "d_mm_full": 4.0287,
+  "d_mm_sub_mean": 4.0675,
+  "d_mm_sub_std": 0.3729,
+  "branchial_sizes": [
+    1,
+    1,
+    3,
+    9,
+    19
+  ],
+  "clock_delay_mixed_1p8": 3.7948,
+  "wigner_xi_M512": 655.9,
+  "li2_s640": 6.768321,
+  "q_measured": 0.851112,
+  "x2_measured": 0.739675,
+  "c_sen_measured": 2.355582,
+  "Z_balanced_k300": 16.2085,
+  "Z_rcycle_k300": -32.417
+}

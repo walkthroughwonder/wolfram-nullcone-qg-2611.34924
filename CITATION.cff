@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model: Categorical dagger-SMC Realization, Numerical Benchmarks, and Technical Audit of arXiv:2611.34924"
+message: "If you use this formalization, numerical benchmark suite, or technical audit, please cite it as below."
+type: software
+authors:
+  - family-names: "Rosero"
+    given-names: "Edwin"
+    email: "edwinrosero@gmail.com"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.34924"
+date-released: "2026-11-27"
+version: "1.0.0"
+license: MIT
+keywords:
+  - wolfram-physics
+  - quantum-gravity
+  - causal-sets
+  - hypergraph-rewriting
+  - algebraic-quantum-field-theory
+  - zx-calculus
+  - bekenstein-hawking-entropy
+  - arXiv:2611.34924
+references:
+  - type: article
+    title: "An algebraic quantization of gravity from the null cone"
+    authors:
+      - family-names: "Chandrasekaran"
+        given-names: "Venkatesa"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.34924"
