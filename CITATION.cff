@@ -8,6 +8,8 @@ authors:
     email: "edwinrosero@gmail.com"
     affiliation: "Independent Researcher"
 repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.34924"
+doi: "10.5281/zenodo.24602840"
+url: "https://doi.org/10.5281/zenodo.24602840"
 date-released: "2026-11-27"
 version: "1.0.2"
 license: MIT

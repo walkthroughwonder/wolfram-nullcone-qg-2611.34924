@@ -1,8 +1,10 @@
 # Null-Cone Algebraic Quantum Gravity in the Wolfram Model
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
+
 **Categorical $\dagger$-SMC Realization, Numerical Benchmarks, and Technical Audit of Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Read the Compiled 8-Page Paper:** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX Source:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Python Suite:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo DOI:** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) ([`v1.0.2`](https://doi.org/10.5281/zenodo.24602841)) &nbsp;|&nbsp; **Compiled 8-Page Paper:** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX Source:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Python:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
 This repository contains the complete working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suite, and publication figures formalizing and auditing Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the mathematical apparatus of the **Wolfram Physics Project**.
 
@@ -80,7 +82,9 @@ wolframscript -file wolfram_nullcone_formalization.wl
   title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model: Categorical $\dagger$-SMC Realization, Numerical Benchmarks, and Technical Audit of arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  howpublished = {\url{https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.34924}}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24602840},
+  url          = {https://doi.org/10.5281/zenodo.24602840}
 }
 ```
 
