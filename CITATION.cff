@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v2.0): Categorical dagger-SMC Realization, Analytical Repairs, Curved 4D Discrete Gravity, and 4D Spin-2 Screening for arXiv:2611.34924"
-message: "If you use this formalization, Phase-2 repairs, curved 4D discrete gravity suite, wolfram-nullcone-bench, or technical audit, please cite it as below."
+title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v3.0): Categorical dagger-SMC Realization, Analytical Repairs, Curved 4D Gravity, 40,400-Rule Spin-2 Hunt, and Exact 4D Simplicial Pachner Gravity for arXiv:2611.34924"
+message: "If you use this formalization, Phase-2 repairs, curved 4D discrete gravity suite, 40,400-rule Ruliad search, or exact 4D simplicial Pachner gravity code, please cite it as below."
 type: software
 authors:
   - family-names: "Rosero"
@@ -11,11 +11,14 @@ repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.
 doi: "10.5281/zenodo.24602840"
 url: "https://doi.org/10.5281/zenodo.24602840"
 date-released: "2026-11-27"
-version: "2.0.0"
+version: "3.0.0"
 license: MIT
 keywords:
   - wolfram-physics
   - quantum-gravity
+  - pachner-moves
+  - causal-dynamical-triangulations
+  - regge-calculus
   - causal-sets
   - hypergraph-rewriting
   - algebraic-quantum-field-theory

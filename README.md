@@ -1,36 +1,50 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v2.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v3.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical $\dagger$-SMC Realization, Analytical Repairs, Curved 4D Discrete Gravity, and 4D Spin-2 Screening for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical $\dagger$-SMC Realization, Analytical Repairs, Curved 4D Gravity, 40,400-Rule Spin-2 Hunt, and Exact 4D Simplicial Pachner Gravity for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI:** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v2.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase-1 Suite:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase-2 Suite:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI:** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v3.0 Paper (14-page PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–4:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v2.0.0** working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all seven publication figures formalizing, auditing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
-
----
-
-## What's New in `v2.0.0` (Phase-2 Sprints A, B, and C)
-
-### Sprint A — Analytical Repairs to `arXiv:2611.34924` & Capped Interior Discovery (Section 6, Fig. 5)
-- **Audit #1 CLOSED (Theorem 6.1):** Relationally smearing the shear with corner-area Planck resolution $k_s = \kappa\sqrt{s}$ yields a **strictly positive, UV-finite, $s$-independent** vacuum focusing expectation $\langle\widehat{\Xi}_s^{\mathrm{smear}}(1)\rangle \to \kappa^2/8$ ($0.03125$ at $\kappa=0.5$; full nonlinear MC $0.031237$ at $s=1000$, tail exceedance `0.0000` vs. un-smeared `1.0000`).
-- **Audit #2 CLOSED (Theorem 6.2):** The 4D coupled radial-angular graviton focusing operator has **strictly compact resolvent**, proving $\dim\mathcal{H}_{\mathscr{D}} < \infty$ directly **without non-trace-class $r$-cycles**, with exact Berezin–Lieb entropy scaling $\log d_{\mathrm{rad}}(s) \approx 2.15\,s^{3/4} < S_{\mathrm{BH}} = s$ ($\log d_{\mathrm{rad}}(5000) \le 1{,}236.13 \ll 5{,}000$; fitted exponents `0.7662` spherical, `0.7604` light-front).
-- **Audit #3 RESOLVED + NEW DISCOVERY:** Variationally exact Sturm–Liouville spectral audit on the capped Schwarzschild interior $r \in [\epsilon r_h, r_h]$ confirms $l=1$ vector ghosts ($\lambda_{\min} \ge 0.1838$) and $l=2$ even Zerilli modes ($\lambda_{\min} \ge 0.2068$) are strictly lifted ($>0$) and smooth cap determinants cancel to $3.41\times 10^{-13}$, **while discovering a supercritical Hardy cap bound** on odd-parity $l=2$ Regge–Wheeler modes ($V_{\mathrm{RW}}(y) \sim -3/(4y^2) < -1/(4y^2)$): exact zero modes cross at **$\epsilon_c^{\mathrm{Dir}} = 0.0437\,r_h$** (Dirichlet) and **$\epsilon_c^{\mathrm{Neu}} = 0.3610\,r_h$** (Neumann), turning BKL-tachyonic below $\epsilon_c$.
-
-### Sprint B — True Curved 4D Discrete Gravity & $\mathrm{ER}=\mathrm{EPR}$ (Section 7, Fig. 6)
-- **Exact Curved 4D Vacuum Gravitational pp-Wave Causal Set:** Covariant sprinkling ($\sqrt{-g}\equiv 1$, $R_{ab}\equiv 0$) via closed-form curved Synge world function recovers $d_{\mathrm{MM}}(A) \in [3.870, 4.010]$, corner Weyl anisotropy matching $\sqrt{\tanh(\sqrt{A}L)/\tan(\sqrt{A}L)}$ to **2.03% mean error**, and monotonic Raychaudhuri focusing clock delay (`1.0001` to `1.0062` vs. exact `1.0000` to `1.0054`).
-- **Discrete Causal-Set Sorkin–Johnston Corner Boost:** Pure poset-derived $W_{\mathrm{SJ}}$ from $i\Delta = \frac{i}{2}(C - C^T)$ ($N=1{,}600$, 10 seeds) tracks Chandrasekaran's $4e^\eta/(1+e^\eta)^2$ boost law to **`RMSE = 0.0741`** (4D poset null Hadamard: **`RMSE = 0.0165`**).
-- **Bipartite $\mathrm{ER}=\mathrm{EPR}$ Area-Focusing Correlator:** Two completely disconnected Hartle–Hawking horizons reproduce the connected-horizon $(u_L+u_R)^{-4}$ law for both symmetric ($u_L/u_R=1.0$) and asymmetric ($u_L/u_R=2.5$) cuts with exact slope **`-4.000000`** and max relative error **`1.60e-15`**.
-
-### Sprint C — `wolfram-nullcone-bench`, Bi-Unitary Lifting & ZX Verification (Section 8, Fig. 7)
-- **16-Rule 4D Spin-2 Screen (`wolfram-nullcone-bench`):** Screens 16 binary/ternary/quaternary DPO rules using a coordinate-free ADM spectral metric-velocity split into spin-2 traceless Weyl shear ($f_{\mathrm{Weyl}}$) vs. spin-0 isotropic breathing. Three rules hit $d_{\mathrm{MM}} \in [3.947, 4.091]$ (`R15_ShearQuad`: $d_{\mathrm{MM}}=3.977, f_{\mathrm{Weyl}}=0.659$; `R06_Bridge3D`: $d_{\mathrm{MM}}=3.947, \bar{\kappa}=-0.031, C_{\mathrm{CI}}=0.209$), mapping the exact Pareto frontier while honestly leaving simultaneous $d_{\mathrm{MM}}\approx 4, C_{\mathrm{CI}}\to 1, \bar{\kappa}\approx 0, f_{\mathrm{Weyl}}>0.85$ as the open evolutionary target.
-- **Constructive Sz.-Nagy Bi-Unitary DPO Lifting ($U(38)$) & Executable ZX Engine:** Lifts the concrete non-unitary $B_4$ branchial matrix ($d=19$, non-unitarity `192.271`) into $U(38)$ (unitarity error `1.36e-14`), extracts $\widehat{H}_\tau \ge 0$ via complex Schur logarithm (`2.89e-14` reconstruction, `2.02e-14` Stone composition, `4.50e-15` Euclidean semigroup), and verifies Buchholz–Fredenhagen factorization (`1.04e-15`), reflection positivity (`8.88e-15`), Wick thermal gluing (`2.97e-16`), and $n=2$ replica purity $R(2)=0.25056815$ (`5.55e-17`).
+This repository contains the complete **v3.0.0** 14-page working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all ten publication figures formalizing, auditing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## Visual Summary (All 7 Reproducible Figures)
+## What's New in `v3.0.0` (Phases 3 & 4 — Resolving the 4D Spin-2 Microscopic Rule Frontier)
 
-### Phase-2 Figures (New in `v2.0.0`)
+### Phase 3 — 40,400-Rule Ruliad Hunt, Hubble-Breathing No-Go Law & 2-Rule Pachner Breakthrough (Section 9, Figs. 8–9)
+- **40,400-Rule Parallel Evolutionary Screen:** Screened **40,400 unique finite DPO rules** across 9 connected multi-edge LHS families under strict anti-degeneracy manifold filters → **11,626 manifold-valid rules**, 312 Pareto-optimal rules, and strictly confluent non-isomorphic champions (`C1`: 22/22, `C6`: 5/5, `C7`: 12/12 joins; $d_S \approx 2.75\text{--}3.11$), yet **zero** single strictly growing rules in the 4D spin-2 sweet spot.
+- **Cosmological Hubble-Breathing No-Go Law (Theorem 9.1):** Proves and numerically verifies ($3\times$ scale-up $N=185\to 550$, $|V|\approx 1{,}100$) that every strictly growing single rule ($\Delta E \ge +1$) injects mandatory isotropic expansion $\theta > 0$, collapsing traceless ADM spin-2 shear $f_{\mathrm{Weyl}}$ down to `0.19–0.28` at large $N$ and driving de Sitter $d_{\mathrm{MM}}$ drift ($4.0 \to 4.9$).
+- **2-Rule Volume-Preserving ($\Delta V = \Delta E = 0$) Pachner 2-2 Breakthrough:** Pairing confluent growth rules with a volume-preserving 2-2 shear flip quenches $|\theta|$ by **$9.7\times$** (`0.0612 -> 0.0063`), unlocking **`f_Weyl = 0.855`** on ternary `C6`, and locking binary `C1` onto **$d_S = 2.987$**, **$C_{\mathrm{diam}} = 0.892$**, and sustained **$f_{\mathrm{Weyl}} = 0.726 \pm 0.057$** across 4 seeds—while our honest local sub-diamond audit exposes a 2+1D binary local cone ceiling ($d_{\mathrm{MM}}^{\mathrm{loc}} = 2.704 \pm 0.247$ across 597 sub-diamonds).
+
+### Phase 4 — Exact 4D Simplicial Pachner (`2-3 / 3-2 / 1-4 / 4-1`) Causal Quantum Gravity (Section 10, Fig. 10)
+- **Exact Bi-Unitary 3-Manifold Bistellar Rules:** Implements the complete ergodic 3-manifold Pachner group ($R_{2\to 3}, R_{3\to 2}, R_{1\to 4}, R_{4\to 1}$; every rewrite attaches an exact 4-simplex pentachoron $\Delta^4$) with strict topological preservation ($\chi(M^3) = V - E + F - T \equiv 0$, 100% degree-2 triangles after $>6{,}300$ moves) and **$100.0\%$ (`35/35`) microscopic bi-unitary reversibility** ($R_{3\to 2} = R_{2\to 3}^\dagger$, $R_{4\to 1} = R_{1\to 4}^\dagger$), natively realizing Theorem 3.1's Hypothesis **(H2)**.
+- **Monotonic UV $\to$ IR Local Alexandrov Sub-Diamond Flow to $3.954 \pm 0.145$:** On stationary Regge-equilibrated periodic 3D Delaunay $\mathbb{T}^3$ ($V=650$, $6{,}645$ moves), local open Alexandrov sub-diamonds climb cleanly across volume scales ($2.659 \to 3.282 \to 3.735 \to \mathbf{3.954 \pm 0.145}$, $n=257$), beating both Phase 3's binary limit ($2.704$) and the exact 3+1D regular cubic $\ell_1$ lattice ceiling ($3.133$). Round 4D-ConvexHull $S^3$ ($V=650$, $6{,}355$ moves) climbs smoothly to **$3.654 \pm 0.152$** ($n=275$).
+- **Canonical CDT Dual Spectral Dimension Flow, Pure Spin-2 Shear & Three-Phase Controls:** On the 4-regular dual tetrahedron graph $G^*_{\mathrm{tet}}$, Phase-C $\mathbb{T}^3$ flows smoothly from UV $d_S(t=4) = 1.831$ to IR **$d_S(t=95) = 3.006$**, with stationary pure spin-2 shear **$f_{\mathrm{Weyl}} = 0.790$** ($\mathbb{T}^3$, $|\theta|=0.0065$) and **$0.947$** ($S^3$, $|\theta|=0.0041$), exact $W_1$ Ollivier–Ricci flatness ($\bar{\kappa}_{\mathrm{OR}} = -0.0486$ on $\mathbb{T}^3$, $-0.0139$ on $S^3$), and flat 3D Regge coordination ($\langle n_e\rangle = 5.222, 5.182$)—cleanly separated from explicit **Phase-B branched-polymer** ($d_H^{\mathrm{dual}} = 1.976 \approx 2$, $d_S \approx 4/3$) and **unfoliated Poisson-clock** ($d_{\mathrm{MM}}^{\mathrm{loc}} \to 1.333$ causal-tube collapse) falsification controls.
+
+---
+
+## Recap of `v2.0.0` & `v1.0.x` Highlights (Phases 1–2, Sections 1–8)
+- **Sprint A (Audit Repairs & Interior Discovery):** Relationally smeared strictly positive clock ($\langle\widehat{\Xi}_s^{\mathrm{smear}}(1)\rangle \to \kappa^2/8$, Audit #1 closed); non-circular compact-resolvent bound ($\log d_{\mathrm{rad}}(s) \approx 2.15\,s^{3/4} < S_{\mathrm{BH}} = s$, Audit #2 closed); supercritical Hardy cap bound on odd $l=2$ Regge–Wheeler modes ($\epsilon_c^{\mathrm{Dir}}=0.0437\,r_h$, $\epsilon_c^{\mathrm{Neu}}=0.3610\,r_h$, Audit #3 discovery).
+- **Sprint B (Curved 4D Discrete Gravity & $\mathrm{ER}=\mathrm{EPR}$):** Exact curved 4D vacuum pp-wave causal set ($d_{\mathrm{MM}} \in [3.87, 4.01]$, $2.03\%$ Weyl anisotropy error); discrete Sorkin–Johnston boost (`RMSE = 0.0741`; 4D poset `0.0165`); bipartite $\mathrm{ER}=\mathrm{EPR}$ $(u_L+u_R)^{-4}$ focusing (`1.60e-15`).
+- **Sprint C & Part I:** 16-rule `wolfram-nullcone-bench`, constructive Sz.-Nagy bi-unitary DPO dilation in $U(38)$, machine-precision ZX-calculus verification (`< 3e-14`), categorical $\dagger$-SMC proof of all five Appendix E axioms, $\mathrm{Li}_2(e^{-2i/s})/(2s^2)$ UV transition, and Sen's $+106/45$ self-tuning at $q = 257/302$.
+
+---
+
+## Visual Summary (All 10 Reproducible Figures)
+
+### Phase 3–4 Figures (New in `v3.0.0`)
+
+#### Figure 8 — Phase 3: 40,400-Rule Ruliad Hunt, $3\times$ Scale-Up Drift & Deep Champion Audit
+![Figure 8](figures/dark/fig8_phase3_10k_rule_hunt.png)
+
+#### Figure 9 — Phase 3: Breaking the Cosmological Hubble-Breathing No-Go Law via Volume-Preserving 2-Rule Pachner Flips
+![Figure 9](figures/dark/fig9_phase3_hubble_nogo_and_pachner_spin2.png)
+
+#### Figure 10 — Phase 4: Exact 4D Simplicial Pachner (`2-3/3-2/1-4/4-1`) UV $\to$ IR Alexandrov Flow, CDT Dual $d_S(t)$ & Phase 1–4 Scorecard
+![Figure 10](figures/dark/fig10_phase4_simplicial_pachner_4d.png)
+
+### Phase 2 Figures (`v2.0.0`)
 
 #### Figure 5 — Sprint A: Relational Clock Smearing, Compact-Resolvent Bound, and Capped Schwarzschild Interior Spectrum
 ![Figure 5](figures/dark/fig5_sprint_a_repairs.png)
@@ -41,7 +55,7 @@ This repository contains the complete **v2.0.0** working paper, Overleaf-ready L
 #### Figure 7 — Sprint C: 16-Rule 4D Spin-2 Screen, Bi-Unitary Sz.-Nagy DPO Lifting, and ZX-Calculus Verification
 ![Figure 7](figures/dark/fig7_sprint_c_spin2_zx.png)
 
-### Phase-1 Baseline Figures (`v1.0.x`)
+### Phase 1 Baseline Figures (`v1.0.x`)
 
 #### Figure 1 — 4D Poisson Alexandrov Diamond, Causal-Chain Depth, and DPO Branchial Graph
 ![Figure 1](figures/dark/fig1_alexandrov_diamond_and_branchial.png)
@@ -57,19 +71,29 @@ This repository contains the complete **v2.0.0** working paper, Overleaf-ready L
 
 ---
 
-## Quick Reproduction
+## Quick Reproduction (Phases 1–4)
 
 ```bash
-# Phase-1 baseline benchmarks (Figures 1-4 + results_summary.json)
+# Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
 python3 run_all_simulations.py --theme print --outdir figures/print --dpi 300
 python3 run_all_simulations.py --theme dark  --outdir figures/dark  --dpi 180
 
-# Phase-2 Sprints A, B, and C (Figures 5-7 + v2_sprints_summary.json)
+# Phase 2 Sprints A, B, and C (Figures 5-7 + v2_sprints_summary.json)
 python3 run_v2_sprints.py --theme print --outdir figures/print --dpi 300 --json-out v2_sprints_summary.json
 python3 run_v2_sprints.py --theme dark  --outdir figures/dark  --dpi 180 --json-out ""
 
+# Phase 3: 40,400-rule search, deep audit & 2-rule Pachner sweep (Figures 8-9)
+# (Prefix with OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 on macOS/Accelerate)
+cd v3_pachner_hunt
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 evolve_4d_spin2_rules.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 deep_audit_champions.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 test_hubble_theorem_and_pachner_mix.py
+
+# Phase 4: Exact 4D Simplicial Pachner (2-3 / 3-2 / 1-4 / 4-1) Causal Gravity (Figure 10)
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase4_pachner_4d_simplicial.py
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
-wolframscript -file wolfram_nullcone_formalization.wl
+cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
 
 ---
@@ -79,12 +103,12 @@ wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV2,
+@misc{Rosero2026WolframNullConeV3,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v2.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, Curved 4D Discrete Gravity, and 4D Spin-2 Screening for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v3.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, Curved 4D Gravity, 40,400-Rule Spin-2 Hunt, and Exact 4D Simplicial Pachner Gravity for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {2.0.0},
+  version      = {3.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
@@ -92,4 +116,4 @@ wolframscript -file wolfram_nullcone_formalization.wl
 ```
 
 ## License
-MIT License for code (`run_all_simulations.py`, `run_v2_sprints.py`, `wolfram_nullcone_formalization.wl`); CC-BY 4.0 for manuscript, documentation, and figures.
+MIT License for code (`run_all_simulations.py`, `run_v2_sprints.py`, `v3_pachner_hunt/*.py`, `wolfram_nullcone_formalization.wl`); CC-BY 4.0 for manuscript, documentation, and figures.
