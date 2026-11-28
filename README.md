@@ -1,16 +1,26 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v5.0.1`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v6.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical †-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Backreaction & Rotating Kerr / Corner $`K_s(k)`$ Analysis for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical †-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Dynamical Klein–Gordon, 4D DEC & Kerr Audits for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v5.0 Paper (18-page PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–6:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v6.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–7:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v5.0** 18-page working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all twelve figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v6.0.0** working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all thirteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v5.0` (Phase 6 — Rotating Kerr Spin-Shielding, 4D $`S^4`$ Hodge/$`B_4`$ Analysis, Trapped-Surface Collapse & Microscopic Corner $`K_s(k)`$)
+## What's New in `v6.0.0` (Phase 7 — Real-Time Klein–Gordon + 4D Pachner Gravity, 4D Geometric DEC on $`S^4`$, Rotating Kerr Frame-Dragging & Corner Edge-Mode Area Law)
+
+### Phase 7 — Pushing Into Live PDE Backreaction, Geometric DEC, 4D Kerr Posets & Horizon Edge Modes (Section 13, Fig. 13)
+- **Experiment 7A — Real-Time Co-Evolving Symplectic Klein–Gordon Wave $`\phi(x, t)`$ + Live 4D Pachner Gravity ($`\chi \equiv 0`$):** Co-evolving a live massive Klein–Gordon scalar field ($`m^2=1.0`$, static symplectic Hamiltonian drift $`|\Delta H/H| = 0.00431`$) two-way with Metropolis Pachner `2-3`/`3-2` sweeps via conserved edge stress-energy $`T_{00}(t)`$ drives monotonic real-time Regge curvature (`+0.0646 → +0.1411 rad`, peak `+0.1429 rad`), dynamic throat pinching (`0.950 → 0.931`), and a **strictly positive discrete Shapiro delay** (`+0.375 → +0.750` geodesic hops; probe delay `Δt = +0.028..+0.035`) on a live $`\chi \equiv 0`$ manifold.
+- **Experiment 7B — Exact 4D Geometric DEC / P1-FEM Hodge Star on Raw Pentachoron $`S^4`$:** Replacing Phase 6B's unweighted combinatorial $`L_0`$ (`59.0%` IR error at $`N_4=3{,}402`$) with exact 4D pentachoron P1-FEM stiffness $`K_0`$ and consistent/lumped/midpoint DEC mass matrices ($`M_{\mathrm{cons}}, M_{\mathrm{lump}}, M_{\mathrm{mid}} = \frac{1}{2}(M_{\mathrm{cons}}+M_{\mathrm{lump}})`$) on tangent-repelled $`S^4`$ ($`V=60\text{--}380, N_4=896\text{--}8{,}350`$) matches 5D `ConvexHull` 4-volume to **`3.55e-15`**, resolves unscaled **$`\ell=1`$ (`4.038 ± 0.004`, exact `4.0`)** and **$`\ell=2`$ (`10.127 ± 0.141`, exact `10.0`)** $`SO(5)`$ multiplets, and **slashes IR heat-kernel error at $`t=0.45`$ down to `4.6%`** (`4.35%` at $`t=0.70`$).
+- **Experiment 7C — Universal Non-Axisymmetric ($`|m| \in \{0, 1, 2\}`$) Kerr Shielding & 4D Rotating Kerr Causal Sets:** Proving the interior $`(t,\theta,\phi)`$ 3-slice metric is strictly positive-definite Riemannian (`8.88e-16`) shows co-rotating non-axisymmetric modes shield even more strongly (**$`\chi_c^{\mathrm{Dir}} = 0.6928`$** for $`|m|=1`$, **`0.5248`** for $`|m|=2`$), establishing $`m=0`$ (`0.9354`) as the **universal worst-case bound across all $`m`$**. Raw 4D Poisson causal sets sprinkled in exact Boyer–Lindquist Kerr geometry across the ergosphere ($`r_{\mathrm{ergo}} = 2M`$) match exact GR Lense–Thirring frame-dragging $`\omega_{\mathrm{LT}}(r)`$ (**`2.6%` error** at $`\chi_K=0.95, r=1.40M`$) and tip **`100.000%` prograde across `10,422 / 10,422` ergosphere causal links**.
+- **Experiment 7D — Microscopic Live-Corner Edge-Mode Area Law ($`s^1`$ vs. Bulk $`s^{3/4}`$, Closing Audit #2's Final Frontier):** On 8 nested live closed corner 2-spheres $`S^2 = \partial B^3`$ ($`s \in [9, 96], \chi=2`$) carved from live $`V=1{,}000`$ Pachner $`\mathbb{T}^3`$, exact dual 1-skeleton gauge-invariant loop count satisfies **$`b_1(S^*) = E_S - F_S + 1 \equiv s + 1`$** identically on every corner, and exact Kirchhoff / Gaussian Free-Field corner entropy scales linearly as **`S_Kirch = 1.5575 s` ($`s^{1.0090}`$)** (`13.62 → 149.82`) while Theorem 6.2's bulk graviton radiation stalls at $`s^{0.7953}`$ (asymptotic $`s^{3/4}`$).
+
+---
+
+## Recap of `v5.0` (Phase 6 — Rotating Kerr Spin-Shielding, 4D $`S^4`$ Hodge/$`B_4`$ Analysis, Trapped-Surface Collapse & Microscopic Corner $`K_s(k)`$)
 
 ### Phase 6 — Resolving the Four Remaining Open Frontiers (Section 12, Fig. 12)
 - **Experiment 6A — Rotating Kerr Interior Cap Stability Phase Diagram (Audit #3 → Kerr):** Using the exact pole-free supersymmetric Darboux Kerr odd-parity spin-2 interior potential (contrasted against exterior Sasaki–Nakamura, whose denominator $`Q = 2r^4 + a^2\Delta`$ develops an interior pole for $`\chi_K < 0.755`$) across $`\chi_K = a/M \in [0, 0.99]`$, we discover **rapid-spin Cauchy-horizon shielding**: the inner horizon $`r_-`$ lifts the Schwarzschild Hardy divergence and completely eliminates Dirichlet tachyons above **$`\chi_c^{\mathrm{Dir}} = 0.9354`$** and Neumann tachyons above **$`\chi_c^{\mathrm{Neu}} = 0.9893`$** ($`\lambda_{\min} > 0`$ for every interior cap $`r_{\Sigma_1} \in (r_-, r_+)`$), while static Kerr scalar ($`s=0`$) and vector ghost ($`s=1`$) sectors stay strictly positive everywhere.
@@ -54,22 +64,27 @@ This repository contains the complete **v5.0** 18-page working paper, Overleaf-r
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled 18-page v5.0 working paper (all 12 figures, 33 references) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v6.0 working paper (all 13 figures, 33 references) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–6 scripts & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Figs. 8–12) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–7 scripts & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Figs. 8–13) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 12 figures in dark presentation & 300-DPI Okabe–Ito print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 13 figures in dark presentation & 300-DPI Okabe–Ito print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 12 Reproducible Figures)
+## Visual Summary (All 13 Reproducible Figures)
 
-### Phase 6 Figure (New in `v5.0`)
+### Phase 7 Figure (New in `v6.0.0`)
+
+#### Figure 13 — Phase 7: Real-Time Klein–Gordon + 4D Pachner, Exact 4D Geometric DEC on $`S^4`$, 4D Kerr Causal Set Frame-Dragging & Corner Edge-Mode Area Law
+![Figure 13](figures/dark/fig13_phase7_dyn_kg_dec_kerr_edgemodes.png)
+
+### Phase 6 Figure (`v5.0`)
 
 #### Figure 12 — Phase 6: Rotating Kerr Spin-Shielding, 4D $`S^4`$ Pentachoron Hodge/$`B_4`$ Audit, $`V=1{,}000`$ Trapped-Surface Collapse & Microscopic Corner $`K_s(k)`$
 ![Figure 12](figures/dark/fig12_phase6_kerr_a4_horizon_ks.png)
@@ -117,7 +132,7 @@ This repository contains the complete **v5.0** 18-page working paper, Overleaf-r
 
 ---
 
-## Quick Reproduction (Phases 1–6)
+## Quick Reproduction (Phases 1–7)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -144,6 +159,9 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase5_backreaction_and_sen_q.p
 # Phase 6: Kerr Spin-Shielding, 4D S^4 Hodge/B_4, V=1,000 Collapse & Corner K_s(k) (Figure 12)
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase6_kerr_a4_horizon_ks.py
 
+# Phase 7: Live Klein-Gordon + 4D Pachner, 4D DEC S^4, Kerr Posets & Corner Edge Modes (Figure 13)
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase7_dyn_kg_dec_kerr_edgemodes.py
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -155,12 +173,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV5,
+@misc{Rosero2026WolframNullConeV6,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v5.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Backreaction \& Rotating Kerr / Corner $K_s(k)$ Audits for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v6.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Dynamical Klein--Gordon, 4D DEC \& Kerr Audits for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {5.0.1},
+  version      = {6.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
