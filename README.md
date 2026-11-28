@@ -1,16 +1,28 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v8.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v9.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical †-SMC Realization, 40,400-Rule Spin-2 Hunt, Compiled C++20 4D Pachner ($`V=10^5`$), Direct Simplicial $`B_4=+29/90`$, Macroscopic Choptuik Collapse & Kerr–Newman for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical †-SMC Realization, Compiled C++20 4D Pachner ($`V=10^5`$), Direct Simplicial $`B_4=+29/90`$, Propagating Spin-2 Gravitational Waves & Graviton–Graviton Scattering for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v8.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engine:** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–9:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v9.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines:** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp) & [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–10:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v8.0.0** working paper, Overleaf-ready LaTeX source, standalone zero-dependency C++20 4D Pachner engine, reproducible Python & Wolfram Language simulation suites, and all fifteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v9.0.0** working paper, Overleaf-ready LaTeX source, standalone zero-dependency C++20 4D Pachner and 3+1D spin-2 gravitational-wave engines, reproducible Python & Wolfram Language simulation suites, and all sixteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v8.0.0` (Phase 9 — Compiled C++20 4D Pachner Engine $`V=10^5`$, Direct Simplicial $`B_4=+29/90`$, Macroscopic Choptuik Scaling & 3-Decade Alexandrov Flow)
+## What's New in `v9.0.0` (Phase 10 — Propagating Spin-2 Gravitational Waves, Discrete UV Dispersion, Live-Topology Pachner Shear & Graviton–Graviton Scattering)
+
+### Phase 10 — Real-Time Massless Spin-2 Gravitons, Helicity-±2 Orthogonality & Nonlinear Collisions (Section 16, Fig. 16)
+- **Experiment 10A — Exact 3D Simplicial Regge–Einstein Spin-2 Spectrum, Helicity-±2 Orthogonality & Live Pachner Gauge Invariance:** Assembling the exact zero-parameter 3D simplicial Regge Hessian $`H_{ee'} = \partial^2 S_{\mathrm{Regge}}^{(3)} / \partial s_e \partial s_{e'}`$ and continuum-consistent spin-2 mass matrix $`G^{\mathrm{pos}}`$ on an irregular jittered 3D waveguide ($`3\times 3\times 24, V=216, E=1{,}512, T=1{,}296, \chi\equiv 0`$, flat deficit $`\max|\delta_0| = 7.11\times 10^{-15}`$, diffeomorphism residual $`\max|H Z_{\mathrm{diff}}| = 1.27\times 10^{-9}`$) yields:
+  - **Exact integer gauge decomposition:** `651/651` ($`3V+3`$) diffeomorphism + flat-torus zero modes, `215/215` ($`V-1`$) opposite-sign Gibbons–Hawking–Perry conformal modes, and `646/646` ($`E-4V-2`$) positive-energy spin-2 graviton modes — preserved identically under **`+12` live convex Euclidean Pachner `2-3` flips** ($`E: 1{,}512 \to 1{,}524, T: 1{,}296 \to 1{,}308, \chi\equiv 0`$), which route **100% (`+12`) of new Pachner edges strictly into the positive spin-2 UV spectrum (`646 → 658`)**.
+  - **IR null speed, helicity orthogonality & sub-luminal UV softening:** Across longitudinal bands $`k_z = 2\pi m/24`$ ($`m=1\dots 7`$), **$`c_{\mathrm{gw}}(0)/c_\phi(0) = 0.99949`$ (`0.051%` err.; `0.99752` post-flip)**, $`m=1`$ transverse-traceless power **`98.71%`** (`98.60%` post-flip), helicity-±2 orthogonality **$`|\langle h_+ | h_\times \rangle| = 1.31\times 10^{-7}`$**, and strictly sub-luminal UV dispersion **$`\xi_2^{\mathrm{gw}} = -0.1974`$** (`-0.1796` post-flip; `2.40×` softer than lumped P1-FEM scalar $`\xi_2^{\mathrm{lump}} = -0.0824`$, vs. consistent P1-FEM $`+0.0872`$). Substituting the indefinite ADM-DeWitt supermetric $`G^{\mathrm{DW}}`$ exposes `8` complex unstable conformal modes ($`\max|\mathrm{Im}\,\omega^2| = 0.2818`$), directly demonstrating why real-time 3+1D evolution requires De Donder / Generalized Harmonic gauge.
+- **Experiment 10B — Real-Time 3+1D Curved-Metric $`h_+, h_\times, \phi`$ & Live Nonlinear Regge Deficit Wave Across `10.1` Wavelengths:** Our compiled zero-dependency C++20 engine ([`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), `--mode propagate`, `11.4s`) symplectically co-evolves all 6 metric components $`h_{ij}(v, t)`$ and massless scalar $`\phi(v, t)`$ on the live curved metric $`g_{ij}(\tau, t) = \delta_{ij} + \bar{h}_{ij}(\tau, t)`$ across an irregular jittered $`8\times 8\times 128`$ waveguide ($`V=8{,}192, E=57{,}344, T=49{,}152, \chi\equiv 0`$, flat Regge floor `3.55e-15`): across **`10.10` full wavelengths**, **$`c_{\mathrm{gw}}^+/c_\phi = 1.000000`$**, polarization split `9.8e-5%`, **`100.00%` TT power (`0%` ghost/trace/longitudinal leakage)**, forward causal lightcone bound **`1.42e-8`** ($`t=22`$), and a coherent live nonlinear 3D Cayley–Menger Regge deficit wave (**`2.89e-3 → 2.65e-3 rad`**, `>10¹²×` flat zero) riding lock-step on $`h_+`$.
+- **Experiment 10C — Live-Topology 4D Pachner `2-3`/`3-2` Quadrupole Shear Wave (`1.11M` Accepted Moves, $`\chi\equiv 0`$):** Coupling a propagating wave $`h_+(z, t) = A_{\mathrm{gw}}\cos(k_z(z - ct))`$ via exact detailed-balance geodesic edge weights into `21.6M` live Metropolis `2-3`/`3-2` Pachner attempts (`1,108,515` accepted moves across 48 frames in `2.35s` on melted $`8\times 8\times 48, V=3{,}072, T=19{,}845`$, strict $`\chi\equiv 0`$, `0` tears) imprints a traveling combinatorial quadrupole shear wave $`Q_+(z, t)`$ with spacetime Pearson correlation **$`r(Q_+, -h_+) = +0.9075`$**, directional ratio **$`P_R/P_L = 738.8:1`$**, orthogonal helicity rejection **$`Q_+/Q_\times = 11{,}834:1`$**, and vacuum rejection **`7,458:1`**.
+- **Experiment 10D — Nonlinear Head-On Graviton–Graviton Scattering, Khan–Penrose Trapping & Chandrasekaran's $`\mathrm{Li}_2(e^{-2i/s})/(2s^2)`$:** Colliding counter-propagating $`+/+`$ and $`+/\times`$ spin-2 wavepackets head-on under exact zero-parameter Einstein–Isaacson stress-energy ($`4\pi G_N T_{00}^{\mathrm{GW}} = \frac{1}{8}[\dot{h}_{ij}\dot{h}^{ij} + (\nabla h_{ij})^2]`$) verifies machine-zero linear control (**$`\Delta z_{\mathrm{mut}} = 1.42\times 10^{-14}`$**, $`\|\delta h_{\mathrm{scat}}\|_{\mathrm{rel}} = 3.63\times 10^{-15}`$), exact weak-field GR Shapiro scaling **$`\Delta z_{\mathrm{mut}} \propto A_0^{1.995}`$** (`+/+`) and **$`A_0^{1.992}`$** (`+/×`; `3.64%` agreement on $`8\times 8\times 128`$), exact cubic nonlinear scattered tail **$`\|\delta h_{\mathrm{scat}}\|_{L^2} \propto A_0^{2.972}`$**, strong-field **Khan–Penrose mutual gravitational trapping** onset at $`A_0 = 0.14`$ (**$`\Phi_{\min} = -2.166, c_{\min} = 0.0998`$**), and eikonal–Nyquist correspondence against Chandrasekaran's UV-regulated $`\mathrm{Li}_2(e^{-2i/s})/(2s^2)`$.
+
+---
+
+## Recap of `v8.0.0` (Phase 9 — Compiled C++20 4D Pachner Engine $`V=10^5`$, Direct Simplicial $`B_4=+29/90`$, Macroscopic Choptuik Scaling & 3-Decade Alexandrov Flow)
 
 ### Phase 9 — Launching Tier II: $`3{,}000\times`$ C++20 Engine Scaling & Direct Simplicial Curvature Extraction (Section 15, Fig. 15)
 - **Experiment 9A — Zero-Overhead Compiled C++20 4D Simplicial Pachner Engine ($`V=1{,}000 \to 97{,}336`$, $`T=6{,}972 \to 666{,}882`$):** Standalone zero-dependency C++20 flat-arena engine ([`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), compiling cleanly with `-O3 -std=c++20 -Wall -Wextra` and zero warnings) using bit-packed open-addressing hash tables and O(1) zero-list triangle-walk `2-3`/`3-2`/`1-4`/`4-1` moves sustains peak throughput of **`14.22M` attempted moves/s** (**`717k` accepted moves/s**, **`>3,000×`** Python; **`4.14M` att/s** & **`174k` acc/s** at $`V=97{,}336, T=666{,}882`$), with strict $`\chi \equiv 0`$, `0` tears, and `100/100` exact microscopic bi-unitarity across all 5 scales. 16-thread noise-free lazy diffusion on the 4-regular dual graph $`G^*_{\mathrm{tet}}`$ (up to `666,882` dual nodes) confirms universal Planck-scale UV dimensional reduction ($`d_S(t=3)=1.839, d_S(t=4)=2.049`$) flowing onto a wrap-free macroscopic 3D continuum plateau (**$`d_S = 3.05\text{--}3.12`$**).
@@ -92,22 +104,27 @@ This repository contains the complete **v8.0.0** working paper, Overleaf-ready L
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v8.0 working paper (all 15 figures, 33 references) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v9.0 working paper (all 16 figures, 33 references) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–9 scripts, C++20 `wolfram_pachner_4d.cpp` engine & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, C++20 $`V=10^5`$ & $`P_3`$ $`B_4=+29/90`$, Figs. 8–15) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–10 scripts, C++20 `wolfram_pachner_4d.cpp` & `wolfram_spin2_gw_4d.cpp` engines & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, C++20 $`V=10^5`$ & $`P_3`$ $`B_4=+29/90`$, Spin-2 GW Dispersion & Scattering, Figs. 8–16) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 15 figures in dark presentation & 300-DPI Okabe–Ito print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 16 figures in dark presentation & 300-DPI Okabe–Ito print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 15 Reproducible Figures)
+## Visual Summary (All 16 Reproducible Figures)
 
-### Phase 9 Figure (New in `v8.0.0`)
+### Phase 10 Figure (New in `v9.0.0`)
+
+#### Figure 16 — Phase 10: Exact 3D Regge Spin-2 Dispersion & Live Pachner Invariance, 3+1D Curved-Metric $`h_+, \phi`$ & Regge Deficit Wave, Live-Topology Pachner Quadrupole Wave & Nonlinear Graviton–Graviton Scattering
+![Figure 16](figures/dark/fig16_phase10_spin2_gw_dispersion_scattering.png)
+
+### Phase 9 Figure (`v8.0.0`)
 
 #### Figure 15 — Phase 9: Compiled C++20 4D Pachner Engine ($`V=10^5`$), Direct Simplicial $`B_4=+29/90`$ on Cubic $`P_3`$ $`S^4`$, Macroscopic Choptuik Collapse & 3-Decade Alexandrov Scaling
 ![Figure 15](figures/dark/fig15_phase9_cpp_engine_s4_b4_choptuik_alex.png)
@@ -170,7 +187,7 @@ This repository contains the complete **v8.0.0** working paper, Overleaf-ready L
 
 ---
 
-## Quick Reproduction (Phases 1–9)
+## Quick Reproduction (Phases 1–10)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -207,6 +224,10 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase8_dec_b4_choptuik_kn_su2.p
 # Auto-compiles wolfram_pachner_4d.cpp with clang++/g++ -O3 -std=c++20 -pthread
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase9_cpp_engine_s4_b4_choptuik_alex.py --recompute
 
+# Phase 10: Regge Spin-2 Dispersion, 3+1D Curved-Metric GW, Live Pachner Quadrupole & Graviton Collision (Figure 16)
+# Auto-compiles wolfram_spin2_gw_4d.cpp with clang++ -O3 -std=c++20 -Wall -Wextra -pthread
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase10_spin2_gw_dispersion_scattering.py --run
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -218,12 +239,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV8,
+@misc{Rosero2026WolframNullConeV9,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v8.0): Categorical $\dagger$-SMC Realization, 40,400-Rule Spin-2 Hunt, Compiled C++20 4D Pachner ($V=10^5$), Direct Simplicial $B_4=+29/90$, Macroscopic Choptuik Collapse \& Kerr--Newman for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v9.0): Categorical $\dagger$-SMC Realization, Compiled C++20 4D Pachner ($V=10^5$), Direct Simplicial $B_4=+29/90$, Propagating Spin-2 Gravitational Waves \& Graviton--Graviton Scattering for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {8.0.0},
+  version      = {9.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
@@ -231,5 +252,5 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
 
 ## License
-- **Code** (`*.py`, `*.wl`): [MIT License](LICENSE)
+- **Code** (`*.py`, `*.cpp`, `*.wl`): [MIT License](LICENSE)
 - **Manuscript, Documentation & Figures** (`paper.tex`, `paper_print.html`, `wolfram_nullcone_2611_34924.pdf`, `README.md`, `figures/`): [CC BY 4.0](LICENSE-CC-BY-4.0)
