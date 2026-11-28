@@ -1,16 +1,28 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v7.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v8.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical †-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Whitney Maxwell DEC, Choptuik Collapse & Kerr–Newman for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical †-SMC Realization, 40,400-Rule Spin-2 Hunt, Compiled C++20 4D Pachner ($`V=10^5`$), Direct Simplicial $`B_4=+29/90`$, Macroscopic Choptuik Collapse & Kerr–Newman for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v7.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–8:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v8.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engine:** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–9:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v7.0.0** working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all fourteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v8.0.0** working paper, Overleaf-ready LaTeX source, standalone zero-dependency C++20 4D Pachner engine, reproducible Python & Wolfram Language simulation suites, and all fifteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v7.0.0` (Phase 8 — 4D Whitney 1-Form Maxwell DEC, Discrete Choptuik Collapse, 2D Kerr–Newman Interior Shielding & Live-Corner $`\mathrm{SU}(2)_k`$ vs. Sen $`+106/45`$)
+## What's New in `v8.0.0` (Phase 9 — Compiled C++20 4D Pachner Engine $`V=10^5`$, Direct Simplicial $`B_4=+29/90`$, Macroscopic Choptuik Scaling & 3-Decade Alexandrov Flow)
+
+### Phase 9 — Launching Tier II: $`3{,}000\times`$ C++20 Engine Scaling & Direct Simplicial Curvature Extraction (Section 15, Fig. 15)
+- **Experiment 9A — Zero-Overhead Compiled C++20 4D Simplicial Pachner Engine ($`V=1{,}000 \to 97{,}336`$, $`T=6{,}972 \to 666{,}882`$):** Standalone zero-dependency C++20 flat-arena engine ([`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), compiling cleanly with `-O3 -std=c++20 -Wall -Wextra` and zero warnings) using bit-packed open-addressing hash tables and O(1) zero-list triangle-walk `2-3`/`3-2`/`1-4`/`4-1` moves sustains peak throughput of **`14.22M` attempted moves/s** (**`717k` accepted moves/s**, **`>3,000×`** Python; **`4.14M` att/s** & **`174k` acc/s** at $`V=97{,}336, T=666{,}882`$), with strict $`\chi \equiv 0`$, `0` tears, and `100/100` exact microscopic bi-unitarity across all 5 scales. 16-thread noise-free lazy diffusion on the 4-regular dual graph $`G^*_{\mathrm{tet}}`$ (up to `666,882` dual nodes) confirms universal Planck-scale UV dimensional reduction ($`d_S(t=3)=1.839, d_S(t=4)=2.049`$) flowing onto a wrap-free macroscopic 3D continuum plateau (**$`d_S = 3.05\text{--}3.12`$**).
+- **Experiment 9B — Cubic $`P_3`$ Curved 4D Pentachoron $`S^4`$ Spectrum & First Direct Simplicial Extraction of $`B_4 = +29/90`$:** Elevating from linear $`P_1`$ (Phase 8A, `3.00%` error) to exact 35-node cubic $`P_3`$ curved 4-simplices with 56-point degree-7 Grundmann–Möller quadrature across $`V \in \{50, 80, 120, 165\}`$ ($`N_4 = 660 \to 3{,}266`$, $`N_{\mathrm{dof}} = 2{,}414 \to 11{,}267`$, $`\mathrm{Vol}_4/\mathrm{Vol}(S^4)=0.99976`$) cuts raw heat-kernel trace error on $`t \in [0.24, 0.48]`$ to **`0.141%`**. Pure 2-parameter theoretical $`O(h^6)`$ linear per-eigenvalue OLS ($`\lambda_k(h) = \lambda_k^\infty + c_k h^6`$, zero continuum eigenvalues supplied) slashes trace error to **`0.01638%`** (**`3,600×`** below Phase 6B), resolves $`\ell = 1, 2, 3, 4`$ to **`< 0.02%`** (`3.99962`, `9.99839`, `17.99638`, `28.00563`), and extracts all three Seeley–DeWitt coefficients directly from raw 4D pentachora:
+  - **Unconstrained 5-param fit:** $`B_0 = \mathbf{0.16585}`$ (`1/6`, `0.49%` err.), $`B_2 = \mathbf{0.34244}`$ (`1/3`, `2.73%`), $`B_4 = \mathbf{+0.28702}`$ (`+29/90`, `10.92%`).
+  - **Mesh-volume-pinned fit** ($`B_0 = \mathrm{Vol}_4(\mathcal{M})/(16\pi^2) = 1/6`$ measured directly from the mesh): $`B_2 = \mathbf{0.33278}`$ (**`0.17%` err.**) and **$`B_4 = +0.32905`$ (exact $`+29/90 = +0.32222`$, `2.12%` error!)**.
+- **Experiment 9C — Macroscopic 4-Seed Ensemble Choptuik Scaling ($`V=4{,}096`$ & $`10{,}648`$, 112 Live Runs in `6.4s`):** Scaling live two-way symplectic Klein–Gordon + unbiased causal Pachner `2-3`/`3-2` collapse $`16\times`$ in volume across **112 complete runs** (`14` amplitudes × `4` seeds × `2` volumes, `>10^7` accepted moves, strict $`\chi \equiv 0`$, `0` tears on all 112 runs) confirms tight, volume-stable Choptuik thresholds ($`A_0^* = \mathbf{1.94}`$ at $`V=4{,}096`$, $`\mathbf{2.05}`$ at $`V=10{,}648`$ in flux choking), **`30.1%` / `23.7%`** outward causal-flux choking, **`13.9%` / `14.2%`** throat pinching, **`+0.153 ± 0.005`** / **`+0.166 ± 0.003 rad`** core Regge curvature (`>25σ`), and **`+1.08 ± 0.09`** / **`+1.18 ± 0.05`** full geodesic hops Shapiro delay (**`>18σ`**).
+- **Experiment 9D — Three-Decade Open Alexandrov Sub-Diamond Finite-Size Scaling ($`|I| \in [40, 26{,}000]`$, up to `288k` Causal Events):** Sampling `>10,000` exact open Alexandrov sub-diamonds via 16-thread intra-interval `uint64_t` bitset transitive closure across $`L \in \{8, 12, 16, 20\}`$ ($`V = 512 \to 8{,}000`$, `16k → 288k` events) cleanly separates finite-torus wrap-around turnover ($`L=8`$: `3.257 → 2.366`; $`L=12`$: `3.606 → 3.392`) from a universal $`L=16, 20`$ UV $`\to`$ IR collapse spanning nearly three decades of volume and climbing to **$`3.758 \pm 0.092`$** ($`L=16, n=430`$) and **$`3.754 \pm 0.080`$** ($`L=20, n=463`$) — **`>7σ`** above the exact 3+1D regular cubic $`\ell_1`$ lattice ceiling (`3.133`).
+
+---
+
+## Recap of `v7.0.0` (Phase 8 — 4D Whitney 1-Form Maxwell DEC, Discrete Choptuik Collapse, 2D Kerr–Newman Interior Shielding & Live-Corner $`\mathrm{SU}(2)_k`$ vs. Sen $`+106/45`$)
 
 ### Phase 8 — Tier I of the 10-Phase Roadmap: Gauge-Exact 4D Whitney Photons, Choptuik Threshold, Charged-Rotating Interiors & Non-Abelian Edge Modes (Section 14, Fig. 14)
 - **Experiment 8A — Exact 4D Whitney 1-Form Maxwell Hodge Star $`\star_1`$ & Scalar 4D DEC $`B_4`$ Convergence on $`S^4`$:**
@@ -80,22 +92,27 @@ This repository contains the complete **v7.0.0** working paper, Overleaf-ready L
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v7.0 working paper (all 14 figures, 33 references) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v8.0 working paper (all 15 figures, 33 references) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–8 scripts & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, Figs. 8–14) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–9 scripts, C++20 `wolfram_pachner_4d.cpp` engine & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, C++20 $`V=10^5`$ & $`P_3`$ $`B_4=+29/90`$, Figs. 8–15) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 14 figures in dark presentation & 300-DPI Okabe–Ito print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 15 figures in dark presentation & 300-DPI Okabe–Ito print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 14 Reproducible Figures)
+## Visual Summary (All 15 Reproducible Figures)
 
-### Phase 8 Figure (New in `v7.0.0`)
+### Phase 9 Figure (New in `v8.0.0`)
+
+#### Figure 15 — Phase 9: Compiled C++20 4D Pachner Engine ($`V=10^5`$), Direct Simplicial $`B_4=+29/90`$ on Cubic $`P_3`$ $`S^4`$, Macroscopic Choptuik Collapse & 3-Decade Alexandrov Scaling
+![Figure 15](figures/dark/fig15_phase9_cpp_engine_s4_b4_choptuik_alex.png)
+
+### Phase 8 Figure (`v7.0.0`)
 
 #### Figure 14 — Phase 8: 4D Whitney 1-Form Maxwell DEC on $`S^4`$, Discrete Choptuik Critical Collapse, 2D Kerr–Newman Interior Phase Diagram & Live-Corner $`\mathrm{SU}(2)_k`$ vs. Sen $`+106/45`$
 ![Figure 14](figures/dark/fig14_phase8_dec_b4_choptuik_kn_su2.png)
@@ -153,7 +170,7 @@ This repository contains the complete **v7.0.0** working paper, Overleaf-ready L
 
 ---
 
-## Quick Reproduction (Phases 1–8)
+## Quick Reproduction (Phases 1–9)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -186,6 +203,10 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase7_dyn_kg_dec_kerr_edgemode
 # Phase 8: 4D Whitney Maxwell DEC, Choptuik Collapse, 2D Kerr-Newman & SU(2)_k Edge Modes (Figure 14)
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase8_dec_b4_choptuik_kn_su2.py
 
+# Phase 9: Compiled C++20 4D Pachner Engine (V=10^5), Cubic P3 S^4 B4=+29/90, Choptuik & 3-Decade Alexandrov (Figure 15)
+# Auto-compiles wolfram_pachner_4d.cpp with clang++/g++ -O3 -std=c++20 -pthread
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase9_cpp_engine_s4_b4_choptuik_alex.py --recompute
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -197,12 +218,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV7,
+@misc{Rosero2026WolframNullConeV8,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v7.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Whitney Maxwell DEC, Choptuik Collapse \& Kerr--Newman for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v8.0): Categorical $\dagger$-SMC Realization, 40,400-Rule Spin-2 Hunt, Compiled C++20 4D Pachner ($V=10^5$), Direct Simplicial $B_4=+29/90$, Macroscopic Choptuik Collapse \& Kerr--Newman for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {7.0.0},
+  version      = {8.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
