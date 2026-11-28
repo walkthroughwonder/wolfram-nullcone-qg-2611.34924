@@ -9,12 +9,19 @@
     9,
     19
   ],
+  "clock_flat_u_bar": 0.9,
+  "clock_delay_plus_1p8": 1.1864,
   "clock_delay_mixed_1p8": 3.7948,
+  "area_ratio_plus_1p8_pct": 71.05,
+  "area_ratio_mixed_1p8_pct": 6.94,
   "wigner_xi_M512": 655.9,
   "li2_s640": 6.768321,
   "q_measured": 0.851112,
+  "q_asymptotic_exact": 0.850993,
   "x2_measured": 0.739675,
+  "x2_asymptotic_exact": 0.740634,
   "c_sen_measured": 2.355582,
+  "c_sen_exact": 2.355556,
   "Z_balanced_k300": 16.2085,
   "Z_rcycle_k300": -32.417
 }

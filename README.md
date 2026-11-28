@@ -1,76 +1,93 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v5.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v5.0.1`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Backreaction & Rotating Kerr / Corner $K_s(k)$ Audits for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical †-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Backreaction & Rotating Kerr / Corner $`K_s(k)`$ Analysis for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI:** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v5.0 Paper (18-page PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–6:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v5.0 Paper (18-page PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–6:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v5.0.0** 18-page working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all twelve publication figures formalizing, auditing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v5.0** 18-page working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all twelve figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v5.0.0` (Phase 6 — Rotating Kerr Spin-Shielding, 4D $S^4$ Hodge/$B_4$ Audit, Trapped-Surface Collapse & Microscopic Corner $K_s(k)$)
+## What's New in `v5.0` (Phase 6 — Rotating Kerr Spin-Shielding, 4D $`S^4`$ Hodge/$`B_4`$ Analysis, Trapped-Surface Collapse & Microscopic Corner $`K_s(k)`$)
 
 ### Phase 6 — Resolving the Four Remaining Open Frontiers (Section 12, Fig. 12)
-- **Experiment 6A — Rotating Kerr Interior Cap Stability Phase Diagram (Audit #3 $\to$ Kerr):** Using the exact pole-free supersymmetric Darboux Kerr odd-parity spin-2 interior potential (contrasted against exterior Sasaki–Nakamura, whose denominator $Q=2r^4+a^2\Delta$ develops an interior pole for $\chi_K < 0.755$) across $\chi_K = a/M \in [0, 0.99]$, we discover **rapid-spin Cauchy-horizon shielding**: the inner horizon $r_-$ lifts the Schwarzschild Hardy divergence and completely eliminates Dirichlet tachyons above **$\chi_c^{\mathrm{Dir}} = 0.9354$** and Neumann tachyons above **$\chi_c^{\mathrm{Neu}} = 0.9893$** ($\lambda_{\min} > 0$ for every interior cap $r_{\Sigma_1} \in (r_-, r_+)$), while static Kerr scalar ($s=0$) and vector ghost ($s=1$) sectors stay strictly positive everywhere.
-- **Experiment 6B — Exact 4D Pentachoron $S^4$ Hodge Complex ($\Delta_0\dots\Delta_4$) & Christensen–Duff / Sen $B_4$ Audit:** Closed 4D pentachoron 4-spheres $S^4 \subset \mathbb{R}^5$ ($N_4 \in \{78, 188, 294\}$) satisfy exact $\chi(S^4)=2$, Betti `[1,0,0,0,1]`, chain nilpotency $\|d_{k+1}d_k\| = 0$, and 4D McKean–Singer supertrace $\operatorname{Str}(e^{-t\Delta}) \equiv 2$ to **`7.13e-14`**. Exact continuum $S^4$ spectra verify Minimal Scalar $B_4 = +29/90$, Maxwell $-31/45$, Christensen–Duff Graviton **$-571/45$** ($+212/45\,[E_4] - 783/45\,[\Lambda^2]$), and Gauss–Bonnet $E_4 = +212/45$ ($c_{\log}=+106/45$) to 8 digits, while scaling $\Delta_0$ to $V=160, N_4=3{,}402$ diagnoses an honest finite-$N_4$ UV lattice cutoff (`59.0%` IR error at $t=0.45$, setting $N_4 \gtrsim 10^5\text{--}10^6$ for direct non-topological discrete $a_4$ extraction).
-- **Experiment 6C — Large-Scale ($V=1{,}000, T\approx 6{,}610, \chi\equiv 0$) Discrete Trapped-Surface Collapse:** Scaling first-principles scalar Dirichlet backreaction to $V=1{,}000$ ($\sim 20{,}000$ causal events) drives core Regge curvature to **`+0.3684 rad`**, pinches the radial throat shell area $A(r=1)/A_{\mathrm{vac}}$ by **`52.8%`** (`142 → 67`), and chokes outward causal-graph flux $\Phi_{\mathrm{out}}(r\le 1 \to r\ge 2)$ by **`54.4%`** (`1,528 → 697`) while strictly holding $\chi \equiv 0$.
-- **Experiment 6D — Microscopic Derivation of $K_s(k)$ from Live 4-Simplex Corner 2-Spheres (Closing Audit #1's Final Footnote):** 8 nested shellable closed corner 2-spheres $S^2 = \partial B^3$ ($F_S \in [18, 192]$, area $s=F_S/2 \in [9, 96]$, exact $\chi_S=2$) carved from a live $V=1{,}000$ Pachner $\mathbb{T}^3$ obey the exact Weyl–Nyquist UV cutoff law **`k_max(s) = 0.6682 s^0.4834`** (theory $s^{0.500}$, 3.3% error), rendering Audit #1's focusing expectation automatically UV-finite, strictly positive, and area-independent across a full decade in corner area: **`<Ξ_s^disc(1)> = 0.0198 ± 0.0007`**.
+- **Experiment 6A — Rotating Kerr Interior Cap Stability Phase Diagram (Audit #3 → Kerr):** Using the exact pole-free supersymmetric Darboux Kerr odd-parity spin-2 interior potential (contrasted against exterior Sasaki–Nakamura, whose denominator $`Q = 2r^4 + a^2\Delta`$ develops an interior pole for $`\chi_K < 0.755`$) across $`\chi_K = a/M \in [0, 0.99]`$, we discover **rapid-spin Cauchy-horizon shielding**: the inner horizon $`r_-`$ lifts the Schwarzschild Hardy divergence and completely eliminates Dirichlet tachyons above **$`\chi_c^{\mathrm{Dir}} = 0.9354`$** and Neumann tachyons above **$`\chi_c^{\mathrm{Neu}} = 0.9893`$** ($`\lambda_{\min} > 0`$ for every interior cap $`r_{\Sigma_1} \in (r_-, r_+)`$), while static Kerr scalar ($`s=0`$) and vector ghost ($`s=1`$) sectors stay strictly positive everywhere.
+- **Experiment 6B — Exact 4D Pentachoron $`S^4`$ Hodge Complex ($`\Delta_0\dots\Delta_4`$) & Christensen–Duff / Sen $`B_4`$ Analysis:** Closed 4D pentachoron 4-spheres $`S^4 \subset \mathbb{R}^5`$ ($`N_4 \in \{78, 188, 294\}`$) satisfy exact $`\chi(S^4)=2`$, Betti `[1,0,0,0,1]`, chain nilpotency $`\|d_{k+1}d_k\| = 0`$, and 4D McKean–Singer supertrace $`\mathrm{Str}(e^{-t\Delta}) \equiv 2`$ to **`7.13e-14`**. Exact continuum $`S^4`$ spectra verify Minimal Scalar $`B_4 = +29/90`$, Maxwell $`-31/45`$, Christensen–Duff Graviton **$`-571/45`$** ($`+212/45\,[E_4] - 783/45\,[\Lambda^2]`$), and Gauss–Bonnet $`E_4 = +212/45`$ ($`c_{\log}=+106/45`$ multiplying $`\ln A_H = 2\ln a`$ in the fixed-mass mixed ensemble, Sen `arXiv:1205.0971` Eqs. (1.2), (1.4)) to 8 digits, while scaling $`\Delta_0`$ to $`V=160, N_4=3{,}402`$ diagnoses an honest finite-$`N_4`$ UV lattice cutoff (`59.0%` IR error at $`t=0.45`$, setting $`N_4 \gtrsim 10^5\text{--}10^6`$ for direct non-topological discrete $`a_4`$ extraction).
+- **Experiment 6C — Large-Scale ($`V=1{,}000, T\approx 6{,}610, \chi\equiv 0`$) Discrete Trapped-Surface Collapse:** Scaling first-principles scalar Dirichlet backreaction to $`V=1{,}000`$ ($`\sim 20{,}000`$ causal events) drives core Regge curvature to **`+0.3684 rad`**, pinches the radial throat shell area $`A(r=1)/A_{\mathrm{vac}}`$ by **`52.8%`** (`142 → 67`), and chokes outward causal-graph flux $`\Phi_{\mathrm{out}}(r\le 1 \to r\ge 2)`$ by **`54.4%`** (`1,528 → 697`) while strictly holding $`\chi \equiv 0`$.
+- **Experiment 6D — Microscopic Derivation of $`K_s(k)`$ from Live 4-Simplex Corner 2-Spheres (Closing Audit #1's Final Footnote):** 8 nested shellable closed corner 2-spheres $`S^2 = \partial B^3`$ ($`F_S \in [18, 192]`$, area $`s=F_S/2 \in [9, 96]`$, exact $`\chi_S=2`$) carved from a live $`V=1{,}000`$ Pachner $`\mathbb{T}^3`$ obey the exact Weyl–Nyquist UV cutoff law **`k_max(s) = 0.6682 s^0.4834`** (theory $`s^{0.500}`$, 3.3% error), rendering Audit #1's focusing expectation automatically UV-finite, strictly positive, and area-independent across a full decade in corner area: **`<Ξ_s^disc(1)> = 0.0198 ± 0.0007`**.
 
 ---
 
 ## Recap of `v4.0.0` (Phase 5 — Dynamical Semiclassical Backreaction, Live Hodge Supertrace & Multiway Superposition)
 
 ### Phase 5 — Dynamical Matter, Topological Self-Tuning & Quantum Superposition of 4-Simplices (Section 11, Fig. 11)
-- **Experiment 5A — First-Principles Regge–Einstein Backreaction (5 Seeds):** Coupling pure scalar Dirichlet energy $\frac{1}{2}\sum_{(u,v)\in E}(\phi_u - \phi_v)^2$ into exact $\chi=0$ Phase-4 Pachner $\mathbb{T}^3$ with **zero hardcoded curvature targets** spontaneously induces a **`+0.426 ± 0.073 rad` (`5.8σ`)** positive 3D Regge curvature well, **`+0.2151`** positive exact $W_1$ Ollivier–Ricci shift, **33% Raychaudhuri cross-sectional throat contraction** (`1.065 → 0.712`), **10% local 3-slice lightcone focusing**, and **26.5% dynamical energy screening** while keeping the exterior vacuum flat.
-- **Experiment 5B — Live Corner Hodge McKean–Singer Supertrace & Pentachoron Extraction of $q=257/302$:** Carving a shellable closed corner 2-sphere $S^2=\partial B^3$ ($V=33, E=93, F=62$ even triangles, Betti `[1,0,1]`) directly from a live Pachner $\mathbb{T}^3$ verifies 2D Regge Gauss–Bonnet (`1.07e-14`) and discrete Hodge–de Rham McKean–Singer supertrace $\operatorname{Str}(e^{-t\Delta_S}) \equiv 2$ (`7.82e-14`), driving even-triangle pentachoron clock traces to **`q = 0.851182`** (`257/302`), **`x² = 0.739386`** (`257/347`), and **`c_log = 2.355560`** (`+106/45`), whereas toroidal $\mathbb{T}^2$ controls ($\operatorname{Str} = 0$) shift cleanly to **`q = 0.5021`** (`1/2`) and **`x² = 0.3338`** (`1/3`).
-- **Experiment 5C — Multiway Superposition of Two 4D Pachner Geometries:** Evolving $|\Psi\rangle = \frac{1}{\sqrt{2}}(|\mathcal{M}_A\rangle + |\mathcal{M}_B\rangle)$ alongside classical mean-source $\mathcal{M}_{\bar{T}}$ reveals chaotic branchial 3-simplex butterfly decoherence (`|<Σ_A|Σ_B>|: 1.000 → 0.022`) plus a monotonic one-loop nonlinear semiclassical Einstein discrepancy via Jensen's inequality: **`ΔE^(2) = <δ_e>_Ψ - δ_e[T̄] = -0.0972 ± 0.0570 rad`** at $A_\phi = 5$.
+- **Experiment 5A — First-Principles Regge–Einstein Backreaction (5 Seeds):** Coupling pure scalar Dirichlet energy $`\frac{1}{2}\sum_{(u,v)\in E}(\phi_u - \phi_v)^2`$ into exact $`\chi=0`$ Phase-4 Pachner $`\mathbb{T}^3`$ with **zero hardcoded curvature targets** spontaneously induces a **`+0.426 ± 0.073 rad` (`5.8σ`)** positive 3D Regge curvature well, **`+0.2151`** positive exact $`W_1`$ Ollivier–Ricci shift, **33% Raychaudhuri cross-sectional throat contraction** (`1.065 → 0.712`), **10% local 3-slice lightcone focusing**, and **26.5% dynamical energy screening** while keeping the exterior vacuum flat.
+- **Experiment 5B — Live Corner Hodge McKean–Singer Supertrace & Pentachoron Extraction of $`q \approx 257/302`$:** Carving a shellable closed corner 2-sphere $`S^2=\partial B^3`$ ($`V=33, E=93, F=62`$ even triangles, Betti `[1,0,1]`) directly from a live Pachner $`\mathbb{T}^3`$ verifies 2D Regge Gauss–Bonnet (`1.07e-14`) and discrete Hodge–de Rham McKean–Singer supertrace $`\mathrm{Str}(e^{-t\Delta_S}) \equiv 2`$ (`7.82e-14`), driving finite-$`s_b`$ even-triangle pentachoron clock traces to **`q = 0.851182`** (asymptotic limit $`257/302 = 0.850993`$, `0.022%` residual), **`x² = 0.739386`** (asymptotic limit $`257/347 = 0.740634`$, `0.17%` residual), and **`c_log = 2.355560`** (Sen mixed-ensemble $`+106/45 = 2.355556`$), whereas toroidal $`\mathbb{T}^2`$ controls ($`\mathrm{Str} = 0`$) shift cleanly to **`q = 0.5021`** (limit $`1/2`$) and **`x² = 0.3338`** (limit $`1/3`$).
+- **Experiment 5C — Multiway Superposition of Two 4D Pachner Geometries:** Evolving $`|\Psi\rangle = \frac{1}{\sqrt{2}}(|\mathcal{M}_A\rangle + |\mathcal{M}_B\rangle)`$ alongside classical mean-source $`\mathcal{M}_{\bar{T}}`$ reveals chaotic branchial 3-simplex butterfly decoherence (`|<Σ_A|Σ_B>|: 1.000 → 0.022`) plus a monotonic one-loop nonlinear semiclassical Einstein discrepancy via Jensen's inequality: **`ΔE^(2) = <δ_e>_Ψ - δ_e[T̄] = -0.0972 ± 0.0570 rad`** at $`A_\phi = 5`$.
 
 ---
 
 ## Recap of `v3.0.0` (Phases 3 & 4 — Resolving the 4D Spin-2 Microscopic Rule Frontier)
 
 ### Phase 3 — 40,400-Rule Ruliad Hunt, Hubble-Breathing No-Go Law & 2-Rule Pachner Breakthrough (Section 9, Figs. 8–9)
-- **40,400-Rule Parallel Evolutionary Screen:** Screened **40,400 unique finite DPO rules** across 9 connected multi-edge LHS families under strict anti-degeneracy manifold filters → **11,626 manifold-valid rules**, 312 Pareto-optimal rules, and strictly confluent non-isomorphic champions (`C1`: 22/22, `C6`: 5/5, `C7`: 12/12 joins; $d_S \approx 2.75\text{--}3.11$), yet **zero** single strictly growing rules in the 4D spin-2 sweet spot.
-- **Cosmological Hubble-Breathing No-Go Law (Theorem 9.1):** Proves and numerically verifies ($3\times$ scale-up $N=185\to 550$, $|V|\approx 1{,}100$) that every strictly growing single rule ($\Delta E \ge +1$) injects mandatory isotropic expansion $\theta > 0$, collapsing traceless ADM spin-2 shear $f_{\mathrm{Weyl}}$ down to `0.19–0.28` at large $N$ and driving de Sitter $d_{\mathrm{MM}}$ drift ($4.0 \to 4.9$).
-- **2-Rule Volume-Preserving ($\Delta V = \Delta E = 0$) Pachner 2-2 Breakthrough:** Pairing confluent growth rules with a volume-preserving 2-2 shear flip quenches $|\theta|$ by **$9.7\times$** (`0.0612 -> 0.0063`), unlocking **`f_Weyl = 0.855`** on ternary `C6`, and locking binary `C1` onto **$d_S = 2.987$**, **$C_{\mathrm{diam}} = 0.892$**, and sustained **$f_{\mathrm{Weyl}} = 0.726 \pm 0.057$** across 4 seeds—while our honest local sub-diamond audit exposes a 2+1D binary local cone ceiling ($d_{\mathrm{MM}}^{\mathrm{loc}} = 2.704 \pm 0.247$ across 597 sub-diamonds).
+- **40,400-Rule Parallel Evolutionary Screen:** Screened **40,400 unique finite DPO rules** across 9 connected multi-edge LHS families under strict anti-degeneracy manifold filters → **11,626 manifold-valid rules**, 312 Pareto-optimal rules, and strictly confluent non-isomorphic champions (`C1`: 22/22, `C6`: 5/5, `C7`: 12/12 joins; $`d_S \approx 2.75\text{--}3.11`$), yet **zero** single strictly growing rules in the 4D spin-2 sweet spot.
+- **Cosmological Hubble-Breathing No-Go Law (Theorem 9.1):** Proves and numerically verifies ($`3\times`$ scale-up $`N=185\to 550`$, $`|V|\approx 1{,}100`$) that every strictly growing single rule ($`\Delta E \ge +1`$) injects mandatory isotropic expansion $`\theta > 0`$, collapsing traceless ADM spin-2 shear $`f_{\mathrm{Weyl}}`$ down to `0.19–0.28` at large $`N`$ and driving de Sitter $`d_{\mathrm{MM}}`$ drift ($`4.0 \to 4.9`$).
+- **2-Rule Volume-Preserving ($`\Delta V = \Delta E = 0`$) Pachner 2-2 Breakthrough:** Pairing confluent growth rules with a volume-preserving 2-2 shear flip quenches $`|\theta|`$ by **`9.7×`** (`0.0612 -> 0.0063`), unlocking **`f_Weyl = 0.855`** on ternary `C6`, and locking binary `C1` onto **$`d_S = 2.987`$**, **$`C_{\mathrm{diam}} = 0.892`$**, and sustained **$`f_{\mathrm{Weyl}} = 0.726 \pm 0.057`$** across 4 seeds—while our local sub-diamond audit exposes a 2+1D binary local cone ceiling ($`d_{\mathrm{MM}}^{\mathrm{loc}} = 2.704 \pm 0.247`$ across 597 sub-diamonds).
 
 ### Phase 4 — Exact 4D Simplicial Pachner (`2-3 / 3-2 / 1-4 / 4-1`) Causal Quantum Gravity (Section 10, Fig. 10)
-- **Exact Bi-Unitary 3-Manifold Bistellar Rules:** Implements the complete ergodic 3-manifold Pachner group ($R_{2\to 3}, R_{3\to 2}, R_{1\to 4}, R_{4\to 1}$; every rewrite attaches an exact 4-simplex pentachoron $\Delta^4$) with strict topological preservation ($\chi(M^3) = V - E + F - T \equiv 0$, 100% degree-2 triangles after $>6{,}300$ moves) and **$100.0\%$ (`35/35`) microscopic bi-unitary reversibility** ($R_{3\to 2} = R_{2\to 3}^\dagger$, $R_{4\to 1} = R_{1\to 4}^\dagger$), natively realizing Theorem 3.1's Hypothesis **(H2)**.
-- **Monotonic UV $\to$ IR Local Alexandrov Sub-Diamond Flow to $3.954 \pm 0.145$:** On stationary Regge-equilibrated periodic 3D Delaunay $\mathbb{T}^3$ ($V=650$, $6{,}645$ moves), local open Alexandrov sub-diamonds climb cleanly across volume scales ($2.659 \to 3.282 \to 3.735 \to \mathbf{3.954 \pm 0.145}$, $n=257$), beating both Phase 3's binary limit ($2.704$) and the exact 3+1D regular cubic $\ell_1$ lattice ceiling ($3.133$). Round 4D-ConvexHull $S^3$ ($V=650$, $6{,}355$ moves) climbs smoothly to **$3.654 \pm 0.152$** ($n=275$).
-- **Canonical CDT Dual Spectral Dimension Flow, Pure Spin-2 Shear & Three-Phase Controls:** On the 4-regular dual tetrahedron graph $G^*_{\mathrm{tet}}$, Phase-C $\mathbb{T}^3$ flows smoothly from UV $d_S(t=4) = 1.831$ to IR **$d_S(t=95) = 3.006$**, with stationary pure spin-2 shear **$f_{\mathrm{Weyl}} = 0.790$** ($\mathbb{T}^3$, $|\theta|=0.0065$) and **$0.947$** ($S^3$, $|\theta|=0.0041$), exact $W_1$ Ollivier–Ricci flatness ($\bar{\kappa}_{\mathrm{OR}} = -0.0486$ on $\mathbb{T}^3$, $-0.0139$ on $S^3$), and flat 3D Regge coordination ($\langle n_e\rangle = 5.222, 5.182$)—cleanly separated from explicit **Phase-B branched-polymer** ($d_H^{\mathrm{dual}} = 1.976 \approx 2$, $d_S \approx 4/3$) and **unfoliated Poisson-clock** ($d_{\mathrm{MM}}^{\mathrm{loc}} \to 1.333$ causal-tube collapse) falsification controls.
+- **Exact Bi-Unitary 3-Manifold Bistellar Rules:** Implements the complete ergodic 3-manifold Pachner group ($`R_{2\to 3}, R_{3\to 2}, R_{1\to 4}, R_{4\to 1}`$; every rewrite attaches an exact 4-simplex pentachoron $`\Delta^4`$) with strict topological preservation ($`\chi(M^3) = V - E + F - T \equiv 0`$, 100% degree-2 triangles after $`>6{,}300`$ moves) and **`100.0%` (`35/35`) microscopic bi-unitary reversibility** ($`R_{3\to 2} = R_{2\to 3}^\dagger`$, $`R_{4\to 1} = R_{1\to 4}^\dagger`$), natively realizing Theorem 3.1's Hypothesis **(H2)**.
+- **Monotonic UV → IR Local Alexandrov Sub-Diamond Flow to $`3.954 \pm 0.145`$:** On stationary Regge-equilibrated periodic 3D Delaunay $`\mathbb{T}^3`$ ($`V=650`$, $`6{,}645`$ moves), local open Alexandrov sub-diamonds climb cleanly across volume scales ($`2.659 \to 3.282 \to 3.735 \to \mathbf{3.954 \pm 0.145}`$, $`n=257`$), beating both Phase 3's binary limit ($`2.704`$) and the exact 3+1D regular cubic $`\ell_1`$ lattice ceiling ($`3.133`$). Round 4D-ConvexHull $`S^3`$ ($`V=650`$, $`6{,}355`$ moves) climbs smoothly to **$`3.654 \pm 0.152`$** ($`n=275`$).
+- **Canonical CDT Dual Spectral Dimension Flow, Pure Spin-2 Shear & Three-Phase Controls:** On the 4-regular dual tetrahedron graph $`G^*_{\mathrm{tet}}`$, Phase-C $`\mathbb{T}^3`$ flows smoothly from UV $`d_S(t=4) = 1.831`$ to IR **$`d_S(t=95) = 3.006`$**, with stationary pure spin-2 shear **$`f_{\mathrm{Weyl}} = 0.790`$** ($`\mathbb{T}^3`$, $`|\theta|=0.0065`$) and **$`0.947`$** ($`S^3`$, $`|\theta|=0.0041`$), exact $`W_1`$ Ollivier–Ricci flatness ($`\bar{\kappa}_{\mathrm{OR}} = -0.0486`$ on $`\mathbb{T}^3`$, $`-0.0139`$ on $`S^3`$), and flat 3D Regge coordination ($`\langle n_e\rangle = 5.222, 5.182`$)—cleanly separated from explicit **Phase-B branched-polymer** ($`d_H^{\mathrm{dual}} = 1.976 \approx 2`$, $`d_S \approx 4/3`$) and **unfoliated Poisson-clock** ($`d_{\mathrm{MM}}^{\mathrm{loc}} \to 1.333`$ causal-tube collapse) falsification controls.
 
 ---
 
 ## Recap of `v2.0.0` & `v1.0.x` Highlights (Phases 1–2, Sections 1–8)
-- **Sprint A (Audit Repairs & Interior Discovery):** Relationally smeared strictly positive clock ($\langle\widehat{\Xi}_s^{\mathrm{smear}}(1)\rangle \to \kappa^2/8$, Audit #1 closed); non-circular compact-resolvent bound ($\log d_{\mathrm{rad}}(s) \approx 2.15\,s^{3/4} < S_{\mathrm{BH}} = s$, Audit #2 closed); supercritical Hardy cap bound on odd $l=2$ Regge–Wheeler modes ($\epsilon_c^{\mathrm{Dir}}=0.0437\,r_h$, $\epsilon_c^{\mathrm{Neu}}=0.3610\,r_h$, Audit #3 discovery).
-- **Sprint B (Curved 4D Discrete Gravity & $\mathrm{ER}=\mathrm{EPR}$):** Exact curved 4D vacuum pp-wave causal set ($d_{\mathrm{MM}} \in [3.87, 4.01]$, $2.03\%$ Weyl anisotropy error); discrete Sorkin–Johnston boost (`RMSE = 0.0741`; 4D poset `0.0165`); bipartite $\mathrm{ER}=\mathrm{EPR}$ $(u_L+u_R)^{-4}$ focusing (`1.60e-15`).
-- **Sprint C & Part I:** 16-rule `wolfram-nullcone-bench`, constructive Sz.-Nagy bi-unitary DPO dilation in $U(38)$, machine-precision ZX-calculus verification (`< 3e-14`), categorical $\dagger$-SMC proof of all five Appendix E axioms, $\mathrm{Li}_2(e^{-2i/s})/(2s^2)$ UV transition, and Sen's $+106/45$ self-tuning at $q = 257/302$.
+- **Sprint A (Audit Repairs & Interior Discovery):** Relationally smeared strictly positive clock ($`\langle\widehat{\Xi}_s^{\mathrm{smear}}(1)\rangle \to \kappa^2/8`$, Audit #1 closed); non-circular compact-resolvent bound ($`\log d_{\mathrm{rad}}(s) \approx 2.15\,s^{3/4} < S_{\mathrm{BH}} = s`$, Audit #2 closed); supercritical Hardy cap bound on odd $`l=2`$ Regge–Wheeler modes ($`\epsilon_c^{\mathrm{Dir}}=0.0437\,r_h`$, $`\epsilon_c^{\mathrm{Neu}}=0.3610\,r_h`$, Audit #3 discovery).
+- **Sprint B (Curved 4D Discrete Gravity & ER=EPR):** Exact curved 4D vacuum pp-wave causal set ($`d_{\mathrm{MM}} \in [3.87, 4.01]`$, `2.03%` Weyl anisotropy error); discrete Sorkin–Johnston boost (`RMSE = 0.0741`; 4D poset `0.0165`); bipartite ER=EPR $`(u_L+u_R)^{-4}`$ focusing (`1.60e-15`).
+- **Sprint C & Part I:** 16-rule `wolfram-nullcone-bench`, constructive Sz.-Nagy bi-unitary DPO dilation in $`U(38)`$, machine-precision ZX-calculus verification (`< 3e-14`), categorical †-SMC proof of all five Appendix E.1 axioms of `arXiv:2611.34924`, $`\mathrm{Li}_2(e^{-2i/s})/(2s^2)`$ UV transition, and Sen's fixed-mass mixed-ensemble logarithmic coefficient $`+106/45`$ multiplying $`\ln A_H = 2\ln a`$ (Sen `arXiv:1205.0971`, Eqs. (1.2), (1.4)), with finite-$`s_b`$ self-tuning converging to asymptotic limits $`q \to 257/302 = 0.850993`$ (measured `0.851112`) and $`x^2 \to 257/347 = 0.740634`$ (measured `0.739675`).
+
+---
+
+## Repository Contents
+
+| Path | Description |
+| :--- | :--- |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled 18-page v5.0 working paper (all 12 figures, 33 references) |
+| [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
+| [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
+| [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
+| [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–6 scripts & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Figs. 8–12) |
+| [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 12 figures in dark presentation & 300-DPI Okabe–Ito print themes |
+| [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
+| [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
 ## Visual Summary (All 12 Reproducible Figures)
 
-### Phase 6 Figure (New in `v5.0.0`)
+### Phase 6 Figure (New in `v5.0`)
 
-#### Figure 12 — Phase 6: Rotating Kerr Spin-Shielding, 4D $S^4$ Pentachoron Hodge/$B_4$ Audit, $V=1{,}000$ Trapped-Surface Collapse & Microscopic Corner $K_s(k)$
+#### Figure 12 — Phase 6: Rotating Kerr Spin-Shielding, 4D $`S^4`$ Pentachoron Hodge/$`B_4`$ Audit, $`V=1{,}000`$ Trapped-Surface Collapse & Microscopic Corner $`K_s(k)`$
 ![Figure 12](figures/dark/fig12_phase6_kerr_a4_horizon_ks.png)
 
 ### Phase 5 Figure (`v4.0.0`)
 
-#### Figure 11 — Phase 5: Dynamical Regge–Einstein Backreaction, Live Hodge Supertrace ($q=257/302$ vs. $\mathbb{T}^2$ $q=1/2$) & Multiway Superposition
+#### Figure 11 — Phase 5: Dynamical Regge–Einstein Backreaction, Live Hodge Supertrace ($`q \approx 257/302`$ vs. $`\mathbb{T}^2`$ $`q \approx 1/2`$) & Multiway Superposition
 ![Figure 11](figures/dark/fig11_phase5_backreaction_and_sen_q.png)
 
 ### Phase 3–4 Figures (`v3.0.0`)
 
-#### Figure 8 — Phase 3: 40,400-Rule Ruliad Hunt, $3\times$ Scale-Up Drift & Deep Champion Audit
+#### Figure 8 — Phase 3: 40,400-Rule Ruliad Hunt, 3× Scale-Up Drift & Deep Champion Audit
 ![Figure 8](figures/dark/fig8_phase3_10k_rule_hunt.png)
 
 #### Figure 9 — Phase 3: Breaking the Cosmological Hubble-Breathing No-Go Law via Volume-Preserving 2-Rule Pachner Flips
 ![Figure 9](figures/dark/fig9_phase3_hubble_nogo_and_pachner_spin2.png)
 
-#### Figure 10 — Phase 4: Exact 4D Simplicial Pachner (`2-3/3-2/1-4/4-1`) UV $\to$ IR Alexandrov Flow, CDT Dual $d_S(t)$ & Phase 1–4 Scorecard
+#### Figure 10 — Phase 4: Exact 4D Simplicial Pachner (`2-3/3-2/1-4/4-1`) UV → IR Alexandrov Flow, CDT Dual $`d_S(t)`$ & Phase 1–4 Scorecard
 ![Figure 10](figures/dark/fig10_phase4_simplicial_pachner_4d.png)
 
 ### Phase 2 Figures (`v2.0.0`)
@@ -78,7 +95,7 @@ This repository contains the complete **v5.0.0** 18-page working paper, Overleaf
 #### Figure 5 — Sprint A: Relational Clock Smearing, Compact-Resolvent Bound, and Capped Schwarzschild Interior Spectrum
 ![Figure 5](figures/dark/fig5_sprint_a_repairs.png)
 
-#### Figure 6 — Sprint B: Exact Curved 4D pp-Wave Causal Set, Sorkin–Johnston Boost, and $\mathrm{ER}=\mathrm{EPR}$ Focusing
+#### Figure 6 — Sprint B: Exact Curved 4D pp-Wave Causal Set, Sorkin–Johnston Boost, and ER=EPR Focusing
 ![Figure 6](figures/dark/fig6_sprint_b_curved_4d.png)
 
 #### Figure 7 — Sprint C: 16-Rule 4D Spin-2 Screen, Bi-Unitary Sz.-Nagy DPO Lifting, and ZX-Calculus Verification
@@ -92,10 +109,10 @@ This repository contains the complete **v5.0.0** 18-page working paper, Overleaf
 #### Figure 2 — Discrete Raychaudhuri Shear Clock & Wigner UV Blowup (Audit #1)
 ![Figure 2](figures/dark/fig2_raychaudhuri_clock_and_wigner_audit.png)
 
-#### Figure 3 — Nonperturbative $\mathrm{Li}_2(e^{-2i/s})/(2s^2)$ vs. Perturbative $\log N$ UV Transition
+#### Figure 3 — Nonperturbative $`\mathrm{Li}_2(e^{-2i/s})/(2s^2)`$ vs. Perturbative $`\log N`$ UV Transition
 ![Figure 3](figures/dark/fig3_li2_uv_finiteness_transition.png)
 
-#### Figure 4 — Thermal Self-Tuning ($q = 257/302$, Sen $+106/45$) & Cyclic-Exhaustion Sign Flip (Audit #2)
+#### Figure 4 — Thermal Self-Tuning ($`q \to 257/302`$, Sen $`+106/45`$) & Cyclic-Exhaustion Sign Flip (Audit #2)
 ![Figure 4](figures/dark/fig4_sen_one_loop_and_cycle_audit.png)
 
 ---
@@ -143,7 +160,7 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
   title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v5.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Backreaction \& Rotating Kerr / Corner $K_s(k)$ Audits for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {5.0.0},
+  version      = {5.0.1},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
@@ -151,4 +168,5 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
 
 ## License
-MIT License for code (`run_all_simulations.py`, `run_v2_sprints.py`, `v3_pachner_hunt/*.py`, `wolfram_nullcone_formalization.wl`); CC-BY 4.0 for manuscript, documentation, and figures.
+- **Code** (`*.py`, `*.wl`): [MIT License](LICENSE)
+- **Manuscript, Documentation & Figures** (`paper.tex`, `paper_print.html`, `wolfram_nullcone_2611_34924.pdf`, `README.md`, `figures/`): [CC BY 4.0](LICENSE-CC-BY-4.0)

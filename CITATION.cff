@@ -11,7 +11,7 @@ repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.
 doi: "10.5281/zenodo.24602840"
 url: "https://doi.org/10.5281/zenodo.24602840"
 date-released: "2026-11-27"
-version: "5.0.0"
+version: "5.0.1"
 license: MIT
 keywords:
   - wolfram-physics
