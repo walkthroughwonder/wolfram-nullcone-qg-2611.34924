@@ -1,16 +1,26 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v4.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v5.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, Exact 4D Simplicial Pachner Gravity & Semiclassical Backreaction for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Backreaction & Rotating Kerr / Corner $K_s(k)$ Audits for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI:** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v4.0 Paper (15-page PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–5:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI:** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v5.0 Paper (18-page PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–6:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v4.0.0** 15-page working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all eleven publication figures formalizing, auditing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v5.0.0** 18-page working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all twelve publication figures formalizing, auditing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v4.0.0` (Phase 5 — Dynamical Semiclassical Backreaction, Live Hodge Supertrace & Multiway Superposition)
+## What's New in `v5.0.0` (Phase 6 — Rotating Kerr Spin-Shielding, 4D $S^4$ Hodge/$B_4$ Audit, Trapped-Surface Collapse & Microscopic Corner $K_s(k)$)
+
+### Phase 6 — Resolving the Four Remaining Open Frontiers (Section 12, Fig. 12)
+- **Experiment 6A — Rotating Kerr Interior Cap Stability Phase Diagram (Audit #3 $\to$ Kerr):** Using the exact pole-free supersymmetric Darboux Kerr odd-parity spin-2 interior potential (contrasted against exterior Sasaki–Nakamura, whose denominator $Q=2r^4+a^2\Delta$ develops an interior pole for $\chi_K < 0.755$) across $\chi_K = a/M \in [0, 0.99]$, we discover **rapid-spin Cauchy-horizon shielding**: the inner horizon $r_-$ lifts the Schwarzschild Hardy divergence and completely eliminates Dirichlet tachyons above **$\chi_c^{\mathrm{Dir}} = 0.9354$** and Neumann tachyons above **$\chi_c^{\mathrm{Neu}} = 0.9893$** ($\lambda_{\min} > 0$ for every interior cap $r_{\Sigma_1} \in (r_-, r_+)$), while static Kerr scalar ($s=0$) and vector ghost ($s=1$) sectors stay strictly positive everywhere.
+- **Experiment 6B — Exact 4D Pentachoron $S^4$ Hodge Complex ($\Delta_0\dots\Delta_4$) & Christensen–Duff / Sen $B_4$ Audit:** Closed 4D pentachoron 4-spheres $S^4 \subset \mathbb{R}^5$ ($N_4 \in \{78, 188, 294\}$) satisfy exact $\chi(S^4)=2$, Betti `[1,0,0,0,1]`, chain nilpotency $\|d_{k+1}d_k\| = 0$, and 4D McKean–Singer supertrace $\operatorname{Str}(e^{-t\Delta}) \equiv 2$ to **`7.13e-14`**. Exact continuum $S^4$ spectra verify Minimal Scalar $B_4 = +29/90$, Maxwell $-31/45$, Christensen–Duff Graviton **$-571/45$** ($+212/45\,[E_4] - 783/45\,[\Lambda^2]$), and Gauss–Bonnet $E_4 = +212/45$ ($c_{\log}=+106/45$) to 8 digits, while scaling $\Delta_0$ to $V=160, N_4=3{,}402$ diagnoses an honest finite-$N_4$ UV lattice cutoff (`59.0%` IR error at $t=0.45$, setting $N_4 \gtrsim 10^5\text{--}10^6$ for direct non-topological discrete $a_4$ extraction).
+- **Experiment 6C — Large-Scale ($V=1{,}000, T\approx 6{,}610, \chi\equiv 0$) Discrete Trapped-Surface Collapse:** Scaling first-principles scalar Dirichlet backreaction to $V=1{,}000$ ($\sim 20{,}000$ causal events) drives core Regge curvature to **`+0.3684 rad`**, pinches the radial throat shell area $A(r=1)/A_{\mathrm{vac}}$ by **`52.8%`** (`142 → 67`), and chokes outward causal-graph flux $\Phi_{\mathrm{out}}(r\le 1 \to r\ge 2)$ by **`54.4%`** (`1,528 → 697`) while strictly holding $\chi \equiv 0$.
+- **Experiment 6D — Microscopic Derivation of $K_s(k)$ from Live 4-Simplex Corner 2-Spheres (Closing Audit #1's Final Footnote):** 8 nested shellable closed corner 2-spheres $S^2 = \partial B^3$ ($F_S \in [18, 192]$, area $s=F_S/2 \in [9, 96]$, exact $\chi_S=2$) carved from a live $V=1{,}000$ Pachner $\mathbb{T}^3$ obey the exact Weyl–Nyquist UV cutoff law **`k_max(s) = 0.6682 s^0.4834`** (theory $s^{0.500}$, 3.3% error), rendering Audit #1's focusing expectation automatically UV-finite, strictly positive, and area-independent across a full decade in corner area: **`<Ξ_s^disc(1)> = 0.0198 ± 0.0007`**.
+
+---
+
+## Recap of `v4.0.0` (Phase 5 — Dynamical Semiclassical Backreaction, Live Hodge Supertrace & Multiway Superposition)
 
 ### Phase 5 — Dynamical Matter, Topological Self-Tuning & Quantum Superposition of 4-Simplices (Section 11, Fig. 11)
 - **Experiment 5A — First-Principles Regge–Einstein Backreaction (5 Seeds):** Coupling pure scalar Dirichlet energy $\frac{1}{2}\sum_{(u,v)\in E}(\phi_u - \phi_v)^2$ into exact $\chi=0$ Phase-4 Pachner $\mathbb{T}^3$ with **zero hardcoded curvature targets** spontaneously induces a **`+0.426 ± 0.073 rad` (`5.8σ`)** positive 3D Regge curvature well, **`+0.2151`** positive exact $W_1$ Ollivier–Ricci shift, **33% Raychaudhuri cross-sectional throat contraction** (`1.065 → 0.712`), **10% local 3-slice lightcone focusing**, and **26.5% dynamical energy screening** while keeping the exterior vacuum flat.
@@ -40,9 +50,14 @@ This repository contains the complete **v4.0.0** 15-page working paper, Overleaf
 
 ---
 
-## Visual Summary (All 11 Reproducible Figures)
+## Visual Summary (All 12 Reproducible Figures)
 
-### Phase 5 Figure (New in `v4.0.0`)
+### Phase 6 Figure (New in `v5.0.0`)
+
+#### Figure 12 — Phase 6: Rotating Kerr Spin-Shielding, 4D $S^4$ Pentachoron Hodge/$B_4$ Audit, $V=1{,}000$ Trapped-Surface Collapse & Microscopic Corner $K_s(k)$
+![Figure 12](figures/dark/fig12_phase6_kerr_a4_horizon_ks.png)
+
+### Phase 5 Figure (`v4.0.0`)
 
 #### Figure 11 — Phase 5: Dynamical Regge–Einstein Backreaction, Live Hodge Supertrace ($q=257/302$ vs. $\mathbb{T}^2$ $q=1/2$) & Multiway Superposition
 ![Figure 11](figures/dark/fig11_phase5_backreaction_and_sen_q.png)
@@ -85,7 +100,7 @@ This repository contains the complete **v4.0.0** 15-page working paper, Overleaf
 
 ---
 
-## Quick Reproduction (Phases 1–4)
+## Quick Reproduction (Phases 1–6)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -109,6 +124,9 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase4_pachner_4d_simplicial.py
 # Phase 5: Dynamical Backreaction, Live Hodge Supertrace & Multiway Superposition (Figure 11)
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase5_backreaction_and_sen_q.py
 
+# Phase 6: Kerr Spin-Shielding, 4D S^4 Hodge/B_4, V=1,000 Collapse & Corner K_s(k) (Figure 12)
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase6_kerr_a4_horizon_ks.py
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -120,12 +138,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV4,
+@misc{Rosero2026WolframNullConeV5,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v4.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, Exact 4D Simplicial Pachner Gravity \& Semiclassical Backreaction for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v5.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Backreaction \& Rotating Kerr / Corner $K_s(k)$ Audits for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {4.0.0},
+  version      = {5.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
