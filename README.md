@@ -1,16 +1,25 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v3.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v4.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical $\dagger$-SMC Realization, Analytical Repairs, Curved 4D Gravity, 40,400-Rule Spin-2 Hunt, and Exact 4D Simplicial Pachner Gravity for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, Exact 4D Simplicial Pachner Gravity & Semiclassical Backreaction for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI:** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v3.0 Paper (14-page PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–4:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI:** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v4.0 Paper (15-page PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–5:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v3.0.0** 14-page working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all ten publication figures formalizing, auditing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v4.0.0** 15-page working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all eleven publication figures formalizing, auditing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v3.0.0` (Phases 3 & 4 — Resolving the 4D Spin-2 Microscopic Rule Frontier)
+## What's New in `v4.0.0` (Phase 5 — Dynamical Semiclassical Backreaction, Live Hodge Supertrace & Multiway Superposition)
+
+### Phase 5 — Dynamical Matter, Topological Self-Tuning & Quantum Superposition of 4-Simplices (Section 11, Fig. 11)
+- **Experiment 5A — First-Principles Regge–Einstein Backreaction (5 Seeds):** Coupling pure scalar Dirichlet energy $\frac{1}{2}\sum_{(u,v)\in E}(\phi_u - \phi_v)^2$ into exact $\chi=0$ Phase-4 Pachner $\mathbb{T}^3$ with **zero hardcoded curvature targets** spontaneously induces a **`+0.426 ± 0.073 rad` (`5.8σ`)** positive 3D Regge curvature well, **`+0.2151`** positive exact $W_1$ Ollivier–Ricci shift, **33% Raychaudhuri cross-sectional throat contraction** (`1.065 → 0.712`), **10% local 3-slice lightcone focusing**, and **26.5% dynamical energy screening** while keeping the exterior vacuum flat.
+- **Experiment 5B — Live Corner Hodge McKean–Singer Supertrace & Pentachoron Extraction of $q=257/302$:** Carving a shellable closed corner 2-sphere $S^2=\partial B^3$ ($V=33, E=93, F=62$ even triangles, Betti `[1,0,1]`) directly from a live Pachner $\mathbb{T}^3$ verifies 2D Regge Gauss–Bonnet (`1.07e-14`) and discrete Hodge–de Rham McKean–Singer supertrace $\operatorname{Str}(e^{-t\Delta_S}) \equiv 2$ (`7.82e-14`), driving even-triangle pentachoron clock traces to **`q = 0.851182`** (`257/302`), **`x² = 0.739386`** (`257/347`), and **`c_log = 2.355560`** (`+106/45`), whereas toroidal $\mathbb{T}^2$ controls ($\operatorname{Str} = 0$) shift cleanly to **`q = 0.5021`** (`1/2`) and **`x² = 0.3338`** (`1/3`).
+- **Experiment 5C — Multiway Superposition of Two 4D Pachner Geometries:** Evolving $|\Psi\rangle = \frac{1}{\sqrt{2}}(|\mathcal{M}_A\rangle + |\mathcal{M}_B\rangle)$ alongside classical mean-source $\mathcal{M}_{\bar{T}}$ reveals chaotic branchial 3-simplex butterfly decoherence (`|<Σ_A|Σ_B>|: 1.000 → 0.022`) plus a monotonic one-loop nonlinear semiclassical Einstein discrepancy via Jensen's inequality: **`ΔE^(2) = <δ_e>_Ψ - δ_e[T̄] = -0.0972 ± 0.0570 rad`** at $A_\phi = 5$.
+
+---
+
+## Recap of `v3.0.0` (Phases 3 & 4 — Resolving the 4D Spin-2 Microscopic Rule Frontier)
 
 ### Phase 3 — 40,400-Rule Ruliad Hunt, Hubble-Breathing No-Go Law & 2-Rule Pachner Breakthrough (Section 9, Figs. 8–9)
 - **40,400-Rule Parallel Evolutionary Screen:** Screened **40,400 unique finite DPO rules** across 9 connected multi-edge LHS families under strict anti-degeneracy manifold filters → **11,626 manifold-valid rules**, 312 Pareto-optimal rules, and strictly confluent non-isomorphic champions (`C1`: 22/22, `C6`: 5/5, `C7`: 12/12 joins; $d_S \approx 2.75\text{--}3.11$), yet **zero** single strictly growing rules in the 4D spin-2 sweet spot.
@@ -31,9 +40,14 @@ This repository contains the complete **v3.0.0** 14-page working paper, Overleaf
 
 ---
 
-## Visual Summary (All 10 Reproducible Figures)
+## Visual Summary (All 11 Reproducible Figures)
 
-### Phase 3–4 Figures (New in `v3.0.0`)
+### Phase 5 Figure (New in `v4.0.0`)
+
+#### Figure 11 — Phase 5: Dynamical Regge–Einstein Backreaction, Live Hodge Supertrace ($q=257/302$ vs. $\mathbb{T}^2$ $q=1/2$) & Multiway Superposition
+![Figure 11](figures/dark/fig11_phase5_backreaction_and_sen_q.png)
+
+### Phase 3–4 Figures (`v3.0.0`)
 
 #### Figure 8 — Phase 3: 40,400-Rule Ruliad Hunt, $3\times$ Scale-Up Drift & Deep Champion Audit
 ![Figure 8](figures/dark/fig8_phase3_10k_rule_hunt.png)
@@ -92,6 +106,9 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 test_hubble_theorem_and_pachner
 # Phase 4: Exact 4D Simplicial Pachner (2-3 / 3-2 / 1-4 / 4-1) Causal Gravity (Figure 10)
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase4_pachner_4d_simplicial.py
 
+# Phase 5: Dynamical Backreaction, Live Hodge Supertrace & Multiway Superposition (Figure 11)
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase5_backreaction_and_sen_q.py
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -103,12 +120,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV3,
+@misc{Rosero2026WolframNullConeV4,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v3.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, Curved 4D Gravity, 40,400-Rule Spin-2 Hunt, and Exact 4D Simplicial Pachner Gravity for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v4.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, Exact 4D Simplicial Pachner Gravity \& Semiclassical Backreaction for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {3.0.0},
+  version      = {4.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
