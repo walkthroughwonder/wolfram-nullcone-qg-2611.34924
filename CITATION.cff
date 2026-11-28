@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v6.0): Categorical dagger-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Dynamical Klein-Gordon, 4D DEC & Kerr Audits for arXiv:2611.34924"
-message: "If you use this formalization, Phase-2 repairs, curved 4D discrete gravity suite, 40,400-rule Ruliad search, exact 4D simplicial Pachner gravity, Phase-5 backreaction/superposition, Phase-6 Kerr/S^4/trapped-surface/corner-K_s, or Phase-7 live Klein-Gordon/4D-DEC/Kerr-poset/edge-mode code, please cite it as below."
+title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v7.0): Categorical dagger-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Whitney Maxwell DEC, Choptuik Collapse & Kerr-Newman for arXiv:2611.34924"
+message: "If you use this formalization, Phase-2 repairs, curved 4D discrete gravity suite, 40,400-rule Ruliad search, exact 4D simplicial Pachner gravity, Phase-5 backreaction/superposition, Phase-6 Kerr/S^4/trapped-surface/corner-K_s, Phase-7 live Klein-Gordon/4D-DEC/Kerr-poset/edge-mode, or Phase-8 Whitney-Maxwell-DEC/Choptuik/Kerr-Newman/SU(2)_k code, please cite it as below."
 type: software
 authors:
   - family-names: "Rosero"
@@ -11,7 +11,7 @@ repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.
 doi: "10.5281/zenodo.24602840"
 url: "https://doi.org/10.5281/zenodo.24602840"
 date-released: "2026-11-27"
-version: "6.0.0"
+version: "7.0.0"
 license: MIT
 keywords:
   - wolfram-physics
@@ -19,7 +19,11 @@ keywords:
   - pachner-moves
   - causal-dynamical-triangulations
   - regge-calculus
-  - kerr-black-hole
+  - kerr-newman-black-hole
+  - choptuik-collapse
+  - whitney-forms
+  - discrete-exterior-calculus
+  - su2-intertwiners
   - trapped-surface
   - semiclassical-backreaction
   - hodge-laplacian

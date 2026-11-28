@@ -1,16 +1,32 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v6.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v7.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical †-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Dynamical Klein–Gordon, 4D DEC & Kerr Audits for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical †-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Whitney Maxwell DEC, Choptuik Collapse & Kerr–Newman for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v6.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–7:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v7.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–8:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v6.0.0** working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all thirteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v7.0.0** working paper, Overleaf-ready LaTeX source, reproducible Python & Wolfram Language simulation suites, and all fourteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v6.0.0` (Phase 7 — Real-Time Klein–Gordon + 4D Pachner Gravity, 4D Geometric DEC on $`S^4`$, Rotating Kerr Frame-Dragging & Corner Edge-Mode Area Law)
+## What's New in `v7.0.0` (Phase 8 — 4D Whitney 1-Form Maxwell DEC, Discrete Choptuik Collapse, 2D Kerr–Newman Interior Shielding & Live-Corner $`\mathrm{SU}(2)_k`$ vs. Sen $`+106/45`$)
+
+### Phase 8 — Tier I of the 10-Phase Roadmap: Gauge-Exact 4D Whitney Photons, Choptuik Threshold, Charged-Rotating Interiors & Non-Abelian Edge Modes (Section 14, Fig. 14)
+- **Experiment 8A — Exact 4D Whitney 1-Form Maxwell Hodge Star $`\star_1`$ & Scalar 4D DEC $`B_4`$ Convergence on $`S^4`$:**
+  - **Scalar 4D DEC ($`N_4 = 1{,}344 \to 9{,}728`$):** Mean heat-kernel window error ($`t \in [0.22, 0.56]`$) drops monotonically `13.59% → 6.69% → 3.77% →` **`3.00%`** at $`V=440, N_4=9{,}728`$ ($`B_0=0.1359`$ vs. `1/6`, $`B_2=0.4751`$ vs. `1/3`). We diagnose why $`B_4 = +29/90`$ remains ill-conditioned at `3.00%` total trace error (since $`B_4 t^2`$ contributes only `~13%` of $`t^2 K_0(t)`$ at $`t=0.40`$, requiring `<0.1%` total error at $`N_4 \gtrsim 10^5`$ in Phase 9).
+  - **Exact 4D Whitney 1-Form Maxwell Edge Elements ($`K_1^{\mathrm{curl}}, M_1`$):** On raw pentachoron $`S^4`$ ($`V \in \{36, 56, 84\}, E \in \{328, 587, 964\}, N_4 \in \{452, 850, 1{,}436\}`$), exact 4D Whitney 1-forms enforce **exact $`V - 1`$ Maxwell gauge zero modes (`35/35`, `55/55`, `83/83`; zero spurious modes)**, resolve the **10-fold $`SO(5)`$ $`n=1`$ photon multiplet to `6.2701 ± 0.0196` (exact `6.000`, `0.3%` splitting!)**, and cut coexact IR heat-kernel error at $`t=0.50`$ to **`24.37%`**.
+- **Experiment 8B — Discrete Choptuik Critical Collapse Amplitude Scan ($`V=650, \chi \equiv 0`$):** Scanning 10 initial Gaussian Klein–Gordon wavepacket amplitudes $`A_0 \in [0.0, 10.0]`$ with full unbiased causal Pachner `2-3`/`3-2` sweeps locates a crisp discrete Choptuik crossover at **$`A_0^* = 3.58`$**: core Regge curvature climbs from `+0.0610 rad` ($`A_0=0`$) to **`+0.2353 rad`** ($`A_0=6.0`$), radial throat pinching deepens to **`10.7%`** ($`A_0=7.8`$), and discrete Shapiro geodesic delay climbs monotonically **`+0.000 → +0.250 → +0.625 → +0.688 → +1.000` full geodesic hops** while strictly preserving $`\chi \equiv 0`$.
+- **Experiment 8C — 2D Charged Rotating Kerr–Newman $`(a/M, Q/M)`$ Interior Shielding Phase Diagram & Exact Teukolsky $`s=-2`$:** Mapping the complete pole-free Kerr–Newman odd-parity spin-2 operator across polar angle $`\theta = \mathrm{atan2}(Q, a) \in [0^\circ, 90^\circ]`$ (matching Phase 6A Darboux Kerr at $`Q=0`$ and exact Chandrasekhar–Moncrief Reissner–Nordström at $`a=0`$) discovers that **electric charge shields interior Hardy tachyons nearly twice as strongly as spin**:
+  - Pure Kerr ($`\theta = 0^\circ`$): $`\chi_c^{\mathrm{Dir}} = \mathbf{0.9354}`$, $`\chi_c^{\mathrm{Neu}} = \mathbf{0.9893}`$.
+  - Equal spin–charge ($`\theta = 45^\circ`$): $`\rho_c^{\mathrm{Dir}} = \mathbf{0.8679}`$, $`\rho_c^{\mathrm{Neu}} = \mathbf{0.9317}`$.
+  - **Pure Reissner–Nordström ($`\theta = 90^\circ`$):** **$`q_c^{\mathrm{Dir}} = 0.5326`$**, **$`q_c^{\mathrm{Neu}} = 0.5931`$** (coupled axial electromagnetic mode strictly positive everywhere, $`\lambda_{\min}^{\mathrm{EM}} \ge +0.1161`$).
+  - **Exact Analytical Teukolsky Theorem (SymPy):** The static $`s=-2, \ell=2`$ Teukolsky Weyl-scalar equation on Kerr admits the exact closed-form nodeless interior ground state $`R(r) = \Delta(r)^2 > 0`$ on $`(r_-, r_+)`$, proving strict positivity $`\lambda_{\min}^{\mathrm{Teukolsky}} > 0`$ for every interior cap $`r_{\mathrm{cap}} > r_-`$.
+- **Experiment 8D — Live-Corner Non-Abelian $`\mathrm{SU}(2)_k`$ Intertwiners vs. Sen $`+106/45`$ Logarithmic Split:** Evaluating exact Verlinde $`\mathrm{SU}(2)_k`$ ($`k=40, 200`$) and Catalan singlet intertwiner dimensions across all 8 live Phase-7 Pachner corner 2-spheres ($`s \in [9, 96], b_1(S^*) \equiv s+1, \chi = 2`$) reproduces Catalan $`\ln C_s`$ to 5 digits (`8.489 → 125.654`) and extracts an exact logarithmic split between LQG $`\mathrm{SU}(2)`$ singlets (**$`c_{\log}^{\mathrm{LQG}} = -1.4671`$**, exact $`-3/2 = -1.5000`$) and mixed-ensemble 4D gravity (**$`c_{\log}^{\mathrm{grav}} = +2.3556`$**, exact Sen $`+106/45`$), giving **$`\Delta c_{\log} = +3.8226`$** (exact $`+347/90 = +3.8556`$, `0.85%` residual).
+
+---
+
+## Recap of `v6.0.0` (Phase 7 — Real-Time Klein–Gordon + 4D Pachner Gravity, 4D Geometric DEC on $`S^4`$, Rotating Kerr Frame-Dragging & Corner Edge-Mode Area Law)
 
 ### Phase 7 — Pushing Into Live PDE Backreaction, Geometric DEC, 4D Kerr Posets & Horizon Edge Modes (Section 13, Fig. 13)
 - **Experiment 7A — Real-Time Co-Evolving Symplectic Klein–Gordon Wave $`\phi(x, t)`$ + Live 4D Pachner Gravity ($`\chi \equiv 0`$):** Co-evolving a live massive Klein–Gordon scalar field ($`m^2=1.0`$, static symplectic Hamiltonian drift $`|\Delta H/H| = 0.00431`$) two-way with Metropolis Pachner `2-3`/`3-2` sweeps via conserved edge stress-energy $`T_{00}(t)`$ drives monotonic real-time Regge curvature (`+0.0646 → +0.1411 rad`, peak `+0.1429 rad`), dynamic throat pinching (`0.950 → 0.931`), and a **strictly positive discrete Shapiro delay** (`+0.375 → +0.750` geodesic hops; probe delay `Δt = +0.028..+0.035`) on a live $`\chi \equiv 0`$ manifold.
@@ -64,22 +80,27 @@ This repository contains the complete **v6.0.0** working paper, Overleaf-ready L
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v6.0 working paper (all 13 figures, 33 references) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v7.0 working paper (all 14 figures, 33 references) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–7 scripts & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Figs. 8–13) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–8 scripts & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, Figs. 8–14) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 13 figures in dark presentation & 300-DPI Okabe–Ito print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 14 figures in dark presentation & 300-DPI Okabe–Ito print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 13 Reproducible Figures)
+## Visual Summary (All 14 Reproducible Figures)
 
-### Phase 7 Figure (New in `v6.0.0`)
+### Phase 8 Figure (New in `v7.0.0`)
+
+#### Figure 14 — Phase 8: 4D Whitney 1-Form Maxwell DEC on $`S^4`$, Discrete Choptuik Critical Collapse, 2D Kerr–Newman Interior Phase Diagram & Live-Corner $`\mathrm{SU}(2)_k`$ vs. Sen $`+106/45`$
+![Figure 14](figures/dark/fig14_phase8_dec_b4_choptuik_kn_su2.png)
+
+### Phase 7 Figure (`v6.0.0`)
 
 #### Figure 13 — Phase 7: Real-Time Klein–Gordon + 4D Pachner, Exact 4D Geometric DEC on $`S^4`$, 4D Kerr Causal Set Frame-Dragging & Corner Edge-Mode Area Law
 ![Figure 13](figures/dark/fig13_phase7_dyn_kg_dec_kerr_edgemodes.png)
@@ -132,7 +153,7 @@ This repository contains the complete **v6.0.0** working paper, Overleaf-ready L
 
 ---
 
-## Quick Reproduction (Phases 1–7)
+## Quick Reproduction (Phases 1–8)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -162,6 +183,9 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase6_kerr_a4_horizon_ks.py
 # Phase 7: Live Klein-Gordon + 4D Pachner, 4D DEC S^4, Kerr Posets & Corner Edge Modes (Figure 13)
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase7_dyn_kg_dec_kerr_edgemodes.py
 
+# Phase 8: 4D Whitney Maxwell DEC, Choptuik Collapse, 2D Kerr-Newman & SU(2)_k Edge Modes (Figure 14)
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase8_dec_b4_choptuik_kn_su2.py
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -173,12 +197,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV6,
+@misc{Rosero2026WolframNullConeV7,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v6.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Dynamical Klein--Gordon, 4D DEC \& Kerr Audits for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v7.0): Categorical $\dagger$-SMC Realization, Analytical Repairs, 40,400-Rule Spin-2 Hunt, 4D Simplicial Pachner Gravity, Whitney Maxwell DEC, Choptuik Collapse \& Kerr--Newman for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {6.0.0},
+  version      = {7.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
