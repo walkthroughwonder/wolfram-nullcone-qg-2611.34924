@@ -1,16 +1,30 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v9.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v10.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical †-SMC Realization, Compiled C++20 4D Pachner ($`V=10^5`$), Direct Simplicial $`B_4=+29/90`$, Propagating Spin-2 Gravitational Waves & Graviton–Graviton Scattering for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical †-SMC, C++20 4D Pachner ($`V=10^5`$), Propagating Spin-2 Gravitons & Purely Simplicial Extraction of Christensen–Duff ($`-571/45`$) and Sen ($`+106/45`$) for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v9.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines:** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp) & [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–10:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v10.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines:** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp) & [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–11:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v9.0.0** working paper, Overleaf-ready LaTeX source, standalone zero-dependency C++20 4D Pachner and 3+1D spin-2 gravitational-wave engines, reproducible Python & Wolfram Language simulation suites, and all sixteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v10.0.0** working paper, Overleaf-ready LaTeX source, four standalone zero-dependency C++20 engines (4D Pachner, 3+1D spin-2 gravitational waves, curved $`P_3`$ $`S^4`$ Lichnerowicz, and Euclidean Schwarzschild Banded Takahashi–Talbot), reproducible Python & Wolfram Language simulation suites, and all seventeen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v9.0.0` (Phase 10 — Propagating Spin-2 Gravitational Waves, Discrete UV Dispersion, Live-Topology Pachner Shear & Graviton–Graviton Scattering)
+## What's New in `v10.0.0` (Phase 11 — Purely Simplicial 4D Regge–Lichnerowicz Hessian, Christensen–Duff $`-571/45`$, Sen $`+106/45`$ & Zero-Continuum-Input Closure of Phase 5B)
+
+### Phase 11 — Closing the Final Continuum Analytical Input: First-Principles 1-Loop Graviton Anomalies on $`S^4`$ and $`S^2\times D^2`$ (Section 17, Fig. 17)
+- **Experiment 11A — 4D Regge–Einstein Action, Exact $`\mathbb{T}^4`$ Hessian, Discrete 4D de Donder Lifting & Roček–Williams Audit:** Extending Phase 10A to 4D pentachora ([`exp11a_regge_4d_hessian.py`](v3_pachner_hunt/exp11a_regge_4d_hessian.py)) verifies the 4D Schläfli identity to **`1.785e-10`**, converges unit-volume $`S^4`$ Regge curvature $`R_{\mathrm{Regge}} = 13.65 \to 12.616`$ ($`V=32\to 165, N_4=362\to 3{,}266`$, vs. exact `12.0`), and diagonalizes the exact 4D Regge Hessian on an irregular jittered $`3\times 3\times 3\times 6`$ periodic $`\mathbb{T}^4`$ ($`V=162, E=2{,}430, N_4=3{,}888, \chi_4\equiv 0`$, flat floor `5.33e-15`, diffeo residual `2.14e-9`): **exact `654/654` ($`4V+6`$) bare zero modes** are lifted cleanly to **exact `10/10`** flat-torus moduli by discrete 4D de Donder gauge fixing (`644/644` diffeomorphism zeros lifted; invariant 5-pol TT $`c_{\mathrm{gw}} = 0.9035 \to 0.9073`$). Auditing the `15` edges/vertex minus `10` metric components/vertex quantitatively diagnoses **`5/v` Roček–Williams non-metric edge spikes** (`81` extra negative lattice spikes: `242` vs. $`V-1=161`$), proving why 1-loop 4D heat-kernel traces require conforming 10-tensor curved pentachora.
+- **Experiment 11B — Curved Cubic $`P_3`$ 4D Pentachoron $`S^4`$ Extraction of Christensen–Duff's $`-571/45`$ (ZERO Continuum Input):** Our compiled 16-thread C++20 engine ([`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp) + [`exp11b_s4_christensen_duff.py`](v3_pachner_hunt/exp11b_s4_christensen_duff.py)) assembles 35-node cubic $`P_3`$ curved 4D pentachora on $`S^4\subset\mathbb{R}^5`$ ($`V=16\to 28, N_4=104\to 294, N_{\mathrm{dof},L}=4{,}400\to 11{,}180`$, $`\mathrm{Vol}_4/\mathrm{Vol}(S^4)=0.99933`$) using strictly-positive 256-point ($`4^4`$) Conical Gauss–Jacobi quadrature (exact to `6.94e-18`) and exact extrinsic tangent-projected Levi-Civita covariant derivatives. Across all 4 meshes: all 9 lowest 10-tensor Lichnerowicz & 4-vector ghost multiplets converge at $`O(h_{\mathrm{eff}}^{3.1\text{--}4.8})`$ (Killing $`10\times(0)\to -0.0003`$, conformal $`1\times(-6)\to -5.995`$, TT $`14\times(+10)\to +10.034`$; exact `6/6` Lich & `15/15` Ghost non-pos shift `-24.0`), yielding monotonic raw $`B_4^{\mathrm{grav}}(S^4)`$ convergence (`-13.97 → -13.76 → -13.47 →` **`-13.295`**, **`4.78%` raw at $`V=28`$**), direct $`O(1/N_4)`$ OLS **`-13.002` (`2.47%`)**, and per-eigenvalue $`O(1/N_4)`$ shift-free **`-12.8272` (`1.09%` error vs. exact Christensen–Duff $`-571/45 = -12.6889`$!)**.
+- **Experiment 11C — Explicit 264,960-Pentachoron Euclidean Schwarzschild $`S^2\times D^2`$ & First-Principles Extraction of Sen's $`+212/45`$ ($`c_{\log}=+106/45`$):**
+  - **(11C-1) 4D Pentachoron Complex of Smooth $`S^2\times D^2`$:** Exact 6-pentachoron Eilenberg–Zilber product-prism triangulations ([`exp11c1_pentachoron_s2xd2.py`](v3_pachner_hunt/exp11c1_pentachoron_s2xd2.py)) up to **`V=12,138, N_4=264,960`** (`bad_tets = 0`, $`R_{\max}=10`$) verify exact combinatorial **$`\chi_4 \equiv 2`$**, outer boundary **$`\chi_3(S^2\times S^1)\equiv 0`$**, horizon bolt **$`\chi_2(S^2_{\mathrm{bolt}})\equiv 2`$**, $`\int R\sqrt{g}\equiv 0`$, and curved 4D pentachoron Gauss–Bonnet Kretschmann **$`\chi_{\mathrm{GB}} = 1.99737`$ (`0.032%` vs. `1.99800`)**.
+  - **(11C-2) C++20 Banded $`LDL^\top`$ Takahashi–Talbot 1-Loop Graviton Heat Kernel:** Using SymPy-verified helical covariant bilinear forms (gauge intertwining `6.11e-16`, $`\mathrm{Tr}_{10}(E_L^2)=3K`$), our radial $`P_2`$ FEM recovers the unique **Gross–Perry–Yaffe TT negative mode** at **$`\lambda_{\mathrm{GPY}} = -0.1919132\,M^{-2}`$** (`0` other negative modes across $`(m,\ell)\in\{0..3\}^2`$). Our 16-thread C++20 Banded $`LDL^\top`$ + Takahashi selected inverse + Weideman–Trefethen Talbot contour engine ([`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp), `7.6e-14` exact match to dense `eigh`, zero eigenvalue truncation) across **`7,134` $`(m,\ell)`$ sectors** ($`N_{\mathrm{elem}}=100\to 150`$, plus `7,932`-sector flat $`\mathbb{R}^3\times S^1_\beta`$ null control) extracts with **zero hardcoded continuum coefficients and zero background subtraction**:
+    - **Horizon bolt local density ($`r \in [1.000, 1.006]`$):** $`a_0 = \mathbf{1.999932}`$ (`2` physical gravitons), $`a_4^{\mathrm{free}} = +13.7181`$ (`-1.14%`), and **$`a_4^{\mathrm{RF}} = +13.8754`$ vs. exact `+13.8758` (`0.003%` error — 5 digits!)**, contrasted against flat $`\mathbb{R}^3\times S^1`$ null $`a_4 = -0.01638`$ (**`837.6:1` horizon SNR**).
+    - **Asymptotic bulk $`r_{\mathrm{cut}}\to\infty`$ ($`r_{\mathrm{cut}}^{-3}`$) integral:** unconstrained FREE deg-3 gives **$`B_4^{\mathrm{Schw}} = +4.6475`$ (`-1.35%`) $`\implies c_{\log}^{\mathrm{Schw}} = +2.3237`$**; Ricci-flat deg-4 gives **$`B_4^{\mathrm{Schw}} = +4.7583`$ (`+1.00%`) $`\implies c_{\log}^{\mathrm{Schw}} = +2.3792`$** vs. Sen's exact $`+212/45 = +4.7111`$ and $`+106/45 = +2.3556`$.
+- **Experiment 11D — Full Zero-Continuum-Input Closure of Phase 5B ($`q = 257/302, x^2 = 257/347`$):** Feeding purely simplicial $`\alpha_{\mathrm{simp}} = B_4^{\mathrm{Schw,simp}} / (2\chi_4(K_4))`$ from 11C-1 & 11C-2 together with live Phase-5B corner supertrace $`\chi_{\mathrm{Str}}(S^2)=2`$ into the even-triangle pentachoron clock trace ([`phase11_regge_lichnerowicz_sen.py`](v3_pachner_hunt/phase11_regge_lichnerowicz_sen.py)) recovers **$`q = 0.8497 / 0.8522`$ (`0.14%` vs. $`257/302`$)** and **$`x^2 = 0.7372 / 0.7410`$ (`0.045%–0.46%` vs. $`257/347`$)** vs. toroidal $`\mathbb{T}^2`$ ($`q = 0.5021, x^2 = 0.3338`$) with **zero continuum analytical inputs**.
+
+---
+
+## Recap of `v9.0.0` (Phase 10 — Propagating Spin-2 Gravitational Waves, Discrete UV Dispersion, Live-Topology Pachner Shear & Graviton–Graviton Scattering)
 
 ### Phase 10 — Real-Time Massless Spin-2 Gravitons, Helicity-±2 Orthogonality & Nonlinear Collisions (Section 16, Fig. 16)
 - **Experiment 10A — Exact 3D Simplicial Regge–Einstein Spin-2 Spectrum, Helicity-±2 Orthogonality & Live Pachner Gauge Invariance:** Assembling the exact zero-parameter 3D simplicial Regge Hessian $`H_{ee'} = \partial^2 S_{\mathrm{Regge}}^{(3)} / \partial s_e \partial s_{e'}`$ and continuum-consistent spin-2 mass matrix $`G^{\mathrm{pos}}`$ on an irregular jittered 3D waveguide ($`3\times 3\times 24, V=216, E=1{,}512, T=1{,}296, \chi\equiv 0`$, flat deficit $`\max|\delta_0| = 7.11\times 10^{-15}`$, diffeomorphism residual $`\max|H Z_{\mathrm{diff}}| = 1.27\times 10^{-9}`$) yields:
@@ -104,22 +118,27 @@ This repository contains the complete **v9.0.0** working paper, Overleaf-ready L
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v9.0 working paper (all 16 figures, 33 references) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v10.0 working paper (all 17 figures, 36 references) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–10 scripts, C++20 `wolfram_pachner_4d.cpp` & `wolfram_spin2_gw_4d.cpp` engines & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, C++20 $`V=10^5`$ & $`P_3`$ $`B_4=+29/90`$, Spin-2 GW Dispersion & Scattering, Figs. 8–16) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–11 scripts, 4 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`) & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, C++20 $`V=10^5`$ & $`P_3`$ $`B_4=+29/90`$, Spin-2 GW Dispersion & Scattering, Phase-11 4D Regge–Lichnerowicz / Christensen–Duff $`-571/45`$ / Sen $`+106/45`$ / Phase-5B Closure, Figs. 8–17) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 16 figures in dark presentation & 300-DPI Okabe–Ito print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 17 figures in dark presentation & 300-DPI print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 16 Reproducible Figures)
+## Visual Summary (All 17 Reproducible Figures)
 
-### Phase 10 Figure (New in `v9.0.0`)
+### Phase 11 Figure (New in `v10.0.0`)
+
+#### Figure 17 — Phase 11: 4D Regge–Lichnerowicz Hessian, Curved $`P_3`$ $`S^4`$ Christensen–Duff ($`-571/45`$), Euclidean Schwarzschild $`S^2\times D^2`$ Sen ($`+106/45`$) & Zero-Continuum-Input Phase-5B Closure
+![Figure 17](figures/dark/fig17_phase11_regge_lichnerowicz_sen.png)
+
+### Phase 10 Figure (`v9.0.0`)
 
 #### Figure 16 — Phase 10: Exact 3D Regge Spin-2 Dispersion & Live Pachner Invariance, 3+1D Curved-Metric $`h_+, \phi`$ & Regge Deficit Wave, Live-Topology Pachner Quadrupole Wave & Nonlinear Graviton–Graviton Scattering
 ![Figure 16](figures/dark/fig16_phase10_spin2_gw_dispersion_scattering.png)
@@ -187,7 +206,7 @@ This repository contains the complete **v9.0.0** working paper, Overleaf-ready L
 
 ---
 
-## Quick Reproduction (Phases 1–10)
+## Quick Reproduction (Phases 1–11)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -228,6 +247,10 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase9_cpp_engine_s4_b4_choptui
 # Auto-compiles wolfram_spin2_gw_4d.cpp with clang++ -O3 -std=c++20 -Wall -Wextra -pthread
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase10_spin2_gw_dispersion_scattering.py --run
 
+# Phase 11: 4D Regge-Lichnerowicz Hessian, P3 S^4 Christensen-Duff (-571/45), Schwarzschild S^2xD^2 Sen (+106/45) & 5B Closure (Figure 17)
+# Auto-compiles wolfram_lichnerowicz_s4_p3.cpp & wolfram_schwarzschild_sen.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
+python3 phase11_regge_lichnerowicz_sen.py --recompute
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -239,12 +262,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV9,
+@misc{Rosero2026WolframNullConeV10,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v9.0): Categorical $\dagger$-SMC Realization, Compiled C++20 4D Pachner ($V=10^5$), Direct Simplicial $B_4=+29/90$, Propagating Spin-2 Gravitational Waves \& Graviton--Graviton Scattering for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v10.0): Categorical $\dagger$-SMC, C++20 4D Pachner ($V=10^5$), Propagating Spin-2 Gravitons, and Purely Simplicial Extraction of Christensen--Duff ($-571/45$) \& Sen ($+106/45$) for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {9.0.0},
+  version      = {10.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
