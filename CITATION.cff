@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v10.0): Categorical dagger-SMC, C++20 4D Pachner (V=10^5), Spin-2 Gravitons & Purely Simplicial Extraction of Christensen-Duff (-571/45) and Sen (+106/45) for arXiv:2611.34924"
-message: "If you use this formalization, Phase-2 repairs, curved 4D discrete gravity suite, 40,400-rule Ruliad search, exact 4D simplicial Pachner gravity, Phase-5 backreaction/superposition, Phase-6 Kerr/S^4/trapped-surface/corner-K_s, Phase-7 live Klein-Gordon/4D-DEC/Kerr-poset/edge-mode, Phase-8 Whitney-Maxwell-DEC/Choptuik/Kerr-Newman/SU(2)_k, Phase-9 compiled C++20 V=10^5 Pachner / cubic P3 S^4 B4=+29/90, Phase-10 propagating spin-2 gravitational waves / graviton-graviton scattering, or Phase-11 4D Regge-Lichnerowicz Hessian / Christensen-Duff (-571/45) / Sen (+106/45) extraction code, please cite it as below."
+title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v11.0): Categorical dagger-SMC, C++20 4D Pachner (V=10^5), Spin-2 Gravitons, Simplicial Sen (+106/45), SJ Hawking Radiation & Unitary Page Curve for arXiv:2611.34924"
+message: "If you use this formalization, Phase-2 repairs, curved 4D discrete gravity suite, 40,400-rule Ruliad search, exact 4D simplicial Pachner gravity, Phase-5 backreaction/superposition, Phase-6 Kerr/S^4/trapped-surface/corner-K_s, Phase-7 live Klein-Gordon/4D-DEC/Kerr-poset/edge-mode, Phase-8 Whitney-Maxwell-DEC/Choptuik/Kerr-Newman/SU(2)_k, Phase-9 compiled C++20 V=10^5 Pachner / cubic P3 S^4 B4=+29/90, Phase-10 propagating spin-2 gravitational waves / graviton-graviton scattering, Phase-11 4D Regge-Lichnerowicz / Christensen-Duff (-571/45) / Sen (+106/45) extraction, or Phase-12 adaptive 1-4 horizon collapse / combinatorial Sorkin-Johnston Hawking radiation / exact 2^14 unitary multiway Page curve & QES island code, please cite it as below."
 type: software
 authors:
   - family-names: "Rosero"
@@ -11,11 +11,17 @@ repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.
 doi: "10.5281/zenodo.24602840"
 url: "https://doi.org/10.5281/zenodo.24602840"
 date-released: "2026-11-28"
-version: "10.0.0"
+version: "11.0.0"
 license: MIT
 keywords:
   - wolfram-physics
   - quantum-gravity
+  - hawking-radiation
+  - page-curve
+  - hayden-preskill
+  - quantum-extremal-surface
+  - sorkin-johnston-vacuum
+  - choptuik-collapse
   - lichnerowicz-operator
   - christensen-duff
   - sen-black-hole-entropy
@@ -30,7 +36,6 @@ keywords:
   - regge-calculus
   - seeley-dewitt-b4
   - kerr-newman-black-hole
-  - choptuik-collapse
   - whitney-forms
   - discrete-exterior-calculus
   - su2-intertwiners
@@ -42,7 +47,6 @@ keywords:
   - hypergraph-rewriting
   - algebraic-quantum-field-theory
   - zx-calculus
-  - sorkin-johnston-vacuum
   - pp-wave
   - regge-wheeler
   - bekenstein-hawking-entropy

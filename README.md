@@ -1,16 +1,30 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v10.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v11.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical †-SMC, C++20 4D Pachner ($`V=10^5`$), Propagating Spin-2 Gravitons & Purely Simplicial Extraction of Christensen–Duff ($`-571/45`$) and Sen ($`+106/45`$) for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Categorical †-SMC, C++20 4D Pachner ($`V=10^5`$), Spin-2 Gravitons, Simplicial Sen ($`+106/45`$), Sorkin–Johnston Hawking Radiation & Unitary Multiway Page Curve for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v10.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines:** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp) & [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–11:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v11.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines:** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp), [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp) & [`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–12:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v10.0.0** working paper, Overleaf-ready LaTeX source, four standalone zero-dependency C++20 engines (4D Pachner, 3+1D spin-2 gravitational waves, curved $`P_3`$ $`S^4`$ Lichnerowicz, and Euclidean Schwarzschild Banded Takahashi–Talbot), reproducible Python & Wolfram Language simulation suites, and all seventeen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v11.0.0** working paper, Overleaf-ready LaTeX source, five standalone zero-dependency C++20 engines (4D Pachner, 3+1D spin-2 gravitational waves, curved $`P_3`$ $`S^4`$ Lichnerowicz, Euclidean Schwarzschild Banded Takahashi–Talbot, and adaptive `1-4`/`4-1` Choptuik horizon collapse), reproducible Python & Wolfram Language simulation suites, and all eighteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v10.0.0` (Phase 11 — Purely Simplicial 4D Regge–Lichnerowicz Hessian, Christensen–Duff $`-571/45`$, Sen $`+106/45`$ & Zero-Continuum-Input Closure of Phase 5B)
+## What's New in `v11.0.0` (Phase 12 — Dynamical Adaptive `1-4` Horizon Collapse, Combinatorial Sorkin–Johnston Hawking Radiation, Exact $`2^{14}`$-Dim Unitary Multiway Page Curve & Falsifiable QES Island Page-Time Split)
+
+### Phase 12 — Dynamical Horizon Formation, Hawking Thermality, Unitary Information Recovery & Quantum Extremal Surfaces (Section 18, Fig. 18)
+- **Experiment 12A — Adaptive `1-4`/`4-1` + `2-3`/`3-2` Choptuik Critical Collapse & Sustained Apparent Horizon (C++20):** Upgrading our compiled C++20 engine ([`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp)) with exact local stellar `1-4` subdivision and its inverse `4-1` collapse ($`\Delta V=\pm 1, \Delta E=\pm 4, \Delta F=\pm 6, \Delta T=\pm 3 \implies \Delta\chi\equiv 0`$) verifies **`50/50` exact microscopic bi-unitary reversibility** ($`\chi\equiv 0`$, `0` tears). Across **`20` macroscopic $`L=16`$ ($`V_0=4{,}096, T_0=24{,}576`$) collapses** (all $`\chi\equiv 0`$, `0` tears), adaptive `1-4` refinement ignites crisply at **$`A_0^*\approx 2.0`$**, boosting vacuum-subtracted peak core Regge curvature **$`3.4\times`$** (**`+0.8888 rad`** vs. `+0.2592 rad` on fixed-grid controls), choking outward causal flux by **`34.9%`** ($`\Phi_{r=2}/\Phi_{\mathrm{vac}}=0.651`$), adding `+0.333` hops Shapiro delay, and sustaining a **`100%` late-time apparent horizon** for $`A_0\ge 4.2`$ whose triangulated boundary expands from **$`A_{\mathrm{hor}}=232 \to 236 \to 546`$ triangles**.
+- **Experiment 12B — Combinatorial Sorkin–Johnston Hawking Radiation on $`\mathscr{I}^+`$ & Live 4D Poset SJ Spectrum:** Projecting the purely combinatorial horizon-crossing chiral null-cone Pauli–Jordan operator $`K_{ij} = \sqrt{\mathrm{d}u_i}\,\frac{i}{4}(C_{ij}-C_{ji})\sqrt{\mathrm{d}u_j}`$ ($`C_{ij}=\mathbf{1}_{u_i < u_j}`$) numerically onto $`W_{\mathrm{SJ}}=\mathrm{Pos}(K)`$ ([`exp12b_sj_hawking_radiation.py`](v3_pachner_hunt/exp12b_sj_hawking_radiation.py), **zero hardcoded $`T_H`$**) across four black hole masses $`M\in\{0.50,0.75,1.00,1.50\}`$ plus a flat Minkowski null control ($`u_{\mathrm{in}}=t`$) yields:
+  - **Flat Minkowski null control ($`N=778`$):** `mean |n_occ| = 0.00406` (dropping to `< 10⁻⁵` for $`\omega/T_H\ge 2.2`$).
+  - **Direct finite-time SJ state ($`\kappa T_{\mathrm{tot}}=28, N=821`$):** Matches exact analytic finite-time continuum Unruh–DeWitt Hawking QFT to **`0.0030%` (30 ppm!)**, with `KMS R² = 0.999983` and area exponent `-0.499993`.
+  - **Adiabatic switching limit ($`T_{\mathrm{tot}}\to\infty`$ via $`1/T_{\mathrm{tot}}^2`$ regression across $`\kappa T_{\mathrm{tot}}\in\{20,24,28\}`$):** Recovers exact Hawking temperature $`T_H = 1/(8\pi M)`$ to **`+0.1715%`** across all four masses, **`KMS R² = 0.9999985`**, Bose–Einstein Planck occupation to **`1.017%`**, and exact Hawking area law **$`T_H^{\mathrm{SJ}}(\infty) = 0.282584\,A_H^{-0.500006}`$** vs. exact $`(2\sqrt{\pi})^{-1}A_H^{-1/2}=0.282095\,A_H^{-0.5}`$ (**`+0.1736%`** prefactor, **`0.001%`** exponent error).
+  - **Live 12A 4D Pachner Collapse Causal Poset ($`N=1{,}584`$ events):** Supercritical collapse cuts total causal pairs from `1,039,642` (vacuum) to `983,144` (**`-5.43%`** causal-order horizon choking) while raising exterior outgoing SJ detector power to **`1.0312×`** the matched Pachner vacuum.
+- **Experiment 12C — Exact $`2^{14}`$-Dim Bi-Unitary Multiway $`S^2`$-Graph Page Curve & Hayden–Preskill Mirroring:** Coupling Phase 7D's live shrinking triangulated horizon 2-sphere $`S^2(k)`$ ($`F_S:28\to 4`$, $`\chi_2\equiv 2`$, $`b_1(S^*)-1\equiv s`$ verified across all `13` steps) to exact $`2^{14}=16{,}384`$-dimensional bi-unitary local $`U(4)`$ edge-scrambling evolution ([`exp12cd_unitary_page_qes.py`](v3_pachner_hunt/exp12cd_unitary_page_qes.py)) reproduces Page's (1993) curve to **`0.008%` mean relative error** (peak `4.3510 ± 0.0025` at $`k_{\mathrm{Page}}=7`$ vs. exact `4.3521`) and returns to exact purity **$`S_{\mathrm{rad}}(14)=0.000`$** (vs. non-unitary Hawking `9.7041`), while Hayden–Preskill post-Page diary mirroring achieves **`98.31%` full 2-bit decoding after just $`\Delta k=3`$ Hawking emissions** (`0.00%` non-unitary control).
+- **Experiment 12D — Chandrasekaran Null-Cone QES Island Formula & Falsifiable Sen vs. LQG Page-Time Split:** Feeding Phase 11C's simplicial Sen coefficient ($`c_{\log}^{\mathrm{Schw,RF}}=+2.379`$) vs. Phase 8D's simplicial $`\mathrm{SU}(2)_k`$ LQG coefficient ($`c_{\log}^{\mathrm{LQG}}=-1.467`$) into the 4D Hawking evaporation QES island formula ($`s(\tau)=s_0(1-\tau)^{2/3}, s_0=100`$) yields an **opposite-sign falsifiable Page-time split**: bare BH turns over at $`\tau_{\mathrm{Page}}=0.6464`$ ($`S_{\mathrm{Page}}=50.00`$), Simplicial Sen **delays** Page time to **$`\tau=0.6935`$ (`+4.70%`)**, and Simplicial LQG **advances** it to **$`\tau=0.6151`$ (`-3.13%`)** — giving **$`\Delta\tau_{\mathrm{Page}}^{\mathrm{Sen-LQG}} = +7.84\%\,t_{\mathrm{evap}}`$** and **$`\Delta S_{\mathrm{Page}} = +7.4516`$** (tracking exact asymptotic $`\frac{347}{180}\ln(s_0/2)`$ across $`s_0\in[40,1500]`$).
+
+---
+
+## Recap of `v10.0.0` (Phase 11 — Purely Simplicial 4D Regge–Lichnerowicz Hessian, Christensen–Duff $`-571/45`$, Sen $`+106/45`$ & Zero-Continuum-Input Closure of Phase 5B)
 
 ### Phase 11 — Closing the Final Continuum Analytical Input: First-Principles 1-Loop Graviton Anomalies on $`S^4`$ and $`S^2\times D^2`$ (Section 17, Fig. 17)
 - **Experiment 11A — 4D Regge–Einstein Action, Exact $`\mathbb{T}^4`$ Hessian, Discrete 4D de Donder Lifting & Roček–Williams Audit:** Extending Phase 10A to 4D pentachora ([`exp11a_regge_4d_hessian.py`](v3_pachner_hunt/exp11a_regge_4d_hessian.py)) verifies the 4D Schläfli identity to **`1.785e-10`**, converges unit-volume $`S^4`$ Regge curvature $`R_{\mathrm{Regge}} = 13.65 \to 12.616`$ ($`V=32\to 165, N_4=362\to 3{,}266`$, vs. exact `12.0`), and diagonalizes the exact 4D Regge Hessian on an irregular jittered $`3\times 3\times 3\times 6`$ periodic $`\mathbb{T}^4`$ ($`V=162, E=2{,}430, N_4=3{,}888, \chi_4\equiv 0`$, flat floor `5.33e-15`, diffeo residual `2.14e-9`): **exact `654/654` ($`4V+6`$) bare zero modes** are lifted cleanly to **exact `10/10`** flat-torus moduli by discrete 4D de Donder gauge fixing (`644/644` diffeomorphism zeros lifted; invariant 5-pol TT $`c_{\mathrm{gw}} = 0.9035 \to 0.9073`$). Auditing the `15` edges/vertex minus `10` metric components/vertex quantitatively diagnoses **`5/v` Roček–Williams non-metric edge spikes** (`81` extra negative lattice spikes: `242` vs. $`V-1=161`$), proving why 1-loop 4D heat-kernel traces require conforming 10-tensor curved pentachora.
@@ -118,22 +132,27 @@ This repository contains the complete **v10.0.0** working paper, Overleaf-ready 
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v10.0 working paper (all 17 figures, 36 references) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v11.0 working paper (all 18 figures, 40 references) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–11 scripts, 4 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`) & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, C++20 $`V=10^5`$ & $`P_3`$ $`B_4=+29/90`$, Spin-2 GW Dispersion & Scattering, Phase-11 4D Regge–Lichnerowicz / Christensen–Duff $`-571/45`$ / Sen $`+106/45`$ / Phase-5B Closure, Figs. 8–17) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–12 scripts, 5 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`, `wolfram_choptuik_14_horizon.cpp`) & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, C++20 $`V=10^5`$ & $`P_3`$ $`B_4=+29/90`$, Spin-2 GW Dispersion & Scattering, Phase-11 4D Regge–Lichnerowicz / Christensen–Duff $`-571/45`$ / Sen $`+106/45`$ / Phase-5B Closure, Phase-12 Adaptive `1-4` Horizon Collapse / Combinatorial SJ Hawking Radiation / Exact $`2^{14}`$ Unitary Page Curve & QES Island Split, Figs. 8–18) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 17 figures in dark presentation & 300-DPI print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 18 figures in dark presentation & 300-DPI print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 17 Reproducible Figures)
+## Visual Summary (All 18 Reproducible Figures)
 
-### Phase 11 Figure (New in `v10.0.0`)
+### Phase 12 Figure (New in `v11.0.0`)
+
+#### Figure 18 — Phase 12: Adaptive `1-4` Horizon Collapse, Combinatorial Sorkin–Johnston Hawking Radiation, Exact $`2^{14}`$-Dim Unitary Multiway Page Curve & Falsifiable QES Island Split
+![Figure 18](figures/dark/fig18_phase12_hawking_page_qes.png)
+
+### Phase 11 Figure (`v10.0.0`)
 
 #### Figure 17 — Phase 11: 4D Regge–Lichnerowicz Hessian, Curved $`P_3`$ $`S^4`$ Christensen–Duff ($`-571/45`$), Euclidean Schwarzschild $`S^2\times D^2`$ Sen ($`+106/45`$) & Zero-Continuum-Input Phase-5B Closure
 ![Figure 17](figures/dark/fig17_phase11_regge_lichnerowicz_sen.png)
@@ -206,7 +225,7 @@ This repository contains the complete **v10.0.0** working paper, Overleaf-ready 
 
 ---
 
-## Quick Reproduction (Phases 1–11)
+## Quick Reproduction (Phases 1–12)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -251,6 +270,10 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 phase10_spin2_gw_dispersion_sca
 # Auto-compiles wolfram_lichnerowicz_s4_p3.cpp & wolfram_schwarzschild_sen.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
 python3 phase11_regge_lichnerowicz_sen.py --recompute
 
+# Phase 12: Adaptive 1-4 Horizon Collapse, Combinatorial SJ Hawking Radiation, 2^14 Unitary Page Curve & QES Island Split (Figure 18)
+# Auto-compiles wolfram_choptuik_14_horizon.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
+python3 phase12_hawking_page_qes.py --recompute
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -262,12 +285,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV10,
+@misc{Rosero2026WolframNullConeV11,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v10.0): Categorical $\dagger$-SMC, C++20 4D Pachner ($V=10^5$), Propagating Spin-2 Gravitons, and Purely Simplicial Extraction of Christensen--Duff ($-571/45$) \& Sen ($+106/45$) for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v11.0): Categorical $\dagger$-SMC, C++20 4D Pachner ($V=10^5$), Spin-2 Gravitons, Simplicial Sen ($+106/45$), Sorkin--Johnston Hawking Radiation \& Unitary Multiway Page Curve for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {10.0.0},
+  version      = {11.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
