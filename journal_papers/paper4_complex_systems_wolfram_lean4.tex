@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\title{\textbf{A Machine-Checked, Multi-Threaded C++20 and Lean 4 Architecture for Discrete Quantum Gravity in the Wolfram Model}}
+\author{Edwin Rosero\thanks{Independent Researcher, \texttt{edwinrosero@gmail.com}. Interactive research and software engineering collaboration with Google Gemini 4. Target venue: \textit{Complex Systems}. Archive DOI: \url{https://doi.org/10.5281/zenodo.24602840}.}}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present the complete computational, formal-verification, and archival reproducibility architecture underlying our $17$-phase formalization of Chandrasekaran's null-cone algebraic quantum gravity~\cite{Chandrasekaran2026} inside the Wolfram Physics Project~\cite{Wolfram2020,Gorard2020GR,Gorard2020QM}. The open-source capsule comprises nine zero-dependency multi-threaded C++20 simplicial simulation engines ($405\,\mathrm{KB}$ of native code covering $3+1\mathrm{D}$ Pachner moves, real-time spin-2 gravitational waves, curved $P_3$ $4\mathrm{D}$ pentachoron Lichnerowicz heat kernels, adaptive $1\text{-}4$ collapse, Lorentzian multiway path integrals, $4\mathrm{D}$ wormhole surgery, CDT phase diagrams, quantum cosmology, and coupled $\mathrm{SU}(2)/\mathrm{SU}(3)$ Yang--Mills gauge theory), an independent Python and Wolfram Language verification suite, twenty-three publication figures, and a zero-dependency Lean~4.36.0 formal proof library~\cite{deMouraUllrich2021} that kernel-verifies $28$ core algebraic and combinatorial theorems across $528$ lines of code in $1.44\,\mathrm{s}$ with zero \texttt{sorry} and zero custom axioms. A single-command script (\texttt{reproduce\_all.sh}) validates the Lean~4 kernel audit, compiles all nine C++20 engines, checks all JSON datasets, and generates a cryptographic SHA-256 manifest.
+\end{abstract}
+
+\section{Multi-Threaded C++20 Simplicial Engine Suite}
+To overcome the scaling bottlenecks of symbolic hypergraph rewriting while retaining exact topological invariants ($\chi\equiv 0$ manifold preservation, zero boundary tears, exact $\mathbb{F}_p$ Betti tracking), we implemented nine standalone ISO C++20 engines in \texttt{v3\_pachner\_hunt/} (Table~\ref{tab:cs_engines}). Each engine compiles cleanly with \texttt{-O3 -std=c++20 -pthread} and emits structured JSON artifacts consumed by plotting and audit pipelines.
+
+\begin{table}[h]
+\centering
+\caption{Nine Multi-Threaded ISO C++20 Simplicial Engines in \texttt{v3\_pachner\_hunt/}.}
+\label{tab:cs_engines}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Engine Source File & Phase & Core Algorithm & Key Verified Scale \\
+\midrule
+\texttt{wolfram\_pachner\_4d.cpp} & 9 & $3\mathrm{D}$ Pachner + Alexandrov & $V=97{,}336, T=584{,}016$ \\
+\texttt{wolfram\_spin2\_gw\_4d.cpp} & 10 & $3+1\mathrm{D}$ GWs + live $2\text{-}3$ + collisions & $21.6\mathrm{M}$ Pachner moves \\
+\texttt{wolfram\_lichnerowicz\_s4\_p3.cpp} & 11B & Curved $P_3$ $4\mathrm{D}$ $S^4$ Lichnerowicz & $N_{\mathrm{dof}}=11{,}180$, $16$ threads \\
+\texttt{wolfram\_schwarzschild\_sen.cpp} & 11C & $S^2\times D^2$ pentachoron heat kernel & $N_4 = 264{,}960$, $7{,}134$ tasks \\
+\texttt{wolfram\_choptuik\_14\_horizon.cpp} & 12A & Adaptive $1\text{-}4$ Choptuik collapse & $20$ runs, $\chi\equiv 0$ \\
+\texttt{wolfram\_multiway\_wormhole.cpp} & 13AB & Multiway histories + $4\mathrm{D}$ surgery & $8{,}192$ hist., $20\mathrm{k}$ moves \\
+\texttt{wolfram\_rg\_phase\_diagram.cpp} & 14AB & $2\mathrm{D}$ $(\beta,\mu)$ CDT phase map & $286$ ensembles, $\chi\equiv 0$ \\
+\texttt{wolfram\_cosmology\_4d.cpp} & 15AB & CDT de Sitter + live $S^3$ bounce & $V_4 = 160{,}000$ simplices \\
+\texttt{wolfram\_yangmills\_4d.cpp} & 16AB & $\mathrm{SU}(2)/\mathrm{SU}(3)$ + Regge--Maxwell & $10{,}000$ moves, $8^4$ lattice \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Zero-Dependency Lean 4.36.0 Kernel Proofs (Phase 17A)}
+Formal verification of discrete quantum-gravity foundations is packaged in \texttt{lean4\_proofs/} with zero external dependencies (requiring no multi-gigabyte Mathlib download). Across four modular files (\texttt{AxiomsDaggerSMC.lean}, \texttt{FocusingClockUV.lean}, \texttt{CompactResolventFiniteness.lean}, \texttt{HubbleNoGoAndTopology.lean}) and an automated \texttt{\#print axioms} harness (\texttt{VerifyAxioms.lean}), Lean~4.36.0 verifies $28$ theorems in $1.44\,\mathrm{s}$ cold build time: $11$ pure constructive proofs depending on \emph{no} axioms, $13$ depending only on \texttt{[propext, Quot.sound]}, and $4$ depending on \texttt{[propext, Classical.choice, Quot.sound]}. Zero \texttt{sorryAx} and zero custom axioms appear anywhere in the dependency graph.
+
+\section{Archival Reproducibility Capsule (Phase 17C)}
+The root repository includes \texttt{reproduce\_all.sh} (\texttt{--verify-fast} and \texttt{--full} modes), an archival \texttt{Dockerfile} recipe (Ubuntu~24.04, \texttt{g++}, Python~3 scientific stack, \texttt{elan}/Lean~v4.36.0), \texttt{REPRODUCIBILITY.md}, and a generated cryptographic \texttt{sha256\_manifest.txt} archiving every code, proof, data, manuscript, and figure artifact across the $17$-version Zenodo DOI lineage (\url{https://doi.org/10.5281/zenodo.24602840}). \textbf{Scope note:} the Lean~4 library formalizes the exact discrete, algebraic, and combinatorial cores of Theorems~3.1, 6.1, 6.2, and~9.1 rather than continuum PDE measure theory; the shipped \texttt{Dockerfile} is an archival container recipe for Linux hosts.
+
+\bibliographystyle{unsrt}
+\bibliography{../references}
+\end{document}

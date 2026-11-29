@@ -1,0 +1,208 @@
+{
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "external_dependencies": 0,
+  "cold_build_time_s": 1.442,
+  "verify_exe_time_s": 0.228,
+  "total_lean_files": 6,
+  "total_loc": 528,
+  "sorry_count": 0,
+  "custom_axiom_decl_count": 0,
+  "total_theorems_kernel_audited": 28,
+  "axiom_breakdown": {
+    "pure_constructive_zero_axioms": 11,
+    "propext_and_quot_sound_only": 13,
+    "standard_classical_choice_propext_quot": 4,
+    "forbidden_or_sorry_axioms": {}
+  },
+  "all_verified_zero_sorry_zero_custom": true,
+  "module_groups": {
+    "Theorem 3.1 (Dagger-SMC Axioms 1,2,3,5)": {
+      "count": 7,
+      "theorems": [
+        "WolframNullCone.axiom1_internal_cut_invariance",
+        "WolframNullCone.axiom1_closed_trace_invariance",
+        "WolframNullCone.axiom2_reversal_reality",
+        "WolframNullCone.axiom2_reflection_positivity",
+        "WolframNullCone.axiom5_unitary_composition",
+        "WolframNullCone.axiom5_unitary_dag",
+        "WolframNullCone.axiom3_disjoint_unitary_product"
+      ]
+    },
+    "Theorem 6.1 (UV-Finite Focusing Clock & Audit #1)": {
+      "count": 6,
+      "theorems": [
+        "WolframNullCone.discreteFocusing_nonneg",
+        "WolframNullCone.clock_monotonicity",
+        "WolframNullCone.two_mul_modeSum",
+        "WolframNullCone.audit1_unsmeared_uv_blowup",
+        "WolframNullCone.theorem61_smeared_uv_bound",
+        "WolframNullCone.theorem61_uniform_area_bound"
+      ]
+    },
+    "Theorem 6.2 (Compact Resolvent & s^{3/4}<s Audit #2)": {
+      "count": 4,
+      "theorems": [
+        "WolframNullCone.graviton_mode_strict_gap",
+        "WolframNullCone.graviton_mode_bounded_by_cutoff",
+        "WolframNullCone.finite_occupation_noncircular",
+        "WolframNullCone.holographic_radiation_below_bekenstein"
+      ]
+    },
+    "Theorem 9.1 (Hubble-Breathing Pythagorean No-Go)": {
+      "count": 2,
+      "theorems": [
+        "WolframNullCone.theorem91_hubble_weyl_pythagorean",
+        "WolframNullCone.theorem91_strict_weyl_suppression"
+      ]
+    },
+    "Simplicial Topology (b_1=s+1 & 3D/4D Pachner chi)": {
+      "count": 4,
+      "theorems": [
+        "WolframNullCone.corner_dual_betti_eq_s_plus_one",
+        "WolframNullCone.pachner_3d_23_preserves_chi",
+        "WolframNullCone.pachner_3d_14_preserves_chi",
+        "WolframNullCone.pachner_4d_15_preserves_chi"
+      ]
+    },
+    "Exact 1-Loop QG & SM Rational Anomaly Identities": {
+      "count": 5,
+      "theorems": [
+        "WolframNullCone.sen_minus_lqg_exact_split",
+        "WolframNullCone.desitter_1loop_clog_exact",
+        "WolframNullCone.sm_sen_clog_exact",
+        "WolframNullCone.sm_asymptotic_safety_cancellation",
+        "WolframNullCone.chandrasekaran_clock_ratios_exact"
+      ]
+    }
+  },
+  "file_stats": [
+    {
+      "file": "VerifyAxioms.lean",
+      "loc": 35,
+      "theorems_in_file": 0,
+      "sorry_count": 0,
+      "custom_axiom_decl_count": 0
+    },
+    {
+      "file": "WolframNullCone/AxiomsDaggerSMC.lean",
+      "loc": 113,
+      "theorems_in_file": 8,
+      "sorry_count": 0,
+      "custom_axiom_decl_count": 0
+    },
+    {
+      "file": "WolframNullCone/CompactResolventFiniteness.lean",
+      "loc": 76,
+      "theorems_in_file": 4,
+      "sorry_count": 0,
+      "custom_axiom_decl_count": 0
+    },
+    {
+      "file": "WolframNullCone/FocusingClockUV.lean",
+      "loc": 122,
+      "theorems_in_file": 7,
+      "sorry_count": 0,
+      "custom_axiom_decl_count": 0
+    },
+    {
+      "file": "WolframNullCone/HubbleNoGoAndTopology.lean",
+      "loc": 178,
+      "theorems_in_file": 13,
+      "sorry_count": 0,
+      "custom_axiom_decl_count": 0
+    },
+    {
+      "file": "WolframNullCone.lean",
+      "loc": 4,
+      "theorems_in_file": 0,
+      "sorry_count": 0,
+      "custom_axiom_decl_count": 0
+    }
+  ],
+  "theorems_axioms": {
+    "WolframNullCone.axiom1_internal_cut_invariance": [],
+    "WolframNullCone.axiom1_closed_trace_invariance": [],
+    "WolframNullCone.axiom2_reversal_reality": [],
+    "WolframNullCone.axiom2_reflection_positivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WolframNullCone.axiom5_unitary_composition": [],
+    "WolframNullCone.axiom5_unitary_dag": [],
+    "WolframNullCone.axiom3_disjoint_unitary_product": [],
+    "WolframNullCone.discreteFocusing_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WolframNullCone.clock_monotonicity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.two_mul_modeSum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.audit1_unsmeared_uv_blowup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.theorem61_smeared_uv_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.theorem61_uniform_area_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.graviton_mode_strict_gap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.graviton_mode_bounded_by_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WolframNullCone.finite_occupation_noncircular": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.holographic_radiation_below_bekenstein": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.theorem91_hubble_weyl_pythagorean": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.theorem91_strict_weyl_suppression": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.corner_dual_betti_eq_s_plus_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WolframNullCone.pachner_3d_23_preserves_chi": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.pachner_3d_14_preserves_chi": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.pachner_4d_15_preserves_chi": [
+      "propext",
+      "Quot.sound"
+    ],
+    "WolframNullCone.sen_minus_lqg_exact_split": [],
+    "WolframNullCone.desitter_1loop_clog_exact": [],
+    "WolframNullCone.sm_sen_clog_exact": [],
+    "WolframNullCone.sm_asymptotic_safety_cancellation": [],
+    "WolframNullCone.chandrasekaran_clock_ratios_exact": []
+  }
+}

@@ -1,0 +1,10 @@
+name = "wolfram_nullcone"
+version = "0.16.0"
+defaultTargets = ["WolframNullCone", "verify_axioms"]
+
+[[lean_lib]]
+name = "WolframNullCone"
+
+[[lean_exe]]
+name = "verify_axioms"
+root = "VerifyAxioms"
