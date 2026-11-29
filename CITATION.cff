@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v14.0 — Tier III Cosmology): Emergent 4D CDT de Sitter, Unitary S^3 Big Bounce, SJ Gibbons-Hawking & Primordial Tensor-to-Scalar Spectra for arXiv:2611.34924"
-message: "If you use this formalization, Phase-2 repairs, curved 4D discrete gravity suite, 40,400-rule Ruliad search, exact 4D simplicial Pachner gravity, Phase-5 backreaction/superposition, Phase-6 Kerr/S^4/trapped-surface/corner-K_s, Phase-7 live Klein-Gordon/4D-DEC/Kerr-poset/edge-mode, Phase-8 Whitney-Maxwell-DEC/Choptuik/Kerr-Newman/SU(2)_k, Phase-9 compiled C++20 V=10^5 Pachner / cubic P3 S^4 B4=+29/90, Phase-10 propagating spin-2 gravitational waves / graviton-graviton scattering, Phase-11 4D Regge-Lichnerowicz / Christensen-Duff (-571/45) / Sen (+106/45), Phase-12 adaptive 1-4 horizon collapse / combinatorial SJ Hawking / exact 2^14 unitary Page curve & QES island split, Phase-13 Lorentzian multiway path integral / Picard-Lefschetz thimbles / live 1-handle wormhole surgery / replica-wormhole saddles & finite-G_N ER=EPR, Phase-14 2D simplicial Pachner RG phase diagram & first-order hysteresis audit / live L=20 Wilsonian blocking / simplicial-seeded Wetterich FRG (EH & R+R^2) & 4-way UV dimensional-reduction synthesis, or Phase-15 4D foliated CDT de Sitter droplet / live closed S^3 & unitary polymer Big Bounce / combinatorial SJ Gibbons-Hawking & 4D dS causal sets / post-bounce R+R^2 Starobinsky 56-mode Mukhanov-Sasaki primordial spectra code, please cite it as below."
+title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v15.0 — Tier III Capstone): SU(2)/SU(3) Yang-Mills, Charged Regge-Maxwell, 4D Chiral Fermions & Standard Model Asymptotic Safety for arXiv:2611.34924"
+message: "If you use this formalization, Phase-2 repairs, curved 4D discrete gravity suite, 40,400-rule Ruliad search, exact 4D simplicial Pachner gravity, Phase-5 backreaction/superposition, Phase-6 Kerr/S^4/trapped-surface/corner-K_s, Phase-7 live Klein-Gordon/4D-DEC/Kerr-poset/edge-mode, Phase-8 Whitney-Maxwell-DEC/Choptuik/Kerr-Newman/SU(2)_k, Phase-9 compiled C++20 V=10^5 Pachner / cubic P3 S^4 B4=+29/90, Phase-10 propagating spin-2 gravitational waves / graviton-graviton scattering, Phase-11 4D Regge-Lichnerowicz / Christensen-Duff (-571/45) / Sen (+106/45), Phase-12 adaptive 1-4 horizon collapse / combinatorial SJ Hawking / exact 2^14 unitary Page curve & QES island split, Phase-13 Lorentzian multiway path integral / Picard-Lefschetz thimbles / live 1-handle wormhole surgery / replica-wormhole saddles & finite-G_N ER=EPR, Phase-14 2D simplicial Pachner RG phase diagram & first-order hysteresis audit / live L=20 Wilsonian blocking / simplicial-seeded Wetterich FRG (EH & R+R^2) & 4-way UV dimensional-reduction synthesis, Phase-15 4D foliated CDT de Sitter droplet / live closed S^3 & unitary polymer Big Bounce / combinatorial SJ Gibbons-Hawking & 4D dS causal sets / post-bounce R+R^2 Starobinsky 56-mode Mukhanov-Sasaki primordial spectra, or Phase-16 gauge-invariant SU(2)/SU(3) Yang-Mills across 10,000 live Pachner moves / 4D 8^4 confinement area law / charged Regge-Maxwell throat & Gauss-law flux quantization / 4D S^4 Kahler-Dirac & Neuberger Overlap chiral index / Standard Model + simplicial gravity Asymptotic Safety code, please cite it as below."
 type: software
 authors:
   - family-names: "Rosero"
@@ -11,11 +11,18 @@ repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.
 doi: "10.5281/zenodo.24602840"
 url: "https://doi.org/10.5281/zenodo.24602840"
 date-released: "2026-11-29"
-version: "14.0.0"
+version: "15.0.0"
 license: MIT
 keywords:
   - wolfram-physics
   - quantum-gravity
+  - yang-mills-theory
+  - lattice-qcd
+  - kahler-dirac-fermions
+  - overlap-fermions
+  - atiyah-singer-index
+  - standard-model
+  - higgs-mass
   - quantum-cosmology
   - de-sitter-space
   - big-bounce
