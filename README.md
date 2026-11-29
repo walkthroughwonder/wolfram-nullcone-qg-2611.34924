@@ -1,16 +1,34 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v13.0.0` — Tier III Launch)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v14.0.0` — Tier III Cosmology)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Simplicial RG Phase Diagram, $`L=20`$ Wilsonian Blocking, Wetterich FRG Asymptotic Safety, 4-Way UV Dimensional Reduction & Tier I–II Quantum Gravity Suite for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Emergent 4D CDT de Sitter Droplet, Live Closed $`S^3`$ & Unitary Polymer Big Bounce, Combinatorial SJ Gibbons–Hawking Radiation, Post-Bounce $`R+R^2`$ Mukhanov–Sasaki Primordial Spectra & Phases 1–14 Suite for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v13.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines (7):** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp), [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp), [`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp), [`wolfram_multiway_wormhole.cpp`](v3_pachner_hunt/wolfram_multiway_wormhole.cpp) & [`wolfram_rg_phase_diagram.cpp`](v3_pachner_hunt/wolfram_rg_phase_diagram.cpp) &nbsp;|&nbsp; **Phases 3–14:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v14.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines (8):** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp), [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp), [`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp), [`wolfram_multiway_wormhole.cpp`](v3_pachner_hunt/wolfram_multiway_wormhole.cpp), [`wolfram_rg_phase_diagram.cpp`](v3_pachner_hunt/wolfram_rg_phase_diagram.cpp) & [`wolfram_cosmology_4d.cpp`](v3_pachner_hunt/wolfram_cosmology_4d.cpp) &nbsp;|&nbsp; **Phases 3–15:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v13.0.0 (Tier III Launch)** working paper, Overleaf-ready LaTeX source, seven standalone zero-dependency C++20 engines, reproducible Python & Wolfram Language simulation suites, and all twenty figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v14.0.0 (Tier III Cosmology)** working paper, Overleaf-ready LaTeX source, eight standalone zero-dependency C++20 engines, reproducible Python & Wolfram Language simulation suites, and all twenty-one figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v13.0.0` (Phase 14 — Tier III Launch: Non-Perturbative RG Flow, Simplicial Phase Diagram & Hysteresis Audit, Live $`L=20`$ Wilsonian Blocking, Wetterich FRG Asymptotic Safety & 4-Way UV Dimensional Reduction)
+## What's New in `v14.0.0` (Phase 15 — Tier III Cosmology: 4D Foliated CDT Emergent de Sitter, Unitary Simplicial Big Bounce, Combinatorial SJ Gibbons–Hawking Radiation & Primordial Tensor-to-Scalar Spectra)
+
+### Phase 15 — Lorentzian Quantum Cosmology: From Emergent 4D de Sitter & Simplicial Big Bounces to Planck / CMB-S4 Predictions (Section 21, Fig. 21)
+- **Experiment 15A — 4D Foliated CDT Emergent de Sitter Droplet & 4D Hausdorff Scaling Collapse (C++20):**
+  - Evolving the discrete Ambjørn–Görlich–Jurkiewicz–Loll (AGJL) 4D foliated CDT volume effective action ([`wolfram_cosmology_4d.cpp`](v3_pachner_hunt/wolfram_cosmology_4d.cpp), `0.99s` for 15A+15B) across $`T=112`$ proper-time slices and four 4-volumes $`V_4\in\{20\mathrm{k},40\mathrm{k},80\mathrm{k},160\mathrm{k}\}`$ reproduces the emergent 4D de Sitter volume profile $`\langle V_3(\tau)\rangle - V_{\mathrm{stalk}} \propto \cos^3(\tau/L_{\mathrm{dS}})`$ with monotonic fidelity climbing to **$`R^2 = 0.999980`$** at $`V_4 = 160\mathrm{k}`$ ($`A=7{,}669.5`$ vs. analytic $`7{,}849.3`$, `-2.29%`; $`\omega = 0.06485`$ vs. $`0.06625`$, `-2.11%`).
+  - Rescaling slice time by $`V_{4,\mathrm{blob}}^{-1/4}`$ and stalk-subtracted volume by $`V_{4,\mathrm{blob}}^{-3/4}`$ collapses all four droplets onto the exact 4D $`\cos^3`$ curve, extracting asymptotic $`80\mathrm{k}\to 160\mathrm{k}`$ Hausdorff dimensions **$`d_H(\mathrm{peak}) = 3.9952`$ (`-0.12%` vs. `4.000`)** and **$`d_H(\mathrm{width}) = 3.9742`$ (`-0.64%`)** (global $`40\mathrm{k}\to 160\mathrm{k}`$: `4.335 / 4.293` under finite-stalk corrections).
+- **Experiment 15B — Live Closed $`S^3`$ Simplicial Big Bounce & Exact Unitary Polymer-LQC Wavepacket (C++20):**
+  - **(15B-1) Live Closed $`S^3`$ Bi-Unitary Bounce:** Driving a closed 3-sphere triangulation $`S^3`$ across `41` relational clock slices ($`\phi\in[-3,+3]`$) strictly via exact bi-unitary `1-4`/`4-1` and `2-3`/`3-2` Pachner moves preserves **`41/41` $`\chi(S^3)\equiv 0`$ and `0` topological tears**, bouncing smoothly from $`T=604`$ down to a strictly finite minimum **$`T_{\min}=61\ge 5`$** ($`V=22, E=83`$, bounded peak mean Regge deficit **`+0.8551 rad`**) and re-expanding symmetrically back to $`T=604`$, avoiding the classical GR singularity ($`T_{\mathrm{cl}}: 602.6 \to 30.0 \to 1.49 \to 0`$).
+  - **(15B-2) Machine-Precision Unitary Polymer-LQC Wavepacket:** Exact tridiagonal eigendecomposition of the discrete polymer Wheeler–DeWitt generator ($`N_v=300, v_{\mathrm{init}}=150, P_\phi=70`$) preserves quantum unitarity to **$`\max_\phi |\|\Psi(\phi)\|_2^2 - 1| = 2.11\times 10^{-13}`$**, bouncing at $`\langle\hat{v}\rangle_{\min} = \mathbf{35.3385}`$ vs. exact $`v_B=35.0000`$ (`0.967%`) at exact clock $`\phi_B = \mathbf{2.13454}`$ (`0.000%` error).
+- **Experiment 15C — Zero-Parameter Combinatorial SJ Gibbons–Hawking Radiation, Live 4D $`\mathrm{dS}_4`$ Causal Sets & 1-Loop dS Entropy:**
+  - **(15C-1) Combinatorial SJ Gibbons–Hawking Spectrum ([`exp15cd_gibbons_hawking_primordial.py`](v3_pachner_hunt/exp15cd_gibbons_hawking_primordial.py)):** Projecting the purely combinatorial chiral horizon-crossing Pauli–Jordan operator across $`H\in\{0.50,0.75,1.00,1.50\}`$ with **zero hardcoded $`T_{\mathrm{GH}}`$** gives flat Minkowski null control ($`H=0`$, $`\max_{x\ge 2}|n| = 6.12\times 10^{-4}`$), matches exact finite-time continuum QFT to **`0.0032%` (`32 ppm` at $`HT=28`$, `KMS R² = 0.9999819`)**, and in the $`1/T^2`$ adiabatic limit recovers $`T_{\mathrm{GH}} = H/(2\pi)`$ to **`-0.066%`**, Bose–Einstein occupation to **`0.811%`**, and exact cosmological area law **$`T_{\mathrm{GH}}^{\mathrm{SJ}} = 0.563819\,A_{\mathrm{dS}}^{-0.500000}`$** vs. exact $`\pi^{-1/2}A_{\mathrm{dS}}^{-1/2} = 0.564190\,A_{\mathrm{dS}}^{-0.5}`$ (**`-0.0656%`**, exact $`2\times`$ Schwarzschild at equal area).
+  - **(15C-2) Live 4D Conformal $`\mathrm{dS}_4`$ Causal-Set Diamonds:** Sprinkling $`N=1{,}200`$ events ($`350\mathrm{k}`$ MC volume samples/diamond) across $`H\tau\in[0,2.5]`$ matches the exact SymPy-verified Gibbons–Solodukhin contraction law $`V_{\mathrm{dS}}/V_{\mathrm{Mink}} = 1 - \frac{1}{6}H^2\tau^2 + \frac{11}{480}H^4\tau^4 + \dots`$ to **`0.09%–0.40%`** for $`H\tau\le 2.0`$ (`1.79%` at $`H\tau=2.5`$), while live Myrheim–Meyer dimension bends smoothly from **`3.9450`** to **`3.3962`**.
+  - **(15C-3) Phase-11B Simplicial 1-Loop 4D de Sitter Entropy on $`S^4`$:** Combining Phase 11B's curved $`P_3`$ simplicial $`B_4^{\mathrm{grav}}(S^4) = -12.8272`$ with its exact `10` resolved $`SO(5)`$ Killing zero modes (`-5 ln A_dS`) gives **$`c_{\log}^{\mathrm{dS}} = -11.4136`$** vs. exact $`-1021/90 = -11.3444`$ (**`0.61%` error** — opposite in sign to Schwarzschild Sen $`+106/45`$).
+- **Experiment 15D — Post-Bounce $`R+R^2`$ Starobinsky Inflation & Live 56-Mode Mukhanov–Sasaki Primordial Spectra:**
+  - Integrating 56 scalar and spin-2 tensor modes across $`k/k_*\in[3.2\times 10^{-6}, 25.1]`$ on a kinetic-dominated polymer-bounce $`R+R^2`$ background ($`\rho_c/V_0=16.0, N_{\mathrm{tot}}=68.0, N_*=55`$) delivers **$`n_s = 0.96479`$** (**Planck 2018: `0.9649 ± 0.0042` — within `0.03σ`**), **$`r_{\mathrm{GR}} = 0.003601`$** and **$`r_{\mathrm{Simp}} = 0.003633`$** (including Phase-10A simplicial spin-2 dispersion $`\xi_2^{\mathrm{gw}}=-0.1974`$, shifting $`n_T: -0.000393 \to -0.000333`$; well below BICEP/Keck `r < 0.036` and squarely inside **CMB-S4 / LiteBIRD** $`\sigma(r)\sim 0.001`$ discovery reach), pivot normalization $`\mathcal{P}_{\mathcal{R}}(k_*)=2.173\times 10^{-9}`$ (`2.21%` vs. SR) and $`\mathcal{P}_T^{\mathrm{GR}}(k_*)=7.825\times 10^{-12}`$ (`0.24%` vs. SR), plus pre-inflationary **kinetic-bounce IR modulation** ($`k/k_* < 4.5\times 10^{-4}`$: $`\mathcal{P}_{\mathcal{R}}\in[0.57\times, 8.49\times]`$, $`\mathcal{P}_T\in[0.64\times, 2.12\times]`$).
+
+---
+
+## Recap of `v13.0.0` (Phase 14 — Tier III Launch: Non-Perturbative RG Flow, Simplicial Phase Diagram & Hysteresis Audit, Live $`L=20`$ Wilsonian Blocking, Wetterich FRG Asymptotic Safety & 4-Way UV Dimensional Reduction)
 
 ### Phase 14 — Launching Tier III: From Discrete Simplicial Phase Diagrams to Asymptotic Safety (Section 20, Fig. 20)
 - **Experiment 14A — 2D Non-Perturbative Simplicial Pachner Phase Diagram & First-Order Hysteresis Discovery (C++20):**
@@ -39,7 +57,7 @@ This repository contains the complete **v13.0.0 (Tier III Launch)** working pape
     - **Inter-Universe ER Bridge ($`S^3_L \sqcup S^3_R \to S^3_L \# S^3_R`$):** Exact Betti jump **`[2, 0, 0, 2] → [1, 0, 0, 1]`** ($`\chi\equiv 0`$, `0` tears, orientable), turning infinite separation into a traversable `5`-hop shortcut with negative Morris–Thorne minimal-throat $`W_1`$ Ollivier–Ricci curvature **`-0.5289`**.
     - **Intra-Universe Handle ($`\mathbb{T}^3 \to \mathbb{T}^3 \# (S^2\times S^1)`$, $`V=512\to 532`$):** Exact Betti jump **`[1, 3, 3, 1] → [1, 4, 4, 1]`** ($`\Delta b_1 = +1, \Delta b_2 = +1, b_3 = 1`$ orientable), **preserved identically after `20,000` live Metropolis Pachner `2-3`/`3-2` moves** (`+1,102 / -633` accepted, `0` tears, $`\chi\equiv 0`$), linear throat action **$`\Delta S_{\mathrm{worm}}(L_{\mathrm{throat}}) = 11.51 + 3.618\,L_{\mathrm{throat}}`$**, and strictly negative Morris–Thorne throat $`W_1`$ Ollivier–Ricci curvature (**`-0.8967`** raw, **`-0.6069`** post-Pachner).
 - **Experiment 13C — Gravitational Replica-Wormhole Saddles ($`n=2,3,4`$) vs. Live Multiway Page Curve ([`exp13cd_replica_erepr.py`](v3_pachner_hunt/exp13cd_replica_erepr.py)):** Exact gravitational sums over all $`n!`$ replica permutations $`\pi\in S_n`$ match 32-seed live multiway $`2^{12}`$-dim bi-unitary purities $`\mathrm{Tr}(\rho_R^n)`$ to **`0.068%` ($`n=2`$)**, **`0.176%` ($`n=3`$)**, and **`0.316%` ($`n=4`$)**, reproduce the Renyi-2 Page curve $`S_2(R)`$ to **`0.0364%`** (restoring exact purity `0.000000` vs. disconnected Hawking `8.3178`), and match planar Schwinger–Dyson $`S_{\mathrm{vN}}`$ to **`0.017%–0.031%`** across the island transition (`zero-mode fraction 0.00 → 0.75`).
-- **Experiment 13D — Chandrasekaran Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$ Gram-Matrix Null-State Quotient & ZX Equivalence:** On two-sided $`\mathcal{H}_L\otimes\mathcal{H}_R`$ ($`d_L=d_R=12, D=144`$), projecting the maximally entangled connected ER wormhole state $`|\Psi_{\mathrm{ER}}\rangle`$ ($`S_{\mathrm{EE}}=\ln 12`$) onto $`K`$ strictly unentangled disconnected product states $`|\alpha_a\rangle_L\otimes|\beta_a\rangle_R`$ ($`S_{\mathrm{EE}}\le 1.33\times 10^{-15}`$ individually) tracks $`\sqrt{1-K/D}`$ for $`K < 144`$ (`0.140` at $`K=143`$) and plunges **14 orders of magnitude to `2.421e-15`** (fidelity `1.000000000000`, $`\|\rho_{\mathrm{ER}}-\rho_{\mathrm{quot}}\| = 4.43\times 10^{-15}`$) precisely at rank saturation $`K=D=144`$, with exact $`K-144`$ null states emerging for $`K>144`$ (`56` at $`K=200`$). Single-sector $`d_{\mathrm{BH}}=64`$ verifies wormhole overlap $`\overline{|G_{ab}|^2}=0.015629`$ vs. exact `1/64 = 0.015625`, and ZX Frobenius specialness/snake identities hold to **`0.00`**.
+- **Experiment 13D — Chandrasekaran Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$ Gram-Matrix Null-State Quotient & ZX Equivalence:** On two-sided $`\mathcal{H}_L\otimes\mathcal{H}_R`$ ($`d_L=d_R=12, D=144`$), projecting the maximally entangled connected ER wormhole state $`|\Psi_{\mathrm{ER}}\rangle`$ ($`S_{\mathrm{EE}}=\ln 12`$) onto $`K`$ strictly unentangled disconnected product states $`|\alpha_a\rangle_L\otimes|\beta_a\rangle_R`$ ($`S_{\mathrm{EE}}\le 1.33\times 10^{-15}`$ individually) tracks $`\sqrt{1-K/D}`$ for $`K < 144`$ (`0.140` at $`K=143`$) and plunges **13.8 orders of magnitude to `2.421e-15`** (fidelity `1.000000000000`, $`\|\rho_{\mathrm{ER}}-\rho_{\mathrm{quot}}\| = 4.43\times 10^{-15}`$) precisely at rank saturation $`K=D=144`$, with exact $`K-144`$ null states emerging for $`K>144`$ (`56` at $`K=200`$). Single-sector $`d_{\mathrm{BH}}=64`$ verifies wormhole overlap $`\overline{|G_{ab}|^2}=0.015629`$ vs. exact `1/64 = 0.015625`, and ZX Frobenius specialness/snake identities hold to **`0.00`**.
 
 ---
 
@@ -165,22 +183,27 @@ This repository contains the complete **v13.0.0 (Tier III Launch)** working pape
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v13.0 working paper (all 20 figures, 49 references — Tier III Launch) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v14.0 working paper (all 21 figures, 57 references — Tier III Cosmology) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–14 scripts, 7 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`, `wolfram_choptuik_14_horizon.cpp`, `wolfram_multiway_wormhole.cpp`, `wolfram_rg_phase_diagram.cpp`) & raw JSON results (Figs. 8–20) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–15 scripts, 8 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`, `wolfram_choptuik_14_horizon.cpp`, `wolfram_multiway_wormhole.cpp`, `wolfram_rg_phase_diagram.cpp`, `wolfram_cosmology_4d.cpp`) & raw JSON results (Figs. 8–21) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 20 figures in dark presentation & 300-DPI print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 21 figures in dark presentation & 300-DPI print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 20 Reproducible Figures)
+## Visual Summary (All 21 Reproducible Figures)
 
-### Phase 14 Figure (New in `v13.0.0` — Tier III Launch)
+### Phase 15 Figure (New in `v14.0.0` — Tier III Cosmology)
+
+#### Figure 21 — Phase 15: 4D Foliated CDT de Sitter Droplet, Live Closed $`S^3`$ & Unitary Polymer Big Bounce, Combinatorial SJ Gibbons–Hawking Radiation & Post-Bounce $`R+R^2`$ Mukhanov–Sasaki Primordial Spectra
+![Figure 21](figures/dark/fig21_phase15_quantum_cosmology.png)
+
+### Phase 14 Figure (`v13.0.0` — Tier III Launch)
 
 #### Figure 20 — Phase 14: 2D Simplicial Pachner Phase Diagram & Hysteresis Audit, Live $`L=20`$ Wilsonian RG Blocking, Simplicial-Seeded Wetterich FRG & 4-Way UV Dimensional Reduction
 ![Figure 20](figures/dark/fig20_phase14_rg_asymptotic_safety.png)
@@ -268,7 +291,7 @@ This repository contains the complete **v13.0.0 (Tier III Launch)** working pape
 
 ---
 
-## Quick Reproduction (Phases 1–14)
+## Quick Reproduction (Phases 1–15)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -325,6 +348,10 @@ python3 phase13_multiway_wormholes.py --recompute
 # Auto-compiles wolfram_rg_phase_diagram.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
 python3 phase14_rg_asymptotic_safety.py --rerun-cpp
 
+# Phase 15 (Tier III Cosmology): 4D CDT de Sitter Droplet, Live S^3 & Unitary Polymer Big Bounce, SJ Gibbons-Hawking & 56-Mode Mukhanov-Sasaki (Figure 21)
+# Auto-compiles wolfram_cosmology_4d.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
+python3 phase15_quantum_cosmology.py --rerun-cpp --rerun-qft
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -336,12 +363,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV13,
+@misc{Rosero2026WolframNullConeV14,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v13.0 --- Tier III Launch): Simplicial RG Phase Diagram, L=20 Wilsonian Blocking, Wetterich FRG Asymptotic Safety & 4-Way UV Dimensional Reduction for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v14.0 --- Tier III Cosmology): Emergent 4D CDT de Sitter, Unitary S^3 Big Bounce, SJ Gibbons-Hawking & Primordial Tensor-to-Scalar Spectra for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {13.0.0},
+  version      = {14.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
