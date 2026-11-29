@@ -1,16 +1,31 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v11.0.0`)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v12.0.0` — Tier II Capstone)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**Categorical †-SMC, C++20 4D Pachner ($`V=10^5`$), Spin-2 Gravitons, Simplicial Sen ($`+106/45`$), Sorkin–Johnston Hawking Radiation & Unitary Multiway Page Curve for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**C++20 4D Pachner ($`V=10^5`$), Spin-2 GWs, Simplicial Sen ($`+106/45`$), SJ Hawking Radiation, Multiway Lorentzian Path Integral, Live 4D Wormhole Surgery & Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$ for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v11.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines:** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp), [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp) & [`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp) &nbsp;|&nbsp; **Phase 1:** [`run_all_simulations.py`](run_all_simulations.py) &nbsp;|&nbsp; **Phase 2:** [`run_v2_sprints.py`](run_v2_sprints.py) &nbsp;|&nbsp; **Phases 3–12:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v12.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines (6):** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp), [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp), [`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp) & [`wolfram_multiway_wormhole.cpp`](v3_pachner_hunt/wolfram_multiway_wormhole.cpp) &nbsp;|&nbsp; **Phases 3–13:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v11.0.0** working paper, Overleaf-ready LaTeX source, five standalone zero-dependency C++20 engines (4D Pachner, 3+1D spin-2 gravitational waves, curved $`P_3`$ $`S^4`$ Lichnerowicz, Euclidean Schwarzschild Banded Takahashi–Talbot, and adaptive `1-4`/`4-1` Choptuik horizon collapse), reproducible Python & Wolfram Language simulation suites, and all eighteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v12.0.0 (Tier II Capstone)** working paper, Overleaf-ready LaTeX source, six standalone zero-dependency C++20 engines, reproducible Python & Wolfram Language simulation suites, and all nineteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v11.0.0` (Phase 12 — Dynamical Adaptive `1-4` Horizon Collapse, Combinatorial Sorkin–Johnston Hawking Radiation, Exact $`2^{14}`$-Dim Unitary Multiway Page Curve & Falsifiable QES Island Page-Time Split)
+## What's New in `v12.0.0` (Phase 13 — Tier II Capstone: Lorentzian Multiway Path Integral, Live 4D Wormhole Surgery, Replica-Wormhole Saddles & Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$)
+
+### Phase 13 — Completing Tier II (Phases 10–13): Multi-History Interference, Topology Change & Null-State Quotient (Section 19, Fig. 19)
+- **Experiment 13A — Live `8,192`-History Multiway Lorentzian Regge Path Integral & Holomorphic Picard–Lefschetz Thimble Flow:**
+  - **(13A-1) Compiled C++20 Multiway Branching Tree ([`wolfram_multiway_wormhole.cpp`](v3_pachner_hunt/wolfram_multiway_wormhole.cpp), `0.27s`):** Branching **`8,192`** distinct $`\chi\equiv 0`$, `0`-tear 4D Pachner histories on melted $`\mathbb{T}^3`$ ($`V=512`$) shows smooth quantum-to-classical emergence across $`\hbar\in[0.1,3000]`$: Lefschetz-tilted Lorentzian interference transitions from deep off-shell quantum averaging (`-0.2824 ± 0.1535 rad`) directly onto the exact classical Regge–Einstein saddle **`-0.1352 ± 0.0002 rad`** (`avg phase = 0.9407`), contrasting catastrophic raw real-axis sign-problem collapse (`avg phase = 0.056–0.064`).
+  - **(13A-2) Exact Holomorphic Picard–Lefschetz Steepest-Descent Thimble ([`exp13ab_lefschetz_and_homology.py`](v3_pachner_hunt/exp13ab_lefschetz_and_homology.py)):** Integrating the 4D Lorentzian Regge minisuperspace lapse integral along the holomorphic Morse flow through $`N_{\mathrm{cl}}=1.562807`$ cures the sign problem **`33.8×`** at $`\hbar=0.02`$ (`1.0000` vs. raw `0.0296`), satisfies independent Cauchy contour invariance to **`2.37e-7`**, and converges linearly in $`\hbar`$ onto the 1-loop saddle expansion (`0.103%` at $`\hbar=0.02`$).
+- **Experiment 13B — Live Orientable 3D/4D Simplicial 1-Handle Wormhole Surgery & Exact $`\mathbb{F}_p`$ Homology:**
+  - Implementing tear-free, orientation-matched prismatic 1-handle surgery in C++20 and auditing every complex via exact prime-field Gaussian elimination ($`p = 10^9 + 7`$, zero floating-point roundoff, exact chain nilpotency $`\partial_1\partial_2\equiv 0, \partial_2\partial_3\equiv 0`$):
+    - **Inter-Universe ER Bridge ($`S^3_L \sqcup S^3_R \to S^3_L \# S^3_R`$):** Exact Betti jump **`[2, 0, 0, 2] → [1, 0, 0, 1]`** ($`\chi\equiv 0`$, `0` tears, orientable), turning infinite separation into a traversable `5`-hop shortcut with negative Morris–Thorne minimal-throat $`W_1`$ Ollivier–Ricci curvature **`-0.5289`**.
+    - **Intra-Universe Handle ($`\mathbb{T}^3 \to \mathbb{T}^3 \# (S^2\times S^1)`$, $`V=512\to 532`$):** Exact Betti jump **`[1, 3, 3, 1] → [1, 4, 4, 1]`** ($`\Delta b_1 = +1, \Delta b_2 = +1, b_3 = 1`$ orientable), **preserved identically after `20,000` live Metropolis Pachner `2-3`/`3-2` moves** (`+1,102 / -633` accepted, `0` tears, $`\chi\equiv 0`$), linear throat action **$`\Delta S_{\mathrm{worm}}(L_{\mathrm{throat}}) = 11.51 + 3.618\,L_{\mathrm{throat}}`$**, and strictly negative Morris–Thorne throat $`W_1`$ Ollivier–Ricci curvature (**`-0.8967`** raw, **`-0.6069`** post-Pachner).
+- **Experiment 13C — Gravitational Replica-Wormhole Saddles ($`n=2,3,4`$) vs. Live Multiway Page Curve ([`exp13cd_replica_erepr.py`](v3_pachner_hunt/exp13cd_replica_erepr.py)):** Exact gravitational sums over all $`n!`$ replica permutations $`\pi\in S_n`$ match 32-seed live multiway $`2^{12}`$-dim bi-unitary purities $`\mathrm{Tr}(\rho_R^n)`$ to **`0.068%` ($`n=2`$)**, **`0.176%` ($`n=3`$)**, and **`0.316%` ($`n=4`$)**, reproduce the Renyi-2 Page curve $`S_2(R)`$ to **`0.0364%`** (restoring exact purity `0.000000` vs. disconnected Hawking `8.3178`), and match planar Schwinger–Dyson $`S_{\mathrm{vN}}`$ to **`0.017%–0.031%`** across the island transition (`zero-mode fraction 0.00 → 0.75`).
+- **Experiment 13D — Chandrasekaran Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$ Gram-Matrix Null-State Quotient & ZX Equivalence:** On two-sided $`\mathcal{H}_L\otimes\mathcal{H}_R`$ ($`d_L=d_R=12, D=144`$), projecting the maximally entangled connected ER wormhole state $`|\Psi_{\mathrm{ER}}\rangle`$ ($`S_{\mathrm{EE}}=\ln 12`$) onto $`K`$ strictly unentangled disconnected product states $`|\alpha_a\rangle_L\otimes|\beta_a\rangle_R`$ ($`S_{\mathrm{EE}}\le 1.33\times 10^{-15}`$ individually) tracks $`\sqrt{1-K/D}`$ for $`K < 144`$ (`0.140` at $`K=143`$) and plunges **14 orders of magnitude to `2.421e-15`** (fidelity `1.000000000000`, $`\|\rho_{\mathrm{ER}}-\rho_{\mathrm{quot}}\| = 4.43\times 10^{-15}`$) precisely at rank saturation $`K=D=144`$, with exact $`K-144`$ null states emerging for $`K>144`$ (`56` at $`K=200`$). Single-sector $`d_{\mathrm{BH}}=64`$ verifies wormhole overlap $`\overline{|G_{ab}|^2}=0.015629`$ vs. exact `1/64 = 0.015625`, and ZX Frobenius specialness/snake identities hold to **`0.00`**.
+
+---
+
+## Recap of `v11.0.0` (Phase 12 — Dynamical Adaptive `1-4` Horizon Collapse, Combinatorial Sorkin–Johnston Hawking Radiation, Exact $`2^{14}`$-Dim Unitary Multiway Page Curve & Falsifiable QES Island Page-Time Split)
 
 ### Phase 12 — Dynamical Horizon Formation, Hawking Thermality, Unitary Information Recovery & Quantum Extremal Surfaces (Section 18, Fig. 18)
 - **Experiment 12A — Adaptive `1-4`/`4-1` + `2-3`/`3-2` Choptuik Critical Collapse & Sustained Apparent Horizon (C++20):** Upgrading our compiled C++20 engine ([`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp)) with exact local stellar `1-4` subdivision and its inverse `4-1` collapse ($`\Delta V=\pm 1, \Delta E=\pm 4, \Delta F=\pm 6, \Delta T=\pm 3 \implies \Delta\chi\equiv 0`$) verifies **`50/50` exact microscopic bi-unitary reversibility** ($`\chi\equiv 0`$, `0` tears). Across **`20` macroscopic $`L=16`$ ($`V_0=4{,}096, T_0=24{,}576`$) collapses** (all $`\chi\equiv 0`$, `0` tears), adaptive `1-4` refinement ignites crisply at **$`A_0^*\approx 2.0`$**, boosting vacuum-subtracted peak core Regge curvature **$`3.4\times`$** (**`+0.8888 rad`** vs. `+0.2592 rad` on fixed-grid controls), choking outward causal flux by **`34.9%`** ($`\Phi_{r=2}/\Phi_{\mathrm{vac}}=0.651`$), adding `+0.333` hops Shapiro delay, and sustaining a **`100%` late-time apparent horizon** for $`A_0\ge 4.2`$ whose triangulated boundary expands from **$`A_{\mathrm{hor}}=232 \to 236 \to 546`$ triangles**.
@@ -132,22 +147,27 @@ This repository contains the complete **v11.0.0** working paper, Overleaf-ready 
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v11.0 working paper (all 18 figures, 40 references) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v12.0 working paper (all 19 figures, 44 references — Tier II Complete) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–12 scripts, 5 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`, `wolfram_choptuik_14_horizon.cpp`) & raw JSON results (40,400-rule hunt, 4D Pachner, Backreaction/Hodge/Multiway, Kerr/$`S^4`$/Collapse/$`K_s`$, Live KG/DEC/Kerr Posets/Edge Modes, Whitney Maxwell DEC/Choptuik/Kerr–Newman/$`\mathrm{SU}(2)_k`$, C++20 $`V=10^5`$ & $`P_3`$ $`B_4=+29/90`$, Spin-2 GW Dispersion & Scattering, Phase-11 4D Regge–Lichnerowicz / Christensen–Duff $`-571/45`$ / Sen $`+106/45`$ / Phase-5B Closure, Phase-12 Adaptive `1-4` Horizon Collapse / Combinatorial SJ Hawking Radiation / Exact $`2^{14}`$ Unitary Page Curve & QES Island Split, Figs. 8–18) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–13 scripts, 6 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`, `wolfram_choptuik_14_horizon.cpp`, `wolfram_multiway_wormhole.cpp`) & raw JSON results (Figs. 8–19) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 18 figures in dark presentation & 300-DPI print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 19 figures in dark presentation & 300-DPI print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 18 Reproducible Figures)
+## Visual Summary (All 19 Reproducible Figures)
 
-### Phase 12 Figure (New in `v11.0.0`)
+### Phase 13 Figure (New in `v12.0.0` — Tier II Capstone)
+
+#### Figure 19 — Phase 13: Multiway Lorentzian Regge Path Integral, Live 1-Handle Wormhole Surgery, Replica-Wormhole Saddles & Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$
+![Figure 19](figures/dark/fig19_phase13_multiway_wormholes.png)
+
+### Phase 12 Figure (`v11.0.0`)
 
 #### Figure 18 — Phase 12: Adaptive `1-4` Horizon Collapse, Combinatorial Sorkin–Johnston Hawking Radiation, Exact $`2^{14}`$-Dim Unitary Multiway Page Curve & Falsifiable QES Island Split
 ![Figure 18](figures/dark/fig18_phase12_hawking_page_qes.png)
@@ -225,7 +245,7 @@ This repository contains the complete **v11.0.0** working paper, Overleaf-ready 
 
 ---
 
-## Quick Reproduction (Phases 1–12)
+## Quick Reproduction (Phases 1–13)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -274,6 +294,10 @@ python3 phase11_regge_lichnerowicz_sen.py --recompute
 # Auto-compiles wolfram_choptuik_14_horizon.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
 python3 phase12_hawking_page_qes.py --recompute
 
+# Phase 13 (Tier II Capstone): Lorentzian Multiway PI, Picard-Lefschetz Thimble, Live 1-Handle Wormholes, Replica Saddles & Finite-G_N ER=EPR (Figure 19)
+# Auto-compiles wolfram_multiway_wormhole.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
+python3 phase13_multiway_wormholes.py --recompute
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -285,12 +309,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV11,
+@misc{Rosero2026WolframNullConeV12,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v11.0): Categorical $\dagger$-SMC, C++20 4D Pachner ($V=10^5$), Spin-2 Gravitons, Simplicial Sen ($+106/45$), Sorkin--Johnston Hawking Radiation \& Unitary Multiway Page Curve for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v12.0 --- Tier II Capstone): C++20 4D Pachner, Spin-2 GWs, Simplicial Sen ($+106/45$), SJ Hawking Radiation, Multiway Lorentzian Path Integral, 4D Wormhole Surgery \& Finite-$G_N$ ER=EPR for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {11.0.0},
+  version      = {12.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
