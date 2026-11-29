@@ -145,10 +145,13 @@ theorem pachner_4d_15_preserves_chi (V E F T N4 : Int) :
 -- 4. Exact 1-Loop Quantum Gravity & Standard Model Rational Identities
 -- ============================================================================
 
-/-- Phase 8D / 11C / 12D: Exact Sen vs. LQG logarithmic black-hole entropy split
-    `106/45 - (-3/2) = 347/90` (verified in exact integer cross-multiplication). -/
+/-- Phase 8D / 11C / 12D: Exact integer cross-multiplications for Sen vs. LQG
+    logarithmic black-hole entropy splits:
+    - Matched microcanonical fixed-area ensemble (`+16/45` vs. `-3/2`):
+      `16/45 - (-3/2) = 167/90` (correcting v16.0's mixed-vs-microcanonical comparison).
+    - Mixed/canonical Sen (`+106/45`) minus microcanonical LQG (`-3/2`): `347/90`. -/
 theorem sen_minus_lqg_exact_split :
-    106 * 2 - (-3) * 45 = 347 := by decide
+    (16 * 2 - (-3) * 45 = 167) ∧ (106 * 2 - (-3) * 45 = 347) := by decide
 
 /-- Phase 15C: Exact 4D de Sitter 1-loop logarithmic entropy coefficient from
     Christensen-Duff `B_4(S^4) = -571/45` and `10` `SO(5)` Killing zero modes:
@@ -163,10 +166,11 @@ theorem sm_sen_clog_exact :
     (2 * 424 + 4 * 4 + 7 * 45 - 52 * 12 : Int) * 24 = 37 * 360 := by decide
 
 /-- Phase 16D: Exact Donà-Eichhorn-Percacci Standard Model Asymptotic Safety
-    boson-fermion near-cancellation (`N_S + 2 N_D - 4 N_V = 4 + 45 - 48 = +1`),
-    contrasted with MSSM (`49 + 61 - 48 = +62`, which destroys the UV fixed point). -/
+    boson-fermion near-cancellation (`N_S + 2 N_D - 4 N_V` with REAL scalar count `N_S`):
+    SM (`4 + 45 - 48 = +1`), contrasted with MSSM (`98` real scalars = `49` complex:
+    `98 + 61 - 48 = +111`, correcting v16.0's `49` complex scalar typo). -/
 theorem sm_asymptotic_safety_cancellation :
-    (4 + 45 - 48 : Int) = 1 ∧ (49 + 61 - 48 : Int) = 62 := by decide
+    (4 + 45 - 48 : Int) = 1 ∧ (98 + 61 - 48 : Int) = 111 := by decide
 
 /-- Phase 5B / 11D: Exact Chandrasekaran pentachoron clock trace ratios from
     `B_4 = 2 c_log = 212/45` (`c_log = 106/45`):

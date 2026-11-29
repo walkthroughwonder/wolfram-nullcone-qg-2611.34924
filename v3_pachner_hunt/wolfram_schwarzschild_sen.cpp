@@ -458,22 +458,29 @@ static void compute_sector_traces(
 
 int main(int argc, char** argv) {
     // CLI: ./wolfram_schwarzschild_sen [geom: schw|flat] [n_elem] [x_max] [r_cut_est] [lam_cut] [N_quad] [n_threads] [out_json]
+    if (argc >= 2 && (std::string(argv[1]) == "-h" || std::string(argv[1]) == "--help")) {
+        std::fprintf(stderr, "Usage: %s [schw|flat] [n_elem] [x_max] [r_cut_est] [lam_cut] [N_quad] [n_threads] [out_json]\n", argv[0]);
+        return 0;
+    }
     ModeGeom geom = GEOM_SCHW;
     int n_elem = 80;
     double x_max = 2.6;
     double r_cut_est = 3.25; // determines (m, l) ellipsoid cutoff
     double lam_cut = 850.0;
     int N_quad = 20;
-    int n_threads = int(std::thread::hardware_concurrency());
+    int n_threads = std::max(1, int(std::thread::hardware_concurrency()));
     std::string out_path = "exp11c_sen_raw.json";
 
     if (argc >= 2 && std::string(argv[1]) == "flat") geom = GEOM_FLAT_R3S1;
-    if (argc >= 3) n_elem = std::atoi(argv[2]);
-    if (argc >= 4) x_max = std::atof(argv[3]);
-    if (argc >= 5) r_cut_est = std::atof(argv[4]);
-    if (argc >= 6) lam_cut = std::atof(argv[5]);
-    if (argc >= 7) N_quad = std::atoi(argv[6]);
-    if (argc >= 8) n_threads = std::atoi(argv[7]);
+    if (argc >= 3) n_elem = std::max(2, std::atoi(argv[2]));
+    if (argc >= 4) x_max = std::max(0.1, std::atof(argv[3]));
+    if (argc >= 5) r_cut_est = std::max(1.05, std::atof(argv[4]));
+    if (argc >= 6) lam_cut = std::max(10.0, std::atof(argv[5]));
+    if (argc >= 7) {
+        N_quad = std::max(4, std::atoi(argv[6]));
+        if (N_quad % 2 != 0) N_quad += 1;
+    }
+    if (argc >= 8) n_threads = std::max(1, std::atoi(argv[7]));
     if (argc >= 9) out_path = argv[8];
 
     auto t0_wall = std::chrono::steady_clock::now();

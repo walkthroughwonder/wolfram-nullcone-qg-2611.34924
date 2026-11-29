@@ -308,15 +308,21 @@ def exact_ollivier_ricci(G: nx.Graph, alpha: float = 0.5, max_edges: int = 40, s
 # =============================================================================
 
 def hypergraph_wl_hash(edge_tuples):
-    """Canonical isomorphism-invariant WL hash for directed hypergraphs (via incidence bipartite graph)."""
-    B = nx.DiGraph()
+    """Canonical isomorphism-invariant WL hash for directed hypergraphs (undirected incidence bipartite graph)."""
+    # Must be undirected nx.Graph so Weisfeiler-Lehman message passing propagates
+    # symmetrically between vertex nodes and hyperedge nodes (nx.DiGraph only walks
+    # out-neighbors, which leaves sink vertex nodes topology-blind).
+    B = nx.Graph()
+    edge_slots = defaultdict(list)
     for ei, tup in enumerate(edge_tuples):
         enode = f"E{ei}"
-        B.add_node(enode, kind="edge")
+        B.add_node(enode, kind=f"edge_{len(tup)}")
         for slot, v in enumerate(tup):
             vnode = f"V{v}"
             B.add_node(vnode, kind="vert")
-            B.add_edge(enode, vnode, slot=str(slot))
+            edge_slots[(enode, vnode)].append(str(slot))
+    for (enode, vnode), slots in edge_slots.items():
+        B.add_edge(enode, vnode, slot=",".join(slots))
     return nx.weisfeiler_lehman_graph_hash(B, node_attr="kind", edge_attr="slot", iterations=4)
 
 

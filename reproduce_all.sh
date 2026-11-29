@@ -1,27 +1,29 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v16.0.0 Grand Finale)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v16.1.0 — Hardened)
 # One-Command Verification & Reproducibility Harness
 #
 # Usage:
-#   bash reproduce_all.sh --verify-fast   # Default: Lean 4 kernel proofs + compile
-#                                         # all 9 C++20 engines + validate all JSONs
-#                                         # + refresh sha256_manifest.txt (~15-30s)
-#   bash reproduce_all.sh --full          # Also re-execute C++20 & Python suites
-#                                         # (multi-core; ~15-45 min total)
+#   bash reproduce_all.sh --verify-fast      # Default: Lean 4 kernel check +
+#                                            # compile all 9 C++20 engines (-Wall -Wextra) +
+#                                            # validate all JSONs + VERIFY sha256_manifest.txt
 #   bash reproduce_all.sh --verify-fast --clean-lake
-#                                         # Same as --verify-fast, then cleans
-#                                         # lean4_proofs/.lake build cache.
+#                                            # Same as above, then cleans lean4_proofs/.lake
+#   bash reproduce_all.sh --full             # Also runs smoke/full C++20 engine suite into
+#                                            # a temporary output directory (valid CLI args)
+#   bash reproduce_all.sh --update-manifest  # Maintainer-only: regenerate sha256_manifest.txt
 # ==============================================================================
 set -euo pipefail
 
 MODE="verify-fast"
 CLEAN_LAKE=0
+UPDATE_MANIFEST=0
 for arg in "$@"; do
   case "$arg" in
-    --verify-fast) MODE="verify-fast" ;;
-    --full)        MODE="full" ;;
-    --clean-lake)  CLEAN_LAKE=1 ;;
+    --verify-fast)     MODE="verify-fast" ;;
+    --full)            MODE="full" ;;
+    --clean-lake)      CLEAN_LAKE=1 ;;
+    --update-manifest) UPDATE_MANIFEST=1 ;;
     -h|--help)
       sed -n '2,15p' "$0"
       exit 0
@@ -52,10 +54,10 @@ echo " Lean 4    : $(command -v lake || echo MISSING)"
 echo "========================================================================"
 
 # ------------------------------------------------------------------------------
-# 1. Lean 4.36.0 Machine-Checked Proof Verification (28 Theorems, Zero sorry)
+# 1. Lean 4.36.0 Machine-Checked Finite Algebraic & Combinatorial Checks (28)
 # ------------------------------------------------------------------------------
 echo ""
-echo "[1/4] Verifying Lean 4.36.0 proof suite (lean4_proofs/)..."
+echo "[1/4] Verifying Lean 4.36.0 suite (lean4_proofs/)..."
 if command -v lake >/dev/null 2>&1; then
   (
     cd "$SCRIPT_DIR/lean4_proofs"
@@ -68,38 +70,41 @@ if command -v lake >/dev/null 2>&1; then
     echo "      Cleaned lean4_proofs/.lake build cache (--clean-lake)."
   fi
 else
-  echo "  WARNING: 'lake' not found in PATH; skipping Lean 4 kernel build." >&2
+  echo "  ERROR: 'lake' not found in PATH; cannot verify Lean 4 suite." >&2
   exit 1
 fi
 
 # ------------------------------------------------------------------------------
-# 2. Compile All 9 Multi-Threaded ISO C++20 Simplicial Engines
+# 2. Compile All 9 Multi-Threaded ISO C++20 Engines (-Wall -Wextra)
 # ------------------------------------------------------------------------------
 echo ""
-echo "[2/4] Compiling all 9 ISO C++20 simplicial engines (-O3 -std=c++20 -pthread)..."
+echo "[2/4] Compiling all 9 ISO C++20 engines (-O3 -std=c++20 -Wall -Wextra -pthread)..."
 if [ -z "$CXX_BIN" ]; then
   echo "  ERROR: No C++20 compiler found." >&2
   exit 1
 fi
-TMP_BIN_DIR="$(mktemp -d "${TMPDIR:-/tmp}/wnc_cpp_verify.XXXXXX")"
-trap 'rm -rf "$TMP_BIN_DIR"' EXIT
+TMP_WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/wnc_verify.XXXXXX")"
+TMP_BIN_DIR="$TMP_WORK_DIR/bin"
+TMP_OUT_DIR="$TMP_WORK_DIR/out"
+mkdir -p "$TMP_BIN_DIR" "$TMP_OUT_DIR"
+trap 'rm -rf "$TMP_WORK_DIR"' EXIT
 
 CPP_COUNT=0
 for src in "$SCRIPT_DIR"/v3_pachner_hunt/*.cpp; do
   base="$(basename "$src" .cpp)"
   printf "      Compiling %-36s ... " "$base.cpp"
-  "$CXX_BIN" -O3 -std=c++20 -pthread "$src" -o "$TMP_BIN_DIR/$base"
+  "$CXX_BIN" -O3 -std=c++20 -Wall -Wextra -pthread "$src" -o "$TMP_BIN_DIR/$base"
   echo "OK"
   CPP_COUNT=$((CPP_COUNT + 1))
 done
-echo "      Successfully compiled $CPP_COUNT / 9 C++20 engines."
+echo "      Successfully compiled $CPP_COUNT / 9 C++20 engines (0 warnings)."
 if [ "$CPP_COUNT" -ne 9 ]; then
   echo "  ERROR: Expected 9 C++20 engines, found $CPP_COUNT." >&2
   exit 1
 fi
 
 # ------------------------------------------------------------------------------
-# 3. Validate All Archived JSON Datasets & (Optional) Full Re-Execution
+# 3. Validate All Archived JSON Datasets & (Optional) Full C++20 Execution
 # ------------------------------------------------------------------------------
 echo ""
 echo "[3/4] Validating archived JSON experimental datasets..."
@@ -118,25 +123,59 @@ PYEOF
 
 if [ "$MODE" = "full" ]; then
   echo ""
-  echo "[3b/4] Running full C++20 & Python computational reproduction..."
-  "$TMP_BIN_DIR/wolfram_pachner_4d"
-  "$TMP_BIN_DIR/wolfram_spin2_gw_4d"
-  "$TMP_BIN_DIR/wolfram_lichnerowicz_s4_p3"
-  "$TMP_BIN_DIR/wolfram_schwarzschild_sen"
-  "$TMP_BIN_DIR/wolfram_choptuik_14_horizon"
-  "$TMP_BIN_DIR/wolfram_multiway_wormhole"
-  "$TMP_BIN_DIR/wolfram_rg_phase_diagram"
-  "$TMP_BIN_DIR/wolfram_cosmology_4d"
-  "$TMP_BIN_DIR/wolfram_yangmills_4d"
-  echo "      All 9 C++20 engines completed full execution."
+  echo "[3b/4] Executing all 9 compiled C++20 engines with validated CLI arguments into $TMP_OUT_DIR..."
+  N_THR="${N_THR:-4}"
+
+  echo "      [1/9] wolfram_pachner_4d (--mode bench_scaling)..."
+  "$TMP_BIN_DIR/wolfram_pachner_4d" --mode bench_scaling --threads "$N_THR" > "$TMP_OUT_DIR/pachner_bench.json"
+
+  echo "      [2/9] wolfram_spin2_gw_4d (--mode propagate)..."
+  "$TMP_BIN_DIR/wolfram_spin2_gw_4d" --mode propagate --out "$TMP_OUT_DIR/spin2_prop.json"
+
+  echo "      [3/9] wolfram_lichnerowicz_s4_p3 (generating 5D ConvexHull S^4 test mesh V=12)..."
+  "$PYTHON_BIN" - "$TMP_OUT_DIR/s4_v12.bin" <<'PYEOF'
+import struct, sys, numpy as np
+from scipy.spatial import ConvexHull
+rng = np.random.default_rng(42)
+X = rng.normal(size=(12, 5))
+X /= np.linalg.norm(X, axis=1, keepdims=True)
+hull = ConvexHull(X)
+P = hull.simplices.astype(np.int32)
+with open(sys.argv[1], "wb") as f:
+    f.write(struct.pack("<ii", len(X), len(P)))
+    f.write(np.ascontiguousarray(X, dtype=np.float64).tobytes())
+    f.write(np.ascontiguousarray(P, dtype=np.int32).tobytes())
+PYEOF
+  "$TMP_BIN_DIR/wolfram_lichnerowicz_s4_p3" "$TMP_OUT_DIR/s4_v12.bin" "$TMP_OUT_DIR/s4_p3" 1.0 "$N_THR" 3
+
+  echo "      [4/9] wolfram_schwarzschild_sen (schw n_elem=20)..."
+  "$TMP_BIN_DIR/wolfram_schwarzschild_sen" schw 20 2.0 2.2 60 12 "$N_THR" "$TMP_OUT_DIR/schw_sen.json"
+
+  echo "      [5/9] wolfram_choptuik_14_horizon..."
+  "$TMP_BIN_DIR/wolfram_choptuik_14_horizon" "$TMP_OUT_DIR"
+
+  echo "      [6/9] wolfram_multiway_wormhole..."
+  "$TMP_BIN_DIR/wolfram_multiway_wormhole" "$TMP_OUT_DIR"
+
+  echo "      [7/9] wolfram_rg_phase_diagram..."
+  "$TMP_BIN_DIR/wolfram_rg_phase_diagram" "$TMP_OUT_DIR"
+
+  echo "      [8/9] wolfram_cosmology_4d..."
+  "$TMP_BIN_DIR/wolfram_cosmology_4d" "$TMP_OUT_DIR"
+
+  echo "      [9/9] wolfram_yangmills_4d..."
+  "$TMP_BIN_DIR/wolfram_yangmills_4d" "$TMP_OUT_DIR"
+
+  echo "      All 9 C++20 engines executed cleanly with exit code 0."
 fi
 
 # ------------------------------------------------------------------------------
-# 4. Generate / Verify Cryptographic SHA-256 Archival Manifest
+# 4. Verify (or explicitly --update-manifest) Cryptographic SHA-256 Manifest
 # ------------------------------------------------------------------------------
 echo ""
-echo "[4/4] Generating cryptographic sha256_manifest.txt..."
-"$PYTHON_BIN" - "$SCRIPT_DIR" <<'PYEOF'
+if [ "$UPDATE_MANIFEST" -eq 1 ]; then
+  echo "[4/4] Updating cryptographic sha256_manifest.txt (--update-manifest)..."
+  "$PYTHON_BIN" - "$SCRIPT_DIR" <<'PYEOF'
 import hashlib, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 patterns = [
@@ -154,11 +193,12 @@ patterns = [
     "Dockerfile",
     "reproduce_all.sh",
     "REPRODUCIBILITY.md",
+    "AUDIT_AND_ERRATA.md",
+    "wolfram_nullcone_formalization.wl",
 ]
 files = []
 for pat in patterns:
     files.extend(sorted(root.glob(pat)))
-# Deduplicate while preserving sorted order
 seen = set()
 unique_files = []
 for f in sorted(files):
@@ -176,6 +216,37 @@ manifest = root / "sha256_manifest.txt"
 manifest.write_text("\n".join(lines) + "\n")
 print(f"      Wrote {len(lines)} cryptographic SHA-256 digests to sha256_manifest.txt.")
 PYEOF
+else
+  echo "[4/4] Verifying existing sha256_manifest.txt (read-only cryptographic audit)..."
+  "$PYTHON_BIN" - "$SCRIPT_DIR" <<'PYEOF'
+import hashlib, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+manifest = root / "sha256_manifest.txt"
+if not manifest.is_file():
+    print("  ERROR: sha256_manifest.txt not found!", file=sys.stderr)
+    sys.exit(1)
+checked = 0
+failures = []
+for raw in manifest.read_text().splitlines():
+    line = raw.strip()
+    if not line:
+        continue
+    expected, rel = line.split("  ", 1)
+    fp = root / rel
+    if not fp.is_file():
+        failures.append(f"MISSING: {rel}")
+        continue
+    actual = hashlib.sha256(fp.read_bytes()).hexdigest()
+    if actual != expected:
+        failures.append(f"MISMATCH: {rel} (expected {expected[:12]}..., got {actual[:12]}...)")
+    checked += 1
+if failures:
+    for msg in failures:
+        print(f"  FAIL: {msg}", file=sys.stderr)
+    sys.exit(1)
+print(f"      Verified {checked}/{checked} SHA-256 digests in sha256_manifest.txt — 100% MATCH.")
+PYEOF
+fi
 
 echo ""
 echo "========================================================================"

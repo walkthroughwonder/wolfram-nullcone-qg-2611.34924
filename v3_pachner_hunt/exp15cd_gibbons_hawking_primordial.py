@@ -531,9 +531,18 @@ def run_exp15d(bundle_dir):
     ir_peak_T = float(np.max(PT_gr_arr[bounce_mask]) / PT_gr_arr[idx_piv])
     ir_trough_T = float(np.min(PT_gr_arr[bounce_mask]) / PT_gr_arr[idx_piv])
 
+    # Compute physical Planck-scale M_UV = M_Pl (= 1 / (M_star * H_star) * H_star) tensor shift
+    # vs. illustrative low-scale trans-Planckian stress test (M_UV = 14 * H_star << M_Pl).
+    M_uv_planck_ratio = 1.0 / (M_star * H_star)
+    pt_pl_piv, _ = solve_mode_tensor(float(k_list[idx_piv]), xi2_val=xi2_gw, M_uv_ratio=M_uv_planck_ratio)
+    r_planck_piv = float(pt_pl_piv / PS_arr[idx_piv])
+    rel_shift_planck = abs(r_planck_piv - r_gr_piv) / r_gr_piv
+
     return {
         "xi2_gw_Phase10A": xi2_gw,
         "M_starobinsky_MPl": M_star,
+        "M_uv_stress_ratio_Hstar": 14.0,
+        "M_uv_planck_ratio_Hstar": round(M_uv_planck_ratio, 1),
         "rho_c_over_V0": round(rho_c / 0.75, 2),
         "phi_bounce": round(phi_bounce, 5),
         "N_efolds_total": round(N_tot, 3),
@@ -550,6 +559,9 @@ def run_exp15d(bundle_dir):
         "numerical_mukhanov_sasaki_N55": {
             "n_s": round(ns_num, 5),
             "r_GR": round(r_gr_piv, 6),
+            "r_Planck_Muv_MPl": round(r_planck_piv, 10),
+            "r_Planck_rel_shift": float(f"{rel_shift_planck:.3e}"),
+            "r_Simplicial_xi2_low_scale_stress_Muv14H": round(r_simp_piv, 6),
             "r_Simplicial_xi2": round(r_simp_piv, 6),
             "n_T_GR": round(nT_gr_num, 6),
             "n_T_Simplicial_xi2": round(nT_simp_num, 6),

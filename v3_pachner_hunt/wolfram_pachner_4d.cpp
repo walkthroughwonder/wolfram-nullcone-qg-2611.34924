@@ -948,6 +948,7 @@ SpectralResult compute_dual_spectral_parallel(const Simplicial3Manifold& M, int 
                 for (int32_t u : active) p[u] = 0.0;
             } else {
                 std::fill(p.begin(), p.end(), 0.0);
+                std::fill(p_next.begin(), p_next.end(), 0.0);
             }
         }
     };

@@ -59,7 +59,7 @@
       "ricci_exact_spatial": -0.1325,
       "ricci_exact_spatial_std": 0.2694,
       "ricci_exact_causal": -0.2204,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.1304,
       "n_crit_pairs": 23,
       "deep_score": 0.0832,
       "scale_curve": [
@@ -83,7 +83,8 @@
           4.935,
           2.883
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 10,
@@ -144,7 +145,7 @@
       "ricci_exact_spatial": -0.1344,
       "ricci_exact_spatial_std": 0.2222,
       "ricci_exact_causal": -0.0723,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 17,
       "deep_score": 0.0782,
       "scale_curve": [
@@ -173,7 +174,8 @@
           4.952,
           2.959
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 1,
@@ -231,7 +233,7 @@
       "ricci_exact_spatial": -0.1767,
       "ricci_exact_spatial_std": 0.3465,
       "ricci_exact_causal": -0.0991,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.2917,
       "n_crit_pairs": 24,
       "deep_score": 0.0771,
       "scale_curve": [
@@ -260,7 +262,8 @@
           4.924,
           3.115
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 7,
@@ -314,7 +317,7 @@
       "ricci_exact_spatial": 0.0113,
       "ricci_exact_spatial_std": 0.4293,
       "ricci_exact_causal": -0.0595,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.75,
       "n_crit_pairs": 16,
       "deep_score": 0.0698,
       "scale_curve": [
@@ -358,7 +361,8 @@
           5.068,
           2.46
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 14,
@@ -419,7 +423,7 @@
       "ricci_exact_spatial": -0.1934,
       "ricci_exact_spatial_std": 0.2956,
       "ricci_exact_causal": -0.1495,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 17,
       "deep_score": 0.0691,
       "scale_curve": [
@@ -448,7 +452,8 @@
           4.846,
           2.719
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 18,
@@ -509,7 +514,7 @@
       "ricci_exact_spatial": -0.1173,
       "ricci_exact_spatial_std": 0.2058,
       "ricci_exact_causal": -0.2547,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 17,
       "deep_score": 0.0677,
       "scale_curve": [
@@ -538,7 +543,8 @@
           4.83,
           3.311
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 2,
@@ -599,7 +605,7 @@
       "ricci_exact_spatial": -0.2033,
       "ricci_exact_spatial_std": 0.2195,
       "ricci_exact_causal": -0.2271,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 17,
       "deep_score": 0.066,
       "scale_curve": [
@@ -628,7 +634,8 @@
           4.851,
           3.095
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 6,
@@ -682,7 +689,7 @@
       "ricci_exact_spatial": 0.1261,
       "ricci_exact_spatial_std": 0.3868,
       "ricci_exact_causal": -0.0164,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.75,
       "n_crit_pairs": 16,
       "deep_score": 0.0645,
       "scale_curve": [
@@ -726,7 +733,8 @@
           5.068,
           2.502
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 15,
@@ -780,7 +788,7 @@
       "ricci_exact_spatial": -0.0739,
       "ricci_exact_spatial_std": 0.279,
       "ricci_exact_causal": -0.2391,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 24,
       "deep_score": 0.0622,
       "scale_curve": [
@@ -809,7 +817,8 @@
           4.936,
           2.643
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 9,
@@ -870,7 +879,7 @@
       "ricci_exact_spatial": -0.0232,
       "ricci_exact_spatial_std": 0.3064,
       "ricci_exact_causal": -0.1128,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 2,
       "deep_score": 0.0583,
       "scale_curve": [
@@ -904,7 +913,8 @@
           4.773,
           2.614
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 19,
@@ -965,7 +975,7 @@
       "ricci_exact_spatial": -0.1745,
       "ricci_exact_spatial_std": 0.2549,
       "ricci_exact_causal": -0.1983,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 17,
       "deep_score": 0.0581,
       "scale_curve": [
@@ -994,7 +1004,8 @@
           4.883,
           2.965
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 12,
@@ -1055,7 +1066,7 @@
       "ricci_exact_spatial": -0.0852,
       "ricci_exact_spatial_std": 0.2739,
       "ricci_exact_causal": -0.0804,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 17,
       "deep_score": 0.0558,
       "scale_curve": [
@@ -1084,7 +1095,8 @@
           4.924,
           2.407
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 5,
@@ -1145,7 +1157,7 @@
       "ricci_exact_spatial": -0.0887,
       "ricci_exact_spatial_std": 0.2006,
       "ricci_exact_causal": -0.2579,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 3,
       "deep_score": 0.0492,
       "scale_curve": [
@@ -1174,7 +1186,8 @@
           4.694,
           2.788
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 20,
@@ -1274,7 +1287,8 @@
           4.439,
           2.034
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 0.0
     },
     {
       "stage1_rank": 3,
@@ -1335,7 +1349,7 @@
       "ricci_exact_spatial": -0.152,
       "ricci_exact_spatial_std": 0.2524,
       "ricci_exact_causal": -0.1931,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 3,
       "deep_score": 0.0263,
       "scale_curve": [
@@ -1364,7 +1378,8 @@
           4.593,
           2.989
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 17,
@@ -1425,7 +1440,7 @@
       "ricci_exact_spatial": -0.1314,
       "ricci_exact_spatial_std": 0.2818,
       "ricci_exact_causal": -0.1815,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 3,
       "deep_score": 0.026,
       "scale_curve": [
@@ -1454,7 +1469,8 @@
           4.766,
           2.542
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 4,
@@ -1515,7 +1531,7 @@
       "ricci_exact_spatial": -0.1998,
       "ricci_exact_spatial_std": 0.2957,
       "ricci_exact_causal": -0.1635,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 3,
       "deep_score": 0.0216,
       "scale_curve": [
@@ -1544,7 +1560,8 @@
           4.707,
           3.054
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 16,
@@ -1598,7 +1615,7 @@
       "ricci_exact_spatial": -0.252,
       "ricci_exact_spatial_std": 0.323,
       "ricci_exact_causal": -0.2151,
-      "c_mw_true": 0.913,
+      "c_mw_true": 0.1304,
       "n_crit_pairs": 23,
       "deep_score": 0.017,
       "scale_curve": [
@@ -1632,7 +1649,8 @@
           4.808,
           3.175
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 0.913
     },
     {
       "stage1_rank": 11,
@@ -1693,7 +1711,7 @@
       "ricci_exact_spatial": -0.1349,
       "ricci_exact_spatial_std": 0.2751,
       "ricci_exact_causal": -0.1333,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 17,
       "deep_score": 0.0158,
       "scale_curve": [
@@ -1722,7 +1740,8 @@
           4.868,
           2.6
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     },
     {
       "stage1_rank": 13,
@@ -1783,7 +1802,7 @@
       "ricci_exact_spatial": -0.0849,
       "ricci_exact_spatial_std": 0.299,
       "ricci_exact_causal": -0.1369,
-      "c_mw_true": 1.0,
+      "c_mw_true": 0.0,
       "n_crit_pairs": 17,
       "deep_score": 0.0156,
       "scale_curve": [
@@ -1812,7 +1831,9 @@
           4.862,
           2.581
         ]
-      ]
+      ],
+      "c_mw_legacy_digraph_bug": 1.0
     }
-  ]
+  ],
+  "v16_1_audit_note": "Recomputed c_mw_true with fixed undirected bipartite WL incidence hash (fixing v3-v16 DiGraph sink bug)."
 }

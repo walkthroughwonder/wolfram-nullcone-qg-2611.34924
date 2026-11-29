@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 9.062,
+  "elapsed_s": 20.104,
   "exp15C_gibbons_hawking_dS": {
     "flat_minkowski_null": {
       "N_pts": 718,
@@ -409,6 +409,8 @@
   "exp15D_primordial_spectra": {
     "xi2_gw_Phase10A": -0.19735593677652424,
     "M_starobinsky_MPl": 1.3e-05,
+    "M_uv_stress_ratio_Hstar": 14.0,
+    "M_uv_planck_ratio_Hstar": 160729.3,
     "rho_c_over_V0": 16.0,
     "phi_bounce": 3.33349,
     "N_efolds_total": 68.0,
@@ -425,6 +427,9 @@
     "numerical_mukhanov_sasaki_N55": {
       "n_s": 0.96479,
       "r_GR": 0.003601,
+      "r_Planck_Muv_MPl": 0.0036009942,
+      "r_Planck_rel_shift": 2.5e-13,
+      "r_Simplicial_xi2_low_scale_stress_Muv14H": 0.003633,
       "r_Simplicial_xi2": 0.003633,
       "n_T_GR": -0.000393,
       "n_T_Simplicial_xi2": -0.000333,

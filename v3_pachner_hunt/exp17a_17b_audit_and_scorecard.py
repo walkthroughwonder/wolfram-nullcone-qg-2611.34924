@@ -234,10 +234,12 @@ def run_exp17b_observational_scorecard():
             "status": "PASS (sub-luminal Planck-suppressed)",
         })
 
-    # 1b. Kerr Interior Spin-Shielding Horizon-Echo Cutoff (Phase 6A/8C)
-    # Exact Kerr surface gravity: kappa_H = c^2 sqrt(1-chi^2) / (2 G M (1 + sqrt(1-chi^2)))
-    # Round-trip tortoise echo delay for Planck-scale near-horizon membrane:
-    # dt_echo = (2 / (kappa_H * c)) * ln(r_+ / l_P) = (4 G M / c^3) * ((1+sqrt(1-chi^2))/sqrt(1-chi^2)) * ln(r_+ / l_P)
+    # 1b. Kerr Interior Spin-Shielding Horizon-Echo Cutoff — RETRACTED in v16.1.0
+    # Independent audit confirmed that V_kerr_rw_int in Phase 6A is a non-Teukolsky Darboux
+    # ansatz and that the apparent chi_c = 0.9354 / 0.9893 thresholds disappear as the
+    # tortoise-coordinate box cutoff eps -> 0 (e.g. eps=1e-12 yields negative modes at chi=0.94..0.98).
+    # Exact a=0 Schwarzschild and Reissner-Nordstrom interior cap bounds are retained; the rotating
+    # Kerr high-spin echo cutoff is retracted and flagged explicitly below.
     kerr_benchmarks = [
         {"name": "GW150914 remnant", "M_Msun": 62.0, "chi": 0.68, "band": "LVK O4/O5"},
         {"name": "GW190521 remnant", "M_Msun": 142.0, "chi": 0.72, "band": "LVK O4/O5"},
@@ -252,12 +254,6 @@ def run_exp17b_observational_scorecard():
         r_plus = rg * (1.0 + sq)
         dt_echo_s = (4.0 * rg / c) * ((1.0 + sq) / sq) * math.log(r_plus / l_P)
         f_echo_Hz = 1.0 / dt_echo_s
-        if kb["chi"] < chi_c_dir:
-            regime = "ACTIVE negative mode (Dir & Neu)"
-        elif kb["chi"] < chi_c_neu:
-            regime = "PARTIALLY SHIELDED (Dir off, Neu active)"
-        else:
-            regime = "SPIN-SHIELDED CUTOFF (echoes suppressed)"
         kerr_echo_rows.append({
             "source": kb["name"],
             "band": kb["band"],
@@ -266,7 +262,7 @@ def run_exp17b_observational_scorecard():
             "r_plus_m": r_plus,
             "dt_echo_s": dt_echo_s,
             "f_echo_Hz": f_echo_Hz,
-            "phase6A_regime": regime,
+            "phase6A_regime": "RETRACTED in v16.1.0 (finite-box artifact on non-Teukolsky ansatz)",
         })
 
     # Smooth curve of dt_echo(chi) for Figure 23 Panel (b) (M = 62 M_sun)
@@ -339,20 +335,21 @@ def run_exp17b_observational_scorecard():
         "n_s_planck2018_err": planck_ns_err,
         "n_s_tension_sigma": round(abs(n_s_pred - planck_ns) / planck_ns_err, 3),
         "r_GR_N55": r_gr_pred,
+        "r_Planck_Muv_MPl_note": "At physical M_UV = M_Pl, quadratic dispersion shift |Delta r/r| ~ O(10^-10), indistinguishable from Starobinsky GR r = 0.003601; r = 0.003633 (+0.89%) is an illustrative low-scale stress test at M_UV = 14 H_*.",
         "r_simplicial_xi2_N55": r_simp_pred,
         "r_simplicial_shift_pct": round(100.0 * (r_simp_pred - r_gr_pred) / r_gr_pred, 3),
         "n_T_simplicial_N55": n_T_simp,
         "bk18_r_95_upper": bk18_r_95,
-        "bk18_headroom_factor": round(bk18_r_95 / r_simp_pred, 2),
+        "bk18_headroom_factor": round(bk18_r_95 / r_gr_pred, 2),
         "cmbs4_sigma_r": cmbs4_sigma_r,
-        "cmbs4_detection_snr": round(r_simp_pred / cmbs4_sigma_r, 2),
+        "cmbs4_detection_snr": round(r_gr_pred / cmbs4_sigma_r, 2),
         "litebird_sigma_r": litebird_sigma_r,
-        "litebird_detection_snr": round(r_simp_pred / litebird_sigma_r, 2),
-        "falsification_criterion": "Ruled out at >3 sigma if CMB-S4 + LiteBIRD establish r < 0.0015 (95% CL) or r > 0.008",
+        "litebird_detection_snr": round(r_gr_pred / litebird_sigma_r, 2),
+        "falsification_criterion": "Standard Starobinsky R^2 prediction r ~ 0.00360 testable at 3.6-5.1 sigma by LiteBIRD / CMB-S4 (not a uniquely Planck-scale simplicial signature).",
         "bounce_IR_modulation_k_cutoff": 4.5e-4,
         "bounce_IR_modulation_PS_range": [float(ms15["bounce_IR_modulation_trough_PS"]),
                                         float(ms15["bounce_IR_modulation_peak_PS"])],
-        "status": "PASS NOW; DECISIVE 3.6-5.2 sigma TEST AT LITEBIRD / CMB-S4",
+        "status": "STANDARD STAROBINSKY R^2 CONSISTENT WITH PLANCK 2018 (Planck-scale xi_2 shift ~ 10^-10)",
     }
 
     # ------------------------------------------------------------------------
@@ -475,16 +472,21 @@ def run_exp17b_observational_scorecard():
     tau_sm_rf, S_sm_rf = solve_page_exact_from_12d(float(sen_sm["full_SM_simplicial_RF"]), s0_ref)
     tau_sm_exact, S_sm_exact = solve_page_exact_from_12d(float(sen_sm["full_SM_exact_37_over_24"]), s0_ref)
 
+    tau_sen_micro, S_sen_micro = solve_page_exact_from_12d(16.0 / 45.0, s0_ref)
+
     collider_qes_scorecard = {
         "asymptotic_safety_matter_bound": {
-            "analytic_rule": "N_D <= 3 + 2 N_V (at SM N_S=4, N_V=12 => N_D_max ~ 27)",
+            "analytic_rule": "Non-SUSY fermion bound N_D <= 3 + 2 N_V (at SM N_S=4, N_V=12 => N_D_max ~ 27)",
             "sm_passes": True,
-            "sm_g_star_simplicial": 3.1631,
+            "sm_g_star_simplicial": 3.1630,
             "sm_lam_star_simplicial": -4.3182,
             "sm_plus_3nuR_passes": True,
-            "mssm_destroyed": True,
+            "mssm_real_scalars_N_S": 98,
+            "mssm_B1_matter_num": 111,
+            "mssm_destroyed": False,
+            "mssm_correction_note": "CORRECTED in v16.1.0: with N_S = 98 real scalars (49 complex), SUSY CC loop N_S + 2 N_V - 4 N_D = 0 cancels identically and this Type-II Litim truncation retains an MSSM fixed point (g*=0.5260, lam*=+0.3323; simplicial g*=0.5295). Retracting v16.0's 'MSSM destroys NGFP' claim (which resulted from N_S=49 complex scalars).",
             "fourth_gen_destroyed": True,
-            "falsification": "Discovery of low-scale MSSM superpartners or sequential 4th generation at HL-LHC / FCC-hh falsifies minimally coupled simplicial AS",
+            "falsification": "Large non-SUSY fermion excess (e.g. sequential 4th generation at N_S=4) violates the fermion bound in this truncation.",
         },
         "higgs_mass_2loop_AS": {
             "mH_AS_2loop_GeV": float(sm_rg["mH_AS_2loop_GeV"]),
@@ -493,12 +495,15 @@ def run_exp17b_observational_scorecard():
             "delta_mH_GeV": round(float(sm_rg["mH_AS_2loop_GeV"]) - float(sm_rg["mH_LHC_PDG_GeV"]), 2),
             "rel_shift_pct": round(100.0 * (float(sm_rg["mH_AS_2loop_GeV"]) - float(sm_rg["mH_LHC_PDG_GeV"])) / float(sm_rg["mH_LHC_PDG_GeV"]), 2),
             "u1_landau_pole_cured": True,
-            "status": "CONSISTENT WITHIN ~4% 2-LOOP / TOP-MASS THRESHOLD SYSTEMATICS",
+            "status": "CONSISTENT WITHIN ~4% 2-LOOP / TOP-MASS THRESHOLD SYSTEMATICS (consistent with_grav=True shooter)",
         },
         "qes_page_time_split": {
             "s0_ref": s0_ref,
+            "ensemble_correction_note": "CORRECTED in v16.1.0: matched microcanonical fixed-area ensemble compares Sen (+16/45) vs. LQG (-3/2), giving exact split 167/90 (+1.8556), rather than v16.0's mixed-vs-microcanonical 347/90 (+3.8556).",
             "S_page_bare_p12": S_page_bare_p12,
             "tau_page_bare": tau_bare_p12,
+            "tau_page_sen_microcanonical_16_45": round(tau_sen_micro, 6),
+            "delta_tau_microcanonical_sen_minus_lqg_pct": round(100.0 * (tau_sen_micro - tau_lqg_p12), 2),
             "tau_page_sen_pure_grav_rf": tau_sen_p12,
             "tau_page_sen_pure_grav_recheck": round(tau_check_sen, 6),
             "tau_page_sen_full_sm_rf": round(tau_sm_rf, 6),
@@ -513,11 +518,12 @@ def run_exp17b_observational_scorecard():
             "delta_tau_full_sm_sen_minus_lqg_pct": round(100.0 * (tau_sm_rf - tau_lqg_p12), 2),
             "c_log_values": {
                 "Bare_BH": 0.0,
-                "Pure_Gravity_Sen_Simplicial_RF": float(sen_sm["pure_gravity_simplicial_RF"]),
-                "Pure_Gravity_Sen_Exact": float(sen_sm["pure_gravity_exact"]),
+                "Pure_Gravity_Sen_Microcanonical_Exact_16_45": round(16.0 / 45.0, 6),
+                "Pure_Gravity_Sen_Simplicial_RF_Mixed": float(sen_sm["pure_gravity_simplicial_RF"]),
+                "Pure_Gravity_Sen_Exact_Mixed_106_45": float(sen_sm["pure_gravity_exact"]),
                 "Full_SM_Sen_Simplicial_RF": float(sen_sm["full_SM_simplicial_RF"]),
                 "Full_SM_Sen_Exact": float(sen_sm["full_SM_exact_37_over_24"]),
-                "LQG_SU2_Simplicial": float(sen_sm["LQG_SU2_Phase8D"]),
+                "LQG_SU2_Simplicial_Microcanonical": float(sen_sm["LQG_SU2_Phase8D"]),
             },
             "caveat": "Fractional Page-time shift scales as c_log * ln(S_BH) / S_BH: O(6-8%) for Planck-scale/primordial micro-BH (s0=100), ~1e-75 for solar-mass astrophysical BHs.",
         },

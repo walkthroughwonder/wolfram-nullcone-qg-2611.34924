@@ -561,6 +561,8 @@ def run_exp16d_sm_asymptotic_safety(bundle_dir):
             clog_grav_free = float(s11["c_log_FREE"])
 
     # 16D-1: Benchmark theories (Continuum vs Phase-11B Simplicial vol_pinned & shifted4_free)
+    # Note: N_S counts REAL scalar degrees of freedom (SM Higgs doublet = 4 real;
+    # MSSM = 49 complex = 98 real scalars: 36 squarks + 9 sleptons + 4 two-Higgs-doublet complex).
     models = [
         ("Pure Gravity", 0, 0.0, 0),
         ("Gravity + QED", 0, 1.0, 1),
@@ -568,7 +570,7 @@ def run_exp16d_sm_asymptotic_safety(bundle_dir):
         ("Standard Model", 4, 22.5, 12),
         ("SM + 3 nu_R", 4, 24.0, 12),
         ("SU(5) GUT", 34, 22.5, 24),
-        ("MSSM", 49, 30.5, 12),
+        ("MSSM", 98, 30.5, 12),
     ]
     benchmarks = []
     for name, ns, nd, nv in models:
@@ -671,25 +673,28 @@ def run_exp16d_sm_asymptotic_safety(bundle_dir):
 
         return [dgY - fg * gY, dg2 - fg * g2, dg3 - fg * g3, dyt - 0.5 * fg * yt, dlam + fl * lam]
 
-    # Shoot initial lambda_H(m_t) to satisfy Shaposhnikov-Wetterich AS boundary condition lambda_H(M_Pl) = 0!
+    # Shoot initial lambda_H(m_t) to satisfy Shaposhnikov-Wetterich AS boundary condition lambda_H(M_Pl) = 0
+    # Compute BOTH consistent with_grav=True (matching sol_as) and pure-SM with_grav=False baseline!
     from scipy.optimize import brentq
 
-    def lam_at_MPl(lam0, two_loop=True):
-        sol = solve_ivp(lambda t, y: sm_rhs(t, y, False, two_loop), [0.0, t_Pl],
+    def lam_at_MPl(lam0, with_grav=True, two_loop=True):
+        sol = solve_ivp(lambda t, y: sm_rhs(t, y, with_grav, two_loop), [0.0, t_Pl],
                         [gY_0, g2_0, g3_0, yt_0, lam0], rtol=1e-9, atol=1e-11)
         return float(sol.y[4, -1])
 
-    lam0_as_2l = brentq(lambda l0: lam_at_MPl(l0, True), 0.05, 0.25)
-    lam0_as_1l = brentq(lambda l0: lam_at_MPl(l0, False), 0.05, 0.25)
+    lam0_as_2l = brentq(lambda l0: lam_at_MPl(l0, True, True), 0.05, 0.25)
+    lam0_as_1l = brentq(lambda l0: lam_at_MPl(l0, True, False), 0.05, 0.25)
+    lam0_sm_2l = brentq(lambda l0: lam_at_MPl(l0, False, True), 0.05, 0.25)
     # Tree + 1-loop pole mass matching at mu = m_t (Buttazzo et al.: lambda_MSbar(m_t) = 0.12604 for m_H = 125.15 GeV => factor 1.015)
     mH_2loop_as = math.sqrt(2.0 * lam0_as_2l) * v_EW * 1.015
     mH_1loop_as = math.sqrt(2.0 * lam0_as_1l) * v_EW
+    mH_2loop_pure_sm_bc = math.sqrt(2.0 * lam0_sm_2l) * v_EW * 1.015
 
     # Full forward trajectories [0, t_end] with AS gravity vs pure SM (2-loop)
     t_eval = np.linspace(0.0, t_end, 220)
     sol_as = solve_ivp(lambda t, y: sm_rhs(t, y, True, True), [0.0, t_end], [gY_0, g2_0, g3_0, yt_0, lam0_as_2l],
                        t_eval=t_eval, rtol=1e-9, atol=1e-11)
-    sol_sm = solve_ivp(lambda t, y: sm_rhs(t, y, False, True), [0.0, t_end], [gY_0, g2_0, g3_0, yt_0, lam0_as_2l],
+    sol_sm = solve_ivp(lambda t, y: sm_rhs(t, y, False, True), [0.0, t_end], [gY_0, g2_0, g3_0, yt_0, lam0_sm_2l],
                        t_eval=t_eval, rtol=1e-9, atol=1e-11)
 
     log10_mu = [round(math.log10(M_t) + float(t) / math.log(10.0), 4) for t in t_eval]
@@ -731,8 +736,10 @@ def run_exp16d_sm_asymptotic_safety(bundle_dir):
         "sm_rg_running": {
             "lam0_AS_2loop": round(lam0_as_2l, 6),
             "lam0_AS_1loop": round(lam0_as_1l, 6),
+            "lam0_pureSM_2loop": round(lam0_sm_2l, 6),
             "mH_AS_2loop_GeV": round(mH_2loop_as, 2),
             "mH_AS_1loop_GeV": round(mH_1loop_as, 2),
+            "mH_pureSM_BC_2loop_GeV": round(mH_2loop_pure_sm_bc, 2),
             "mH_LHC_PDG_GeV": 125.25,
             "mH_LHC_err_GeV": 0.17,
             "alpha1_inv_MPl_AS": round(float(4.0 * np.pi / ((5.0 / 3.0) * sol_as.y[0][np.argmin(np.abs(t_eval - t_Pl))] ** 2)), 3),

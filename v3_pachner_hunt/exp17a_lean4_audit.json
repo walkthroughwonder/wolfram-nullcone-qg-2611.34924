@@ -2,10 +2,10 @@
   "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
   "external_dependencies": 0,
-  "cold_build_time_s": 1.442,
-  "verify_exe_time_s": 0.228,
+  "cold_build_time_s": 1.422,
+  "verify_exe_time_s": 0.345,
   "total_lean_files": 6,
-  "total_loc": 528,
+  "total_loc": 532,
   "sorry_count": 0,
   "custom_axiom_decl_count": 0,
   "total_theorems_kernel_audited": 28,
@@ -107,7 +107,7 @@
     },
     {
       "file": "WolframNullCone/HubbleNoGoAndTopology.lean",
-      "loc": 178,
+      "loc": 182,
       "theorems_in_file": 13,
       "sorry_count": 0,
       "custom_axiom_decl_count": 0

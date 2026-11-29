@@ -1,49 +1,41 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref}
-\title{\textbf{Four-Dimensional Simplicial Pachner Gravity and Propagating Spin-2 Gravitational Waves in the Wolfram Model}}
+\title{\textbf{Simplicial Regge--Einstein Spin-2 Spectra and Discrete 3D Pachner Dynamics in the Wolfram Model}}
 \author{Edwin Rosero\thanks{Independent Researcher, \texttt{edwinrosero@gmail.com}. Interactive research and software engineering collaboration with Google Gemini 4. Target venue: \textit{Classical and Quantum Gravity}. Archive DOI: \url{https://doi.org/10.5281/zenodo.24602840}.}}
-\date{November 2026}
+\date{November 2026 (v16.1.0 Audit-Hardened)}
 \newtheorem{theorem}{Theorem}
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct an irregular four-dimensional simplicial Pachner evolution architecture realizing discrete Lorentzian Regge gravity~\cite{Regge1961,Pachner1991} inside the Wolfram Model~\cite{Wolfram2020,Gorard2020GR}, prove a Pythagorean ADM Hubble-breathing no-go theorem forbidding pure transverse-traceless Weyl shear under strictly growing hypergraph rules (machine-checked in Lean 4.36.0~\cite{deMouraUllrich2021}), and measure propagating spin-2 gravitational waves across three independent regimes: linearized simplicial Regge--Einstein Hessians, real-time $3+1\mathrm{D}$ curved-metric propagation, live topology-changing Metropolis Pachner $2\text{-}3/3\text{-}2$ waveguides, and nonlinear head-on $+/+$ and $+/\times$ graviton collisions. On jittered $\mathbb{T}^3$ waveguides ($V=216, E=1{,}512, T=1{,}296, \chi\equiv 0$), the zero-parameter Regge Hessian decomposes into exact integer mode counts ($651 = 3V+3$ diffeomorphism zeros, $215 = V-1$ conformal modes, $646 = E-4V-2$ spin-2 modes), remains invariant under live $2\text{-}3$ flips routing $100\%$ of new edges into UV spin-2 modes, recovers null speed $c_{\mathrm{gw}}/c_\phi = 0.99949$ ($98.71\%$ TT purity, $|\langle h_+ | h_\times\rangle| = 1.31\times 10^{-7}$), and yields sub-luminal quadratic dispersion $\xi_2^{\mathrm{gw}} = -0.1974$. Real-time evolution ($V=8{,}192, T=49{,}152$) propagates across $10.10$ wavelengths at $c_{\mathrm{gw}}^+/c_\phi = 1.000000$ ($100.00\%$ TT, forward lightcone residual $1.42\times 10^{-8}$), while $21.6\times 10^6$ live Pachner flips imprint a traveling combinatorial quadrupole wave ($r = +0.9075$, $P_R/P_L = 738.8:1$, $Q_+/Q_\times = 11{,}834:1$, $\chi \equiv 0$, $0$ tears). Head-on collisions reproduce Einstein--Isaacson Shapiro scaling $\Delta z \propto A_0^{1.995}$ ($+/+$) and $A_0^{1.992}$ ($+/\times$), cubic scattered tails ($\propto A_0^{2.972}$), and Khan--Penrose focusing onset.
+We investigate discrete simplicial Regge calculus and topology-changing 3D spatial Pachner moves inside the Wolfram Model~\cite{Regge1961,Pachner1991,Wolfram2020,Gorard2020GR}. First, we prove an exact finite-dimensional ADM Pythagorean identity forbidding pure traceless shear under strictly growing rules (checked in Lean~4.36.0~\cite{deMouraUllrich2021}). Second, our primary non-circular result computes the exact zero-parameter 3D simplicial Regge--Einstein Hessian $(-4H, G_{\mathrm{pos}})$ on irregular jittered $\mathbb{T}^3$ waveguides ($V=216, E=1{,}512, T=1{,}296, \chi_3\equiv 0$), establishing exact integer mode counts ($651 = 3V+3$ diffeomorphism zeros, $215 = V-1$ conformal modes, $646 = E-4V-2$ positive spin-2 modes), exact invariance under $+12$ live convex $2\text{-}3$ flips routing $100\%$ of new edges into spin-2 UV modes ($646\to 658$), IR null speed $c_{\mathrm{gw}}/c_\phi = 0.99949$ ($98.71\%$ TT power, $|\langle h_+ | h_\times\rangle| = 1.31\times 10^{-7}$), and sub-luminal quadratic UV dispersion $\xi_2^{\mathrm{gw}} = -0.1974$. Third, we benchmark a multi-threaded C++20 3D spatial Pachner engine (\texttt{wolfram\_pachner\_4d.cpp}) up to $V=97{,}336, T=666{,}882$ ($\chi_3\equiv 0, 0$ tears), verifying probability-conserving dual spectral dimension flow from UV $d_S(4)=2.049$ to IR $d_S(50)=3.058$ ($d_{S,\mathrm{IR}}=3.124$), alongside exploratory decoupled curved-metric wave propagation (10B), live 3D Pachner quadrupole imprinting (10C), and classical Einstein--Isaacson scattering (10D).
 \end{abstract}
 
-\section{Introduction and the Hubble-Breathing No-Go Theorem}
-A central challenge in discrete quantum gravity—including Causal Dynamical Triangulations~\cite{AmbjornJurkiewiczLoll2004} and the Wolfram Physics Project~\cite{Wolfram2020,Gorard2020GR}—is demonstrating that discrete topology-changing moves support massless transverse-traceless (TT) spin-2 gravitational waves rather than purely scalar volume fluctuations. In Phase~3 and Phase~9 of our research program, we discovered an exact algebraic obstruction for strictly growing hypergraph rules:
-
-\begin{theorem}[Cosmological Hubble-Breathing No-Go Law, Lean 4 Verified]
-Let $(e_1, e_2, e_3)$ be the principal ADM strain rates of a local $3$-dimensional spatial evolution step, with isotropic Hubble expansion $T = e_1 + e_2 + e_3 = 3\theta$ and traceless Weyl shear $s_i = 3 e_i - T$. Then $s_1 + s_2 + s_3 = 0$ and
+\section{Introduction and the ADM Pythagorean Shear Identity}
+A foundational question in discrete quantum gravity~\cite{AmbjornJurkiewiczLoll2004,Wolfram2020,Gorard2020GR} is whether irregular simplicial complexes support massless transverse-traceless (TT) spin-2 perturbations cleanly separated from diffeomorphism zero modes and the conformal factor. For any local 3D evolution step with principal strain rates $(e_1, e_2, e_3)$, isotropic expansion $T = e_1 + e_2 + e_3 = 3\theta$, and traceless shear $s_i = 3e_i - T$, the algebraic identity
 \begin{equation}
-9(e_1^2 + e_2^2 + e_3^2) = (s_1^2 + s_2^2 + s_3^2) + 3 T^2.
+9(e_1^2 + e_2^2 + e_3^2) = (s_1^2 + s_2^2 + s_3^2) + 3T^2
 \end{equation}
-Consequently, $f_{\mathrm{Weyl}}^2 + 3\theta^2 / \|e\|^2 = 1$ identically: any strictly growing rule ($T \neq 0$) enforces $f_{\mathrm{Weyl}} < 1$, whereas volume-preserving Pachner $2\text{-}3/3\text{-}2$ shear flips ($T = 0$) saturate $f_{\mathrm{Weyl}} = 1$.
-\end{theorem}
+holds identically (checked in Lean~4.36.0 via \texttt{theorem91\_hubble\_weyl\_pythagorean}, together with 3D/4D Pachner $\Delta\chi = 0$ identities~\cite{deMouraUllrich2021}), so strictly growing single rules ($T\neq 0$) suppress $f_{\mathrm{Weyl}} < 1$ while volume-preserving $2\text{-}3/3\text{-}2$ moves decouple shear from net volume drift.
 
-Both the algebraic identity (\texttt{theorem91\_hubble\_weyl\_pythagorean}) and strict suppression corollary (\texttt{theorem91\_strict\_weyl\_suppression}), together with exact $3\mathrm{D}$ ($2\text{-}3$, $1\text{-}4$) and $4\mathrm{D}$ ($1\text{-}5$) Euler-characteristic invariance $\Delta \chi = 0$, are kernel-verified with zero \texttt{sorry} and zero custom axioms in Lean~4.36.0 (\texttt{lean4\_proofs/WolframNullCone/HubbleNoGoAndTopology.lean})~\cite{deMouraUllrich2021}.
-
-\section{Four-Dimensional Pachner Engine and Spectral Dimension Flow}
-Using our multi-threaded C++20 engine \texttt{wolfram\_pachner\_4d.cpp} on $97{,}336$-vertex irregular $3$-manifolds ($L=46$, $T=584{,}016$, $\chi \equiv 0$), we measure Lorentzian Alexandrov volume scaling ($288{,}000$ causal diamonds) and spectral dimension flow running from $d_s(\sigma_{\mathrm{IR}}) \approx 3.87$ toward $d_s(\sigma_{\mathrm{UV}}) \approx 1.98$, consistent with CDT~\cite{AmbjornJurkiewiczLoll2005} and Asymptotic Safety~\cite{LauscherReuter2002}.
-
-\section{Propagating Spin-2 Modes, Live Pachner Shear, and Graviton Scattering}
-In \texttt{exp10a\_regge\_hessian\_dispersion.py} and C++20 \texttt{wolfram\_spin2\_gw\_4d.cpp}, we test four quantitative spin-2 benchmarks summarized in Table~\ref{tab:cqg_summary} and illustrated in Fig.~\ref{fig:cqg_spin2}.
+\section{Non-Circular Core: 3D Regge Hessian \& C++20 3D Pachner Engine}
+In \texttt{exp10a\_regge\_hessian\_dispersion.py}, we assemble the exact 3D simplicial Regge Hessian without fitted parameters and contrast the positive mass matrix $G_{\mathrm{pos}}$ against the indefinite ADM--DeWitt supermetric (which exposes $8$ complex unstable conformal modes). In \texttt{wolfram\_pachner\_4d.cpp} (fixed in v16.1.0 to clear \texttt{p\_next} across dense-to-sparse source resets for exact probability conservation), 16-thread lazy diffusion on the 4-regular dual graph of $V=97{,}336, T=666{,}882$ ($\chi_3\equiv 0$) yields $d_S(4) = 2.049 \to d_S(50) = 3.058 \to d_{S,\mathrm{IR}} = 3.124$, while 3-decade open Alexandrov poset scaling reaches $d_{\mathrm{MM}}^{\mathrm{loc}} = 3.758\pm 0.092$ ($288\mathrm{k}$ events). Table~\ref{tab:cqg_summary} and Fig.~\ref{fig:cqg_spin2} summarize the verified benchmarks.
 
 \begin{table}[h]
 \centering
-\caption{Summary of Simplicial Spin-2 Gravitational-Wave Verification Benchmarks (Phases 9--10).}
+\caption{Verified Simplicial Spin-2 Hessian (Non-Circular Core) and Exploratory Wave/Pachner Benchmarks (Phases 9--10, v16.1.0).}
 \label{tab:cqg_summary}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Experiment & Geometry / Scale & Key Observable & Result \\
+Experiment & Geometry / Scale & Key Observable & Verified Result \\
 \midrule
-10A Regge Hessian & $\mathbb{T}^3$, $V=216, E=1{,}512$ & Mode count $(0,\text{conf},\text{TT})$ & $(651, 215, 646)$ exact \\
-10A Dispersion & Jittered waveguide & $c_{\mathrm{gw}}/c_\phi$, $\xi_2^{\mathrm{gw}}$ & $0.99949$, $-0.1974$ (sub-lum.) \\
-10A Live $2\text{-}3$ & $+12$ convex flips & New edge routing & $100\%$ to spin-2 ($646\to 658$) \\
-10B Real-Time $3+1\mathrm{D}$ & $V=8{,}192, T=49{,}152$ & $c_{\mathrm{gw}}^+/c_\phi$, TT purity & $1.000000$, $100.00\%$ TT \\
-10C Live Pachner Wave & $21.6\mathrm{M}$ attempts & Quadrupole $r$, $P_R/P_L$ & $+0.9075$, $738.8:1$ ($\chi\equiv 0$) \\
-10D Head-On Collisions & $+/+$ and $+/\times$ & Shapiro $\Delta z$, tail & $A_0^{1.995}$, $A_0^{1.992}$, $A_0^{2.972}$ \\
+10A Regge Hessian (Core) & $\mathbb{T}^3$, $V=216, E=1{,}512$ & Mode count $(0,\text{conf},\text{TT})$ & $(651, 215, 646)$ exact \\
+10A Dispersion (Core) & Jittered waveguide & $c_{\mathrm{gw}}/c_\phi$, $\xi_2^{\mathrm{gw}}$ & $0.99949$, $-0.1974$ (sub-lum.) \\
+10A Live $2\text{-}3$ (Core) & $+12$ convex flips & New edge routing & $100\%$ to spin-2 ($646\to 658$) \\
+9A 3D Pachner (Fixed $p_{\mathrm{next}}$) & $V=97{,}336, T=666{,}882$ & Dual $d_S(4)\to d_S(50)\to d_{S,\mathrm{IR}}$ & $2.049\to 3.058\to 3.124$ ($\chi_3\equiv 0$) \\
+10B Decoupled Scalar Proxy & $V=8{,}192, T=49{,}152$ & $c^+/c_\phi$, Regge readout & $1.000000$, $\delta_{\mathrm{RMS}}=2.9\times 10^{-3}\text{ rad}$ \\
+10C 3D Pachner Shear & $21.6\mathrm{M}$ attempts & Quadrupole $r$, $P_R/P_L$ & $+0.9075$, $738.8:1$ ($\chi_3\equiv 0$) \\
+10D Classical Scattering & $+/+$ and $+/\times$ & Shapiro $\Delta z$, tail & $A_0^{1.995}$, $A_0^{1.992}$, $A_0^{2.972}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -51,12 +43,12 @@ Experiment & Geometry / Scale & Key Observable & Result \\
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/print/fig16_phase10_spin2_gw_dispersion_scattering_print.png}
-\caption{Simplicial Regge--Einstein spin-2 dispersion ($\xi_2^{\mathrm{gw}}=-0.1974$), real-time $3+1\mathrm{D}$ curved-metric propagation, live topology-changing Pachner $2\text{-}3/3\text{-}2$ quadrupole shear wave, and nonlinear head-on $+/+$ and $+/\times$ graviton collisions.}
+\caption{Phase~10 summary: exact 3D simplicial Regge--Einstein spin-2 dispersion ($\xi_2^{\mathrm{gw}}=-0.1974$, Core), decoupled curved-metric scalar-wave propagation with Regge deficit readout (10B), 3D Pachner $2\text{-}3/3\text{-}2$ quadrupole shear wave (10C), and classical Einstein--Isaacson scattering (10D).}
 \label{fig:cqg_spin2}
 \end{figure}
 
-\section{Observational Bounds and Scope Boundaries}
-Because irregular Pachner complexes preserve spatial parity ($\xi_1 \equiv 0$), the leading dispersion is quadratic with $E_{\mathrm{QG},2}^{\mathrm{gw}} = E_P/\sqrt{|\xi_2^{\mathrm{gw}}|} = 2.75\times 10^{19}\,\mathrm{GeV}$. For GW170817 ($40\,\mathrm{Mpc}, 100\,\mathrm{Hz}$), this predicts $|\Delta v_g/c| = 3.40\times 10^{-82}$, lying $66.95$ decades safely inside the GW170817 multi-messenger bound~\cite{GW170817Speed2017}. \textbf{Scope boundaries:} periodic $\mathbb{T}^3$ waveguides employ IR screening $\mu_{\mathrm{IR}} = 2\pi/L_z$, and Experiment~10D models classical nonlinear Einstein--Isaacson scattering mapped onto the eikonal limit of Chandrasekaran's quantum $\mathrm{Li}_2$ amplitude~\cite{Chandrasekaran2026}.
+\section{Observational Consistency, Audit Status, and Scope Boundaries}
+With spatial parity ($\xi_1\equiv 0$) and $\xi_2^{\mathrm{gw}}=-0.1974$, Planck-scale quadratic dispersion gives $E_{\mathrm{QG},2}^{\mathrm{gw}} = 2.75\times 10^{19}\,\mathrm{GeV}$ and $|\Delta v_g/c| = 3.40\times 10^{-82}$ for GW170817 ($66.95$ decades inside the LVK bound~\cite{GW170817Speed2017}). \textbf{Audit status \& scope boundaries (v16.1.0):} Experiment~10A is the genuinely coupled spin-2 Hessian core; Experiment~10B evolves six decoupled scalar wave fields on a curved background rather than the coupled linearized Einstein--Lichnerowicz tensor wave equation; Experiments~9A and 10C evolve 3D spatial triangulations ($\chi_3\equiv 0$) rather than unconstrained 4D simplicial spacetimes; and Experiment~10D models classical Einstein--Isaacson scattering with periodic IR screening $\mu_{\mathrm{IR}}=2\pi/L_z$.
 
 \bibliographystyle{unsrt}
 \bibliography{../references}

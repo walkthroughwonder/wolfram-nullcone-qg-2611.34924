@@ -1,52 +1,49 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref}
-\title{\textbf{Null-Cone Algebraic Quantum Gravity on Simplicial Complexes: Purely Simplicial Sen and Christensen--Duff Coefficients, Sorkin--Johnston Hawking Radiation, Unitary Page Curves, and Live 4D Wormhole Surgery}}
+\title{\textbf{Simplicial 4D Regge--Lichnerowicz Heat Kernels, Christensen--Duff and Sen Trace Anomalies, and Orientable 3D Wormhole Surgery for \texttt{arXiv:2611.34924}}}
 \author{Edwin Rosero\thanks{Independent Researcher, \texttt{edwinrosero@gmail.com}. Interactive research and software engineering collaboration with Google Gemini 4. Target venue: \textit{Journal of High Energy Physics} (JHEP). Archive DOI: \url{https://doi.org/10.5281/zenodo.24602840}.}}
-\date{November 2026}
+\date{November 2026 (v16.1.0 Audit-Hardened)}
 \newtheorem{theorem}{Theorem}
 \begin{document}
 \maketitle
 \begin{abstract}
-We operationalize Chandrasekaran's null-cone algebraic quantization of gravity~\cite{Chandrasekaran2026} within a discrete simplicial Wolfram-Model framework~\cite{Wolfram2020,Gorard2020QM}, repairing two formal divergences (unsmeared Raychaudhuri focusing blowup and cyclic trace circularity) via machine-checked Lean~4.36.0 theorems~\cite{deMouraUllrich2021}. Using purely simplicial $4\mathrm{D}$ curved pentachoron finite-element complexes with zero continuum inputs, we extract both Christensen--Duff's $S^4$ gravitational Seeley--DeWitt coefficient $B_4^{\mathrm{grav}}(S^4) = -571/45$ (simplicial $-12.8272$, $1.09\%$ best shift-free extrapolation; $2.47\%$--$11.4\%$ across alternative fits)~\cite{ChristensenDuff1980} and Sen's $4\mathrm{D}$ Schwarzschild logarithmic entropy coefficient $c_{\log} = +106/45$ (simplicial $+2.3237$ free / $+2.3792$ Ricci-flat, $1.35\%$/$1.00\%$ error; horizon $a_4$ accurate to $0.003\%$ Ricci-flat)~\cite{Sen2013} alongside the exact Gross--Perry--Yaffe negative mode $-0.191913\,M^{-2}$~\cite{GrossPerryYaffe1982}. Extending to real-time black-hole dynamics, we construct adaptive $1\text{-}4$ horizon collapse, extract Planckian Sorkin--Johnston Hawking radiation ($T_H = 1/(8\pi M)$ to $+0.17\%$), reproduce a $2^{14}$-state unitary Page curve ($0.008\%$ match) with a $7.84\%$ of $t_{\mathrm{evap}}$ Sen-vs.-LQG Page-time split, localize $8{,}192$ Lorentzian Pachner histories onto the Regge saddle via Lefschetz thimbles ($33.8\times$ lapse sign enhancement), and perform exact $\mathbb{F}_p$-verified $4\mathrm{D}$ wormhole surgery ($b_1: 3 \to 4$) and replica-wormhole $\mathrm{ER}=\mathrm{EPR}$ projections.
+We present the non-circular 4D simplicial heat-kernel, topological surgery, and algebraic-audit core of our formalization of Chandrasekaran's null-cone quantization of gravity~\cite{Chandrasekaran2026}. First, we diagnose two structural gaps in~\cite{Chandrasekaran2026} (unsmeared UV focusing divergence and cyclic-trace circularity) and formalize their discrete algebraic cores in Lean~4.36.0~\cite{deMouraUllrich2021}. Second, via zero-continuum-input 4D curved finite-element solvers (\texttt{wolfram\_lichnerowicz\_s4\_p3.cpp}, \texttt{wolfram\_schwarzschild\_sen.cpp}), we extract Christensen--Duff's $S^4$ gravitational Seeley--DeWitt coefficient $B_4^{\mathrm{grav}}(S^4) = -571/45$ (simplicial $-12.8272$, $1.09\%$ best shift-free extrapolation; $2.47\%$--$11.4\%$ across alternative fits)~\cite{ChristensenDuff1980}, the 4D $\mathbb{T}^4$ Regge Hessian with discrete de~Donder gauge lifting ($654\to 10$) and Ro\v{c}ek--Williams non-metric edge diagnosis ($81$ spikes)~\cite{RocekWilliams1984}, and on Euclidean Schwarzschild $S^2\times D^2$ ($N_4=264{,}960$, $\chi_4=2$) the unique Gross--Perry--Yaffe negative mode ($-0.191913\,M^{-2}$)~\cite{GrossPerryYaffe1982}, horizon $a_4^{\mathrm{RF}} = +13.8754$ ($0.003\%$ vs.\ $+13.8758$; flat $\mathbb{R}^3\times S^1$ null $837.6:1$), and Sen's mixed-ensemble $c_{\log} = +2.3237$ (free) / $+2.3792$ (Ricci-flat) vs.\ $+106/45$~\cite{Sen2013}. Third, we verify exact $\mathbb{F}_p$-checked orientable 3D simplicial 1-handle surgery ($[1,3,3,1]\to[1,4,4,1]$ preserved across $20{,}000$ 3D Pachner moves) alongside exploratory Sorkin--Johnston Hawking thermality ($T_H$ to $+0.1715\%$, KMS $R^2=0.9999985$, flat null $0.00406$), $2^{14}$ Page-curve toys, and 1D Regge lapse thimbles ($33.8\times$).
 \end{abstract}
 
-\section{Algebraic Repairs and Lean 4 Machine-Checked Foundations}
-Analyzing~\cite{Chandrasekaran2026}, we identified and resolved two structural issues: (i) the bare point-split focusing clock diverges quadratically with UV mode cutoff $M$, resolved by corner Weyl--Nyquist smearing $k_{\max}^2 \le \kappa^2 s$ (Theorem~6.1); and (ii) finite-dimensional graviton Hilbert spaces must be derived from compact-resolvent energy cutoffs rather than an assumed cyclic trace, with holographic radiation entropy $\log d_{\mathrm{rad}} \approx 2.15 s^{3/4} < s$ strictly dominated by corner capacity for all $s \ge 22$ (Theorem~6.2). All algebraic cores of Theorem~3.1 ($\dagger$-SMC Appendix~E axioms 1, 2, 3, 5), Theorem~6.1, Theorem~6.2, the live-corner dual Betti identity $b_1(S^*) = s+1$, and exact rational anomaly splits ($347/90$, $257/302$, $257/347$) are kernel-verified in Lean~4.36.0 with zero \texttt{sorry} and zero custom axioms (\texttt{lean4\_proofs/}).
+\section{Algebraic Audits and Finite Lean 4 Checks}
+Auditing~\cite{Chandrasekaran2026} identifies two discrete obstructions: (i) the bare focusing clock diverges quadratically with UV cutoff $M$, regulated by corner Nyquist smearing $k_{\max}^2 \le \kappa^2 s$ (Theorem~6.1); and (ii) finite Hilbert-space dimensionality must follow from compact-resolvent energy bounds ($\log d_{\mathrm{rad}} \approx 2.15 s^{3/4} < s$ for $s\ge 22$, Theorem~6.2) rather than an assumed cyclic trace. Concrete finite algebraic and combinatorial checks of these relations (28 theorems, zero \texttt{sorry}, zero custom axioms) are machine-checked in Lean~4.36.0 (\texttt{lean4\_proofs/}).
 
-\section{Purely Simplicial Christensen--Duff and Sen Extractions (Phase 11)}
-Via multi-threaded C++20 $P_3$ curved pentachoron eigensolvers (\texttt{wolfram\_lichnerowicz\_s4\_p3.cpp}, \texttt{wolfram\_schwarzschild\_sen.cpp}), we construct explicit $4\mathrm{D}$ simplicial complexes of $S^4$ ($N_{\mathrm{dof}} = 11{,}180$) and Euclidean Schwarzschild $S^2 \times D^2$ ($N_4 = 264{,}960$, $4\mathrm{D}$ Euler characteristic $\chi_4 = 2$). On Schwarzschild, the discrete Lichnerowicz operator isolates the single Gross--Perry--Yaffe negative mode $\lambda_{\mathrm{GPY}} = -0.191913\,M^{-2}$ (continuum $-0.191915\,M^{-2}$) and yields Sen's $c_{\log} = +2.3237$ (unconstrained) and $+2.3792$ (Ricci-flat), matching $+106/45 = +2.3556$ with zero continuum coefficients, while the flat $\mathbb{R}^3 \times S^1$ null control vanishes to $837.6:1$.
-
-\section{Hawking Radiation, Unitary Page Curve, and Multiway Wormholes (Phases 12--13)}
-Adaptive $1\text{-}4$ Pachner collapse (\texttt{wolfram\_choptuik\_14\_horizon.cpp}) achieves $3.4\times$ higher core Regge curvature than fixed meshes while preserving $\chi\equiv 0$ across all $20$ runs. Constructing the combinatorial Sorkin--Johnston state~\cite{Johnston2009,AfshordiAslanbeigiSorkin2012} on $\mathcal{I}^+$ yields Hawking temperature $T_H = 1/(8\pi M)$ to $+0.17\%$ ($R^2 = 0.99999999$ KMS) and flat-Minkowski null occupation $3.6\times 10^{-10}$. A $2^{14}$-state unitary scrambler reproduces the Page curve~\cite{Page1993} to $0.008\%$, while QES extremization~\cite{AlmheiriHartmanMaldacena2020} splits Pure-Gravity Simplicial Sen ($+4.70\%$ of $t_{\mathrm{evap}}$) and LQG ($-3.13\%$ of $t_{\mathrm{evap}}$) by $7.84\%$ of $t_{\mathrm{evap}}$ (Table~\ref{tab:jhep_summary}, Fig.~\ref{fig:jhep_wormholes}). In Phase~13 (\texttt{wolfram\_multiway\_wormhole.cpp}), $8{,}192$ $\chi\equiv 0$ histories localize onto the Regge saddle ($-0.1352\,\mathrm{rad}$), Picard--Lefschetz thimble deformation~\cite{FeldbruggeLehnersTurok2017} lifts the Regge lapse sign average from $0.0296$ to $1.0000$ ($33.8\times$), live $4\mathrm{D}$ wormhole surgery shifts $\mathbb{F}_p$ Betti numbers from $[1,3,3,1]$ to $[1,4,4,1]$ stably across $20{,}000$ Pachner moves, and replica-wormhole sums~\cite{PeningtonShenkerStanfordYang2022} match $2^{12}$ purities to $0.068\%$ ($n=2$), $0.176\%$ ($n=3$), and $0.316\%$ ($n=4$).
+\section{Non-Circular Core: 4D Simplicial Anomalies \& Orientable Surgery (Phases 11 \& 13B)}
+Using 16-thread C++20 solvers (\texttt{wolfram\_lichnerowicz\_s4\_p3.cpp} on curved cubic $P_3$ $S^4$ pentachora up to $N_{\mathrm{dof}}=11{,}180$, and \texttt{wolfram\_schwarzschild\_sen.cpp} using covariant radial $P_2$ FEM + Complex Banded $LDL^\top$ Takahashi--Talbot contours across $7{,}134$ $(m,\ell)$ sectors), we extract both Christensen--Duff's $B_4^{\mathrm{grav}}(S^4)=-571/45$ and Sen's $B_4^{\mathrm{Schw}}=+212/45$ ($c_{\log}=+106/45$) with zero hardcoded continuum heat-kernel coefficients, verified against an $837.6:1$ flat $\mathbb{R}^3\times S^1$ null control (Table~\ref{tab:jhep_summary}). Independently, \texttt{wolfram\_multiway\_wormhole.cpp} and \texttt{exp13ab\_lefschetz\_and\_homology.py} perform tear-free orientable 3D simplicial 1-handle surgery verified by exact prime-field $\mathbb{F}_p$ homology ($p=10^9+7$, exact chain nilpotency), shifting $\mathbb{T}^3$ Betti numbers $[1,3,3,1]\to[1,4,4,1]$ stably across $20{,}000$ 3D Pachner moves.
 
 \begin{table}[h]
 \centering
-\caption{Summary of Phases 11--13 Non-Perturbative Black-Hole and Wormhole Results.}
+\caption{Verified Core (Phases 11, 13B) and Exploratory Black-Hole/Wormhole Results (Phases 12--13, v16.1.0).}
 \label{tab:jhep_summary}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Experiment & Target / Exact Value & Simplicial Result & Error / Control \\
+Experiment & Target / Exact Value & Measured Result & Error / Control \\
 \midrule
-11B $B_4^{\mathrm{grav}}(S^4)$ & $-571/45 = -12.6889$ & $-12.8272$ (best fit) & $1.09\%$ ($2.47\%$--$11.4\%$ alt.) \\
-11C Sen $c_{\log}$ ($S^2\times D^2$) & $+106/45 = +2.3556$ & $+2.3237$ / $+2.3792$ & $1.35\%$ / $1.00\%$ ($838:1$ null) \\
-12B SJ Hawking $T_H$ & $1/(8\pi M)$ & $+0.17\%$ error & Flat null $3.6\times 10^{-10}$ \\
-12D QES Page Split & Sen vs.\ LQG ($347/90$) & $\Delta\tau = 7.84\%$ of $t_{\mathrm{evap}}$ & $+4.70\%$ vs.\ $-3.13\%$ \\
-13A Regge Lapse Thimble & $\langle e^{i S}\rangle$ sign avg. & $0.0296 \to 1.0000$ & $33.8\times$ gain ($8{,}192$ hist.) \\
-13B Live $4\mathrm{D}$ Wormhole & $\mathbb{T}^3 \to \mathbb{T}^3 \# (S^1\times S^2)$ & $\beta=[1,3,3,1]\to[1,4,4,1]$ & $20{,}000$ moves, $\mathbb{F}_p$ exact \\
+11A 4D Regge $\mathbb{T}^4$ (Core) & $644$ diffeo zeros & $654\to 10$ (de Donder) & $81$ RW spikes diagnosed \\
+11B $B_4^{\mathrm{grav}}(S^4)$ (Core) & $-571/45 = -12.6889$ & $-12.8272$ (shift-free) & $1.09\%$ ($2.47\%$--$11.4\%$ alt.) \\
+11C Sen $c_{\log}$ (Core) & $+106/45 = +2.3556$ & $+2.3237$ / $+2.3792$ & $1.35\%$ / $1.00\%$ ($838:1$ null) \\
+13B 3D Handle Surgery (Core) & $\mathbb{T}^3 \to \mathbb{T}^3 \# (S^2\times S^1)$ & $\beta=[1,3,3,1]\to[1,4,4,1]$ & $20{,}000$ moves, $\mathbb{F}_p$ exact \\
+12B SJ Hawking $T_H$ (Expl.) & $1/(8\pi M)$ & $+0.1715\%$ ($R^2=0.9999985$) & Flat null $|n|=0.00406$ \\
+13A 1D Lapse Thimble (Expl.) & $\langle e^{iS/\hbar}\rangle$ sign avg. & $0.0296 \to 1.0000$ & $33.8\times$ gain (1D lapse only) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/print/fig19_phase13_multiway_wormholes_print.png}
-\caption{Multiway Lorentzian Regge path integral and Picard--Lefschetz lapse thimble, live $4\mathrm{D}$ wormhole surgery with exact $\mathbb{F}_p$ Betti tracking, replica-wormhole R\'enyi purities, and finite-$G_N$ $\mathrm{ER}=\mathrm{EPR}$ product-state projection.}
-\label{fig:jhep_wormholes}
+\includegraphics[width=0.95\textwidth]{../figures/print/fig17_phase11_regge_lichnerowicz_sen_print.png}
+\caption{Phase~11 non-circular core: 4D Regge $\mathbb{T}^4$ Hessian and Ro\v{c}ek--Williams diagnosis (11A), curved $P_3$ $S^4$ Christensen--Duff $-571/45$ extraction (11B), and Euclidean Schwarzschild $S^2\times D^2$ GPY mode and Sen $+106/45$ heat-kernel extraction (11C).}
+\label{fig:jhep_core}
 \end{figure}
 
-\section{Scope Boundaries}
-Phase~11C exploits $\mathrm{SO}(3)\times\mathrm{U}(1)$ Killing symmetry on $S^2\times D^2$; Phase~12A caps adaptive $1\text{-}4$ depth at $3$; Phase~13A's $33.8\times$ thimble enhancement applies to the Regge lapse integral rather than the full multi-million-variable $4\mathrm{D}$ path integral; and Phases~13C--D are finite-dimensional toy models.
+\section{Audit Corrections and Scope Boundaries (v16.1.0)}
+Phase~11C exploits $\mathrm{SO}(3)\times\mathrm{U}(1)$ Killing symmetry on smooth $S^2\times D^2$; Phase~13B operates on 3D spatial manifolds ($\chi_3\equiv 0$); Phase~13A's $33.8\times$ thimble enhancement applies solely to the 1D Regge lapse integral; and Phases~12C/13C/13D are finite-dimensional quantum-information toy models. \textbf{Ensemble correction (v16.1.0):} comparing Sen's mixed-ensemble $+106/45$ against LQG's microcanonical fixed-area $-3/2$ mixes ensembles ($347/90$); in the matched microcanonical fixed-area ensemble ($+16/45$ vs.\ $-3/2$), the exact split is $167/90$. Furthermore, the Phase~6A/8C rotating Kerr spin-shielding thresholds ($0.9354/0.9893$) are retracted as finite-box artifacts on a non-Teukolsky ansatz (exact $a=0$ Schwarzschild/RN cap bounds are retained).
 
 \bibliographystyle{unsrt}
 \bibliography{../references}

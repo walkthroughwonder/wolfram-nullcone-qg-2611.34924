@@ -215,11 +215,29 @@ class Simplicial3Manifold:
         if new_edge in self.edge_to_tets:
             return None
 
+        a, b, c = tri
+        tri_edges = ((a, b), (a, c), (b, c))
+        spoke_edges = tuple(
+            (u, v) if u < v else (v, u)
+            for u in (p, q)
+            for v in (a, b, c)
+        )
+        # Keep every edge degree >= 3 (shared triangle edges lose 1 tet on 2-3 flip)
+        for e in tri_edges:
+            if len(self.edge_to_tets[e]) <= 3:
+                return None
+
         if regge_beta > 0.0 and rng is not None:
-            a, b, c = tri
             nt = 2.0 * math.pi / TET_DIHEDRAL
+            # Exact 10-edge Regge energy delta:
+            #   new edge (p,q): 0 -> 3
+            #   3 shared triangle edges (a,b),(a,c),(b,c): ne -> ne - 1
+            #   6 spoke edges (p,a..c),(q,a..c): ne -> ne + 1
             dE = (3.0 - nt) ** 2
-            for e in ((a, b), (a, c), (b, c)):
+            for e in tri_edges:
+                ne = len(self.edge_to_tets[e])
+                dE += ((ne - 1.0 - nt) ** 2 - (ne - nt) ** 2)
+            for e in spoke_edges:
                 ne = len(self.edge_to_tets[e])
                 dE += ((ne + 1.0 - nt) ** 2 - (ne - nt) ** 2)
             if dE > 0.0 and rng.random() > math.exp(-regge_beta * dE):
@@ -228,7 +246,6 @@ class Simplicial3Manifold:
         parents = {self.tet_creator[tids[0]], self.tet_creator[tids[1]]}
         self._remove_tet(tids[0])
         self._remove_tet(tids[1])
-        a, b, c = tri
         for ntet in (tuple(sorted((a, b, p, q))), tuple(sorted((b, c, p, q))), tuple(sorted((c, a, p, q)))):
             self._add_tet(ntet, creator_ev=ev_id)
         return parents
@@ -255,11 +272,29 @@ class Simplicial3Manifold:
         if tri in self.tri_to_tets:
             return None
 
+        a, b, c = tri
+        tri_edges = ((a, b), (a, c), (b, c))
+        spoke_edges = tuple(
+            (u, v) if u < v else (v, u)
+            for u in (p, q)
+            for v in (a, b, c)
+        )
+        # Keep every edge degree >= 3 (6 spoke edges lose 1 tet on 3-2 flip)
+        for e in spoke_edges:
+            if len(self.edge_to_tets[e]) <= 3:
+                return None
+
         if regge_beta > 0.0 and rng is not None:
-            a, b, c = tri
             nt = 2.0 * math.pi / TET_DIHEDRAL
+            # Exact negative of try_pachner_23 (detailed balance across all 10 affected edges):
+            #   removed edge (p,q): 3 -> 0
+            #   3 ring edges (a,b),(a,c),(b,c): ne -> ne + 1
+            #   6 spoke edges (p,a..c),(q,a..c): ne -> ne - 1
             dE = -(3.0 - nt) ** 2
-            for e in ((a, b), (a, c), (b, c)):
+            for e in tri_edges:
+                ne = len(self.edge_to_tets[e])
+                dE += ((ne + 1.0 - nt) ** 2 - (ne - nt) ** 2)
+            for e in spoke_edges:
                 ne = len(self.edge_to_tets[e])
                 dE += ((ne - 1.0 - nt) ** 2 - (ne - nt) ** 2)
             if dE > 0.0 and rng.random() > math.exp(-regge_beta * dE):
@@ -268,7 +303,6 @@ class Simplicial3Manifold:
         parents = {self.tet_creator[tid] for tid in tids}
         for tid in tids:
             self._remove_tet(tid)
-        a, b, c = tri
         for ntet in (tuple(sorted((a, b, c, p))), tuple(sorted((a, b, c, q)))):
             self._add_tet(ntet, creator_ev=ev_id)
         return parents

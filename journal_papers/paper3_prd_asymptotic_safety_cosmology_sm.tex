@@ -1,51 +1,51 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
-\title{\textbf{Simplicial Asymptotic Safety, Lorentzian CDT Quantum Cosmology, Coupled Standard Model Matter, and Multi-Messenger Falsifiability}}
+\title{\textbf{Simplicial Lattice Yang--Mills, Curved $\mathrm{dS}_4$ Causal Sets, Polymer Cosmology, and Audited Multi-Messenger Constraints}}
 \author{Edwin Rosero\thanks{Independent Researcher, \texttt{edwinrosero@gmail.com}. Interactive research and software engineering collaboration with Google Gemini 4. Target venue: \textit{Physical Review D} (PRD). Archive DOI: \url{https://doi.org/10.5281/zenodo.24602840}.}}
-\date{November 2026}
+\date{November 2026 (v16.1.0 Audit-Hardened)}
 \begin{document}
 \maketitle
 \begin{abstract}
-We connect non-perturbative simplicial quantum gravity to observational cosmology and particle physics across three coupled stages (Phases~14--16) and a quantitative multi-messenger falsifiability scorecard (Phase~17B). First, our C++20 Pachner phase-diagram engine maps the $2\mathrm{D}$ $(\beta,\mu)$ transition ($100\%$ $\chi\equiv 0$ across $286$ ensembles), extracts finite-size Binder cumulants, tracks four-way UV dimensional reduction ($d_s \to 2$), and seeds the $R+R^2$ Wetterich FRG~\cite{Reuter1998,CodelloPercacciRahmede2008} directly from Phase-11B simplicial $S^4$ data, preserving a 3-relevant-direction UV fixed point ($g_*=1.391, \lambda_*=0.130$). Second, Lorentzian CDT droplets~\cite{AmbjornGorlichJurkiewiczLoll2008} match the $\cos^3$ de~Sitter profile ($R^2 = 0.996$, $d_H = 3.92$), live $S^3$ Pachner evolution realizes a unitary quantum big bounce~\cite{AshtekarPawlowskiSingh2006}, Gibbons--Hawking de~Sitter thermality reproduces $T_{\mathrm{dS}} = H/(2\pi)$ ($+0.02\%$--$+0.10\%$, $c_{\log}^{\mathrm{dS}} = -1021/90$), and bounce-to-Starobinsky Mukhanov--Sasaki evolution predicts $n_s = 0.96479$ ($0.026\sigma$ vs.\ Planck~2018~\cite{Planck2018Inflation}) and $r = 0.003633$ (decisively testable at $3.6\sigma$--$5.2\sigma$ by LiteBIRD and CMB-S4~\cite{CMBS42019}). Third, we couple $\mathrm{SU}(2)/\mathrm{SU}(3)$ Wilson Yang--Mills~\cite{Wilson1974} (gauge-invariant to $3\times 10^{-16}$ across $10{,}000$ live Pachner moves; $4\mathrm{D}$ $8^4$ plaquettes within $0.045\%$--$0.18\%$ of LQCD), charged Regge--Maxwell backreaction (Gauss law $\le 1.42\times 10^{-14}$), $4\mathrm{D}$ $S^4$ K\"ahler--Dirac~\cite{Catterall2018} and Neuberger Overlap~\cite{Neuberger1998} fermions ($\mathrm{Ind} = +2 = \chi(S^4)$ on $11/11$ live $1\text{-}5$ moves), and Standard Model Asymptotic Safety~\cite{DonaEichhornPercacci2014,ShaposhnikovWetterich2010}: SM survives ($B_1 = +1$, $g_* = 3.163$, $m_H^{\mathrm{AS,2L}} = 130.47\,\mathrm{GeV}$, $c_{\log}^{\mathrm{SM}} = +37/24$), whereas MSSM ($B_1 = +62$) and fourth generations destroy the UV fixed point.
+We report audited gauge-matter, causal-set cosmology, and observational consistency checks across Phases~14--17B, strictly separating verified non-circular computations from exploratory models and retracted claims. Our verified non-circular results include: (i)~16-thread 4D $8^4$ $\mathrm{SU}(2)/\mathrm{SU}(3)$ lattice Yang--Mills heat-bath Monte Carlo (\texttt{wolfram\_yangmills\_4d.cpp}) matching strong-coupling Creutz string tension ($1.06\%$) and benchmark lattice QCD plaquettes to $0.045\%$--$0.18\%$~\cite{Wilson1974,Creutz1980,CabibboMarinari1982}; (ii)~live 4D conformal $\mathrm{dS}_4$ causal-set sprinklings matching exact Gibbons--Solodukhin volume contraction to $0.09\%$--$0.40\%$ ($H\tau\le 2.0$)~\cite{GibbonsSolodukhin2007}; (iii)~exact 1D unitary polymer-LQC wavepacket evolution ($\max|\|\Psi\|^2-1|=2.11\times 10^{-13}$, $\langle\hat{v}\rangle_{\min}=35.34$ vs.\ $35.00$)~\cite{AshtekarPawlowskiSingh2006}; (iv)~curved 4D pentachoron $S^4$ K\"ahler--Dirac fermions preserving $\mathrm{Ind}(K_{\mathrm{KD}})\equiv +2=\chi(S^4)$ across $11/11$ live 4D $1\text{-}5$ moves ($\mathrm{Str}\le 1.80\times 10^{-14}$)~\cite{Catterall2018}; and (v)~exact SI-unit LVK/GRB parity-protected dispersion checks ($|\Delta v_g/c|=3.40\times 10^{-82}$ for GW170817; $\xi_1\equiv 0$ passing GRB~090510 and GRB~221009A)~\cite{GW170817Speed2017,Abdo2009GRB090510,Cao2024LHAASO}. In v16.1.0, we correct the MSSM real scalar count from $N_S=49$ to $N_S=98$ (retracting the v16.0 claim that MSSM destroys the Type-II Litim fixed point), retract the finite-box Kerr spin-shielding echo cutoff, and note that at physical $M_{\mathrm{UV}}=M_{\mathrm{Pl}}$ the simplicial shift in CMB $r$ is $2.5\times 10^{-13}$ (standard Starobinsky $r_{\mathrm{GR}}=0.003601$).
 \end{abstract}
 
-\section{Non-Perturbative Phase Diagram, CDT de Sitter, and Unitary Big Bounce}
-Using C++20 \texttt{wolfram\_rg\_phase\_diagram.cpp} and \texttt{wolfram\_cosmology\_4d.cpp}, we map the crumpled-to-extended transition in $3+1\mathrm{D}$ Pachner gravity and verify emergent $\cos^3$ de~Sitter volume droplets ($V_4 = 160{,}000$ simplices, Hausdorff dimension $d_H = 3.92 \pm 0.09$). Coupling the Phase-14C $R^2$ Starobinsky potential ($M = 1.32\times 10^{-5}\,M_{\mathrm{Pl}}$) to the unitary Ashtekar--Paw{\l}owski--Singh big bounce and Phase-10A sub-luminal dispersion ($\xi_2^{\mathrm{gw}} = -0.1974$) yields $n_s = 0.96479$ and $r_{\mathrm{Simplicial}} = 0.003633$ ($+0.89\%$ above GR $0.003601$), with oscillatory kinetic-bounce IR modulation below $k/k_* < 4.5\times 10^{-4}$.
+\section{Non-Circular Core: 4D Lattice Yang--Mills, $\mathrm{dS}_4$ Causal Sets, and 1D Polymer Bounce}
+In \texttt{wolfram\_yangmills\_4d.cpp}, 16-thread 4D $8^4$ heat-bath simulations ($4{,}096$ sites, $16{,}384$ links, $24{,}576$ plaquettes) match exact strong-coupling asymptotes ($0.097\%$ at $\beta=0.50$; Creutz $\chi(2,2)$ to $1.06\%$ at $\beta=1.80$) and 4D $\mathrm{SU}(3)$ lattice QCD plaquettes to $0.045\%$--$0.18\%$ across $\beta\in[5.8,6.2]$, while live 3D Pachner polar-Fr\'echet transport preserves local Haar gauge invariance to $\Delta S/S \le 3.04\times 10^{-16}$. In \texttt{exp15cd\_gibbons\_hawking\_primordial.py} (15C-2) and \texttt{wolfram\_cosmology\_4d.cpp} (15B-2), live 4D conformal $\mathrm{dS}_4$ causal diamonds track exact Gibbons--Solodukhin volume contraction to $0.09\%$--$0.40\%$ ($H\tau\le 2.0$, $d_{\mathrm{MM}}: 3.945\to 3.396$), while the 1D polymer-LQC wavepacket maintains unitarity to $2.11\times 10^{-13}$.
 
-\section{Coupled Yang--Mills, Simplicial Fermions, and Standard Model Asymptotic Safety}
-Our $9$th C++20 engine \texttt{wolfram\_yangmills\_4d.cpp} proves machine-precision gauge invariance ($\Delta S/S \le 3.04\times 10^{-16}$) under $10{,}000$ live Pachner moves for both $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ and matches benchmark $4\mathrm{D}$ lattice QCD plaquettes~\cite{Creutz1980,CabibboMarinari1982}. On $4\mathrm{D}$ $S^4$, K\"ahler--Dirac fermions satisfy $\{K,\Gamma\} = 0$ identically and preserve $\mathrm{Ind} = +2$ across $11/11$ live $1\text{-}5$ moves ($\mathrm{Str} \le 1.80\times 10^{-14}$), while Neuberger Overlap fermions enforce exact Ginsparg--Wilson chirality ($\le 3.92\times 10^{-14}$) and $\mathrm{Ind} = Q \in [-2,+2]$. Seeding the Don\`a--Eichhorn--Percacci Wetterich FRG~\cite{DonaEichhornPercacci2014} from Phase-11B simplicial $S^4$ traces reveals a sharp matter boundary $N_D \le 3 + 2 N_V$: SM ($B_1 = +1$) and SM$+3\nu_R$ survive, while MSSM ($B_1 = +62$) destroys the NGFP. Exact 2-loop SM running from $\lambda(M_P)=0$ using Buttazzo et al.\ inputs~\cite{Buttazzo2013} yields $m_H^{\mathrm{AS,2L}} = 130.47\,\mathrm{GeV}$ and cures the $\mathrm{U}(1)_Y$ Landau pole.
+\section{Exploratory RG, Cosmology, and Corrected Matter Asymptotic Safety}
+Our 3D Pachner phase diagram (\texttt{wolfram\_rg\_phase\_diagram.cpp}, $206/206$ $\chi_3\equiv 0$ ensembles) exhibits a $5.65\times$ widening first-order EDT hysteresis barrier ($\max|\Delta\rho_T|: 3.105\to 17.544$), and our 1D minisuperspace CDT slice-volume simulation (\texttt{wolfram\_cosmology\_4d.cpp}, 15A, $V_4=160\mathrm{k}$) fits $\cos^3$ to $R^2=0.999980$ ($d_H=3.995/3.974$). In Don\`a--Eichhorn--Percacci Type-II Litim Wetterich FRG~\cite{DonaEichhornPercacci2014} seeded from Phase-11B $S^4$ traces, the Standard Model ($N_S=4, N_D=22.5, N_V=12, B_1=+1$) retains a UV fixed point at $g_*=3.1630, \lambda_*=-4.3182$ ($-1.69\%$ shift; consistent \texttt{with\_grav=True} 2-loop Higgs mass $m_H^{\mathrm{AS,2L}}=130.47\,\mathrm{GeV}$~\cite{ShaposhnikovWetterich2010,Buttazzo2013}). \textbf{Correction (v16.1.0):} with the physical MSSM real scalar count $N_S=98$ ($49$ complex scalars, $B_1=+111$), the SUSY cosmological-constant loop $N_S + 2N_V - 4N_D = 0$ cancels identically and this Type-II truncation retains an MSSM fixed point at $g_*=0.5260, \lambda_*=+0.3323$ (simplicial $g_*=0.5295$); the v16.0 claim that MSSM destroys the fixed point is retracted.
 
-\section{Multi-Messenger and Collider Falsifiability Scorecard (Phase 17B)}
-Table~\ref{tab:prd_scorecard} and Fig.~\ref{fig:prd_scorecard} summarize exact SI-unit confrontations across four independent observational channels.
+\section{Audited Multi-Messenger Consistency Scorecard (Phase 17B, v16.1.0)}
+Table~\ref{tab:prd_scorecard} summarizes the surviving SI-unit checks alongside explicit v16.1.0 retractions.
 
 \begin{table}[h]
 \centering
-\caption{Quantitative Multi-Messenger and Collider Falsifiability Scorecard (Phase 17B).}
+\caption{Audited Multi-Messenger and Matter Consistency Scorecard (v16.1.0).}
 \label{tab:prd_scorecard}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Channel / Observatory & Simplicial Prediction & Current / Future Bound & Verdict \\
+Channel / Observatory & Verified Prediction & Bound / Benchmark & v16.1.0 Audit Status \\
 \midrule
 GW170817 (LVK) & $|\Delta v_g/c| = 3.40\times 10^{-82}$ & $< 3\times 10^{-15}$~\cite{GW170817Speed2017} & PASS ($67$ dec.\ margin) \\
-Kerr Echo Cutoff (ET/LISA) & Off for $\chi > 0.935$--$0.989$ & High-spin merger echoes & Falsifiable spin cutoff \\
 GRB 090510 / 221009A & $\xi_1 \equiv 0$; $E_{\mathrm{QG},2} = 2.75\times 10^{19}\,\mathrm{GeV}$ & $E_{\mathrm{QG},1} > 10\,M_{\mathrm{Pl}}$~\cite{Abdo2009GRB090510,Cao2024LHAASO} & PASS ($+8.3$--$8.7$ dec.) \\
-CMB $n_s, r$ (LiteBIRD/S4) & $n_s=0.96479$, $r=0.003633$ & $\sigma(r)\approx 0.0007$--$0.001$~\cite{CMBS42019} & $3.6\sigma$--$5.2\sigma$ decisive test \\
-Collider SM AS (HL-LHC/FCC) & $N_D \le 3+2N_V$; $m_H^{\mathrm{2L}} = 130.47\,\mathrm{GeV}$ & $125.25\pm 0.17\,\mathrm{GeV}$; no MSSM & MSSM falsifies minimal AS \\
-BH QES Page Split & $c_{\log}^{\mathrm{SM}} = +37/24$ ($\Delta\tau = +6.28\%$ vs.\ LQG) & Micro-BH / analog QES & Theor.\ discriminator \\
+Starobinsky CMB $(n_s, r)$ & $n_s=0.96479$, $r_{\mathrm{GR}}=0.003601$ & Planck; LiteBIRD/S4~\cite{Planck2018Inflation,CMBS42019} & Planck $\xi_2$ shift $2.5\times 10^{-13}$ \\
+SM AS / Higgs Mass & $g_*=3.163$, $m_H^{\mathrm{2L}} = 130.47\,\mathrm{GeV}$ & $125.25\pm 0.17\,\mathrm{GeV}$ & MSSM $N_S=98$ retains FP \\
+Kerr Echo Cutoff & \textit{Retracted} ($\chi_c=0.935/0.989$) & Finite-box artifact & \textbf{RETRACTED (v16.1.0)} \\
+BH QES Log Split & Matched microcanonical $167/90$ & Mixed $347/90$ corrected & Theor.\ discriminator \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/print/fig23_phase17_lean4_observational_capstone_print.png}
-\caption{Phase~17 Grand Finale: Lean~4.36.0 theorem verification audit, Kerr spin-shielding echo cutoff and GRB dispersion bounds, Planck/BK18/LiteBIRD/CMB-S4 primordial $(n_s, r)$ falsifiability window, and unified QES Page-time and collider scorecard.}
-\label{fig:prd_scorecard}
+\includegraphics[width=0.95\textwidth]{../figures/print/fig22_phase16_yangmills_fermions_sm_print.png}
+\caption{Phase~16 summary: 3D Pachner $\mathrm{SU}(2)/\mathrm{SU}(3)$ holonomy covariance and 4D $8^4$ lattice confinement (16A, Core), charged 3D Regge--Maxwell backreaction (16B), 4D $S^4$ K\"ahler--Dirac gravitational index and 2D $\mathrm{U}(1)$ Overlap proxy (16C), and matter-coupled Wetterich FRG (16D; note MSSM corrected to $N_S=98$ real scalars in v16.1.0).}
+\label{fig:prd_core}
 \end{figure}
 
 \section{Scope Boundaries}
-Single-metric Wetterich FRG truncations carry standard scheme/regulator sensitivity ($\pm 2$--$5\,\mathrm{GeV}$ in $m_H^{\mathrm{AS}}$); Phase-15D primordial predictions assume Starobinsky $R^2$ dominance after the kinetic bounce; and $c_{\log}$ Page-time shifts scale as $\ln(S_{\mathrm{BH}})/S_{\mathrm{BH}}$ (macroscopically negligible for solar-mass black holes).
+Phase~14A/B and 16A-1/16B evolve 3D spatial triangulations; Phase~15A is a 1D minisuperspace slice-volume model; Phase~16C-3 is a 2D $\mathrm{U}(1)$ Overlap proxy; and single-metric Wetterich FRG truncations carry $\pm 2$--$5\,\mathrm{GeV}$ regulator/scheme uncertainty. See \texttt{AUDIT\_AND\_ERRATA.md} for the full v16.1.0 audit record.
 
 \bibliographystyle{unsrt}
 \bibliography{../references}

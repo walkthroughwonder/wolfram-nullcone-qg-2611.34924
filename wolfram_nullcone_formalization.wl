@@ -45,7 +45,7 @@ SprinkleAlexandrovDiamond4D[n_Integer : 800, T_?NumericQ : 1.0] := Module[
     xyz = RandomReal[{-T, T}, {batch, 3}];
     r = Norm /@ xyz;
     inside = Pick[Transpose[{t, xyz[[All, 1]], xyz[[All, 2]], xyz[[All, 3]]}],
-                  Thread[r < T - Abs[t]]];
+                  MapThread[#1 < T - Abs[#2] &, {r, t}]];
     pts = Join[pts, inside];
   ];
   X = SortBy[Take[pts, n], First];
@@ -61,8 +61,8 @@ SprinkleAlexandrovDiamond4D[n_Integer : 800, T_?NumericQ : 1.0] := Module[
   ellDisc = (v4 / n)^(1/4);
   tauP = Sqrt[Max[0., (#[[1]] + T)^2 - Norm[#[[2 ;; 4]]]^2]] & /@ X;
   tauQ = Sqrt[Max[0., (T - #[[1]])^2 - Norm[#[[2 ;; 4]]]^2]] & /@ X;
-  hP = Pick[Range[c1], Thread[tauP < 1.35 ellDisc && X[[All, 1]] <= 0.12 T]];
-  hQ = Pick[Range[c1], Thread[tauQ < 1.35 ellDisc && X[[All, 1]] >= -0.12 T]];
+  hP = Pick[Range[c1], MapThread[#1 < 1.35 ellDisc && #2 <= 0.12 T &, {tauP, X[[All, 1]]}]];
+  hQ = Pick[Range[c1], MapThread[#1 < 1.35 ellDisc && #2 >= -0.12 T &, {tauQ, X[[All, 1]]}]];
   cornerS = Intersection[hP, hQ];
   <|
     "Events" -> c1,

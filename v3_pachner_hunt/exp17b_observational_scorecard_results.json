@@ -74,7 +74,7 @@
         "r_plus_m": 158681.6711493025,
         "dt_echo_s": 0.26590433625887794,
         "f_echo_Hz": 3.760751005679067,
-        "phase6A_regime": "ACTIVE negative mode (Dir & Neu)"
+        "phase6A_regime": "RETRACTED in v16.1.0 (finite-box artifact on non-Teukolsky ansatz)"
       },
       {
         "source": "GW190521 remnant",
@@ -84,7 +84,7 @@
         "r_plus_m": 355204.5021668646,
         "dt_echo_s": 0.6343767921086352,
         "f_echo_Hz": 1.576350226615404,
-        "phase6A_regime": "ACTIVE negative mode (Dir & Neu)"
+        "phase6A_regime": "RETRACTED in v16.1.0 (finite-box artifact on non-Teukolsky ansatz)"
       },
       {
         "source": "High-spin XRB / ET",
@@ -94,7 +94,7 @@
         "r_plus_m": 56704.11613568407,
         "dt_echo_s": 0.24603917425808777,
         "f_echo_Hz": 4.0643934162737425,
-        "phase6A_regime": "PARTIALLY SHIELDED (Dir off, Neu active)"
+        "phase6A_regime": "RETRACTED in v16.1.0 (finite-box artifact on non-Teukolsky ansatz)"
       },
       {
         "source": "Near-extremal LISA MBHB",
@@ -104,7 +104,7 @@
         "r_plus_m": 1624151960.916152,
         "dt_echo_s": 21983.59704669554,
         "f_echo_Hz": 4.548846114109041e-05,
-        "phase6A_regime": "SPIN-SHIELDED CUTOFF (echoes suppressed)"
+        "phase6A_regime": "RETRACTED in v16.1.0 (finite-box artifact on non-Teukolsky ansatz)"
       },
       {
         "source": "Moderate-spin LISA MBHB",
@@ -114,7 +114,7 @@
         "r_plus_m": 2531222782.144818,
         "dt_echo_s": 4812.509877463749,
         "f_echo_Hz": 0.00020779178130788837,
-        "phase6A_regime": "ACTIVE negative mode (Dir & Neu)"
+        "phase6A_regime": "RETRACTED in v16.1.0 (finite-box artifact on non-Teukolsky ansatz)"
       }
     ],
     "kerr_62Msun_curve": {
@@ -281,33 +281,37 @@
     "n_s_planck2018_err": 0.0042,
     "n_s_tension_sigma": 0.026,
     "r_GR_N55": 0.003601,
+    "r_Planck_Muv_MPl_note": "At physical M_UV = M_Pl, quadratic dispersion shift |Delta r/r| ~ O(10^-10), indistinguishable from Starobinsky GR r = 0.003601; r = 0.003633 (+0.89%) is an illustrative low-scale stress test at M_UV = 14 H_*.",
     "r_simplicial_xi2_N55": 0.003633,
     "r_simplicial_shift_pct": 0.889,
     "n_T_simplicial_N55": -0.000333,
     "bk18_r_95_upper": 0.036,
-    "bk18_headroom_factor": 9.91,
+    "bk18_headroom_factor": 10.0,
     "cmbs4_sigma_r": 0.0007,
-    "cmbs4_detection_snr": 5.19,
+    "cmbs4_detection_snr": 5.14,
     "litebird_sigma_r": 0.001,
-    "litebird_detection_snr": 3.63,
-    "falsification_criterion": "Ruled out at >3 sigma if CMB-S4 + LiteBIRD establish r < 0.0015 (95% CL) or r > 0.008",
+    "litebird_detection_snr": 3.6,
+    "falsification_criterion": "Standard Starobinsky R^2 prediction r ~ 0.00360 testable at 3.6-5.1 sigma by LiteBIRD / CMB-S4 (not a uniquely Planck-scale simplicial signature).",
     "bounce_IR_modulation_k_cutoff": 0.00045,
     "bounce_IR_modulation_PS_range": [
       0.5653,
       8.4896
     ],
-    "status": "PASS NOW; DECISIVE 3.6-5.2 sigma TEST AT LITEBIRD / CMB-S4"
+    "status": "STANDARD STAROBINSKY R^2 CONSISTENT WITH PLANCK 2018 (Planck-scale xi_2 shift ~ 10^-10)"
   },
   "channel4_collider_and_qes": {
     "asymptotic_safety_matter_bound": {
-      "analytic_rule": "N_D <= 3 + 2 N_V (at SM N_S=4, N_V=12 => N_D_max ~ 27)",
+      "analytic_rule": "Non-SUSY fermion bound N_D <= 3 + 2 N_V (at SM N_S=4, N_V=12 => N_D_max ~ 27)",
       "sm_passes": true,
-      "sm_g_star_simplicial": 3.1631,
+      "sm_g_star_simplicial": 3.163,
       "sm_lam_star_simplicial": -4.3182,
       "sm_plus_3nuR_passes": true,
-      "mssm_destroyed": true,
+      "mssm_real_scalars_N_S": 98,
+      "mssm_B1_matter_num": 111,
+      "mssm_destroyed": false,
+      "mssm_correction_note": "CORRECTED in v16.1.0: with N_S = 98 real scalars (49 complex), SUSY CC loop N_S + 2 N_V - 4 N_D = 0 cancels identically and this Type-II Litim truncation retains an MSSM fixed point (g*=0.5260, lam*=+0.3323; simplicial g*=0.5295). Retracting v16.0's 'MSSM destroys NGFP' claim (which resulted from N_S=49 complex scalars).",
       "fourth_gen_destroyed": true,
-      "falsification": "Discovery of low-scale MSSM superpartners or sequential 4th generation at HL-LHC / FCC-hh falsifies minimally coupled simplicial AS"
+      "falsification": "Large non-SUSY fermion excess (e.g. sequential 4th generation at N_S=4) violates the fermion bound in this truncation."
     },
     "higgs_mass_2loop_AS": {
       "mH_AS_2loop_GeV": 130.47,
@@ -316,12 +320,15 @@
       "delta_mH_GeV": 5.22,
       "rel_shift_pct": 4.17,
       "u1_landau_pole_cured": true,
-      "status": "CONSISTENT WITHIN ~4% 2-LOOP / TOP-MASS THRESHOLD SYSTEMATICS"
+      "status": "CONSISTENT WITHIN ~4% 2-LOOP / TOP-MASS THRESHOLD SYSTEMATICS (consistent with_grav=True shooter)"
     },
     "qes_page_time_split": {
       "s0_ref": 100.0,
+      "ensemble_correction_note": "CORRECTED in v16.1.0: matched microcanonical fixed-area ensemble compares Sen (+16/45) vs. LQG (-3/2), giving exact split 167/90 (+1.8556), rather than v16.0's mixed-vs-microcanonical 347/90 (+3.8556).",
       "S_page_bare_p12": 50.0,
       "tau_page_bare": 0.646446,
+      "tau_page_sen_microcanonical_16_45": 0.653771,
+      "delta_tau_microcanonical_sen_minus_lqg_pct": 3.86,
       "tau_page_sen_pure_grav_rf": 0.693495,
       "tau_page_sen_pure_grav_recheck": 0.693495,
       "tau_page_sen_full_sm_rf": 0.677918,
@@ -336,11 +343,12 @@
       "delta_tau_full_sm_sen_minus_lqg_pct": 6.28,
       "c_log_values": {
         "Bare_BH": 0.0,
-        "Pure_Gravity_Sen_Simplicial_RF": 2.37915,
-        "Pure_Gravity_Sen_Exact": 2.355556,
+        "Pure_Gravity_Sen_Microcanonical_Exact_16_45": 0.355556,
+        "Pure_Gravity_Sen_Simplicial_RF_Mixed": 2.37915,
+        "Pure_Gravity_Sen_Exact_Mixed_106_45": 2.355556,
         "Full_SM_Sen_Simplicial_RF": 1.565261,
         "Full_SM_Sen_Exact": 1.541667,
-        "LQG_SU2_Simplicial": -1.4671
+        "LQG_SU2_Simplicial_Microcanonical": -1.4671
       },
       "caveat": "Fractional Page-time shift scales as c_log * ln(S_BH) / S_BH: O(6-8%) for Planck-scale/primordial micro-BH (s0=100), ~1e-75 for solar-mass astrophysical BHs."
     }
