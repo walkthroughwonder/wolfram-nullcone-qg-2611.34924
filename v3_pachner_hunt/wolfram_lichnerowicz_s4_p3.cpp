@@ -379,8 +379,11 @@ int main(int argc, char** argv) {
                             for (int c = 0; c < 5; ++c) s += J[a][c] * J[b][c];
                             g[a][b] = s;
                         }
-                    inv4x4(g, gi, detg);
-                    double wq = std::sqrt(std::max(detg, 0.0)) * qr.wts[q];
+                    if (!inv4x4(g, gi, detg) || detg <= 1e-24) {
+                        std::cerr << "FATAL: singular 4x4 metric tensor in inv4x4 (detg=" << detg << ")\n";
+                        std::abort();
+                    }
+                    double wq = std::sqrt(detg) * qr.wts[q];
                     out.vol += wq;
 
                     const auto& ph = phi[q];

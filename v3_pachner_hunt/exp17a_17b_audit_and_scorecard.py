@@ -281,10 +281,14 @@ def run_exp17b_observational_scorecard():
         val, _ = quad(lambda zp: ((1.0 + zp)**n) / math.sqrt(Omega_m*(1.0+zp)**3 + Omega_L), 0.0, z)
         return val
 
-    # Parity-symmetric simplicial Regge complex => xi_1 = 0 identically!
-    # Leading UV dispersion is quadratic n = 2 with |xi_2| = 0.197356.
-    # For n=1 (generic parity-violating QG): dt_1 = (1/H0) * (E / E_QG1) * K_1(z)
-    # For n=2 (simplicial parity-symmetric): dt_2 = (3/2) * |xi_2| * (1/H0) * (E / E_P)^2 * K_2(z)
+    # Parity-symmetric simplicial complexes => xi_1 = 0 identically for all spins!
+    # NOTE (v16.1.1 audit fix): Phase 10A extracted spin-2 graviton dispersion (xi_2^gw = -0.1974)
+    # and scalar dispersion (-0.0824), NOT a direct spin-1 electromagnetic photon dispersion.
+    # Therefore Channel 2 does NOT apply graviton xi_2^gw to GRB photons; instead, for n=2
+    # electromagnetic arrivals we quote a conservative O(1) Planck-scale benchmark (|xi_2^gamma|=1,
+    # E_QG2^gamma = E_P = 1.221e19 GeV) clearly labeled as an order-of-magnitude benchmark.
+    xi2_photon_ref = 1.0
+    E_QG2_photon_ref_GeV = E_P_GeV / math.sqrt(xi2_photon_ref)
     grb_sources = [
         {"name": "GRB 090510 (Fermi-LAT)", "z": 0.903, "E_GeV": 31.0,
          "dt_obs_s": 0.859, "E_QG1_limit_GeV": 7.6 * E_P_GeV, "E_QG2_limit_GeV": 1.3e11},
@@ -298,7 +302,7 @@ def run_exp17b_observational_scorecard():
         k1 = K_cosmo(g["z"], 1)
         k2 = K_cosmo(g["z"], 2)
         dt_n1_if_violated = (1.0 / H0_SI) * (g["E_GeV"] / E_P_GeV) * k1
-        dt_n2_simplicial = 1.5 * abs(xi2_gw) * (1.0 / H0_SI) * ((g["E_GeV"] / E_P_GeV) ** 2) * k2
+        dt_n2_photon_ref = 1.5 * xi2_photon_ref * (1.0 / H0_SI) * ((g["E_GeV"] / E_P_GeV) ** 2) * k2
         grb_rows.append({
             "source": g["name"],
             "z": g["z"],
@@ -308,11 +312,12 @@ def run_exp17b_observational_scorecard():
             "dt_obs_limit_s": g["dt_obs_s"],
             "generic_n1_Planck_dt_s": dt_n1_if_violated,
             "simplicial_n1_pred_s": 0.0,
-            "simplicial_n2_pred_s": dt_n2_simplicial,
-            "E_QG2_simplicial_GeV": E_QG2_gw_GeV,
+            "planck_O1_photon_n2_benchmark_s": dt_n2_photon_ref,
+            "E_QG2_photon_O1_benchmark_GeV": E_QG2_photon_ref_GeV,
+            "photon_dispersion_note": "Conservative O(1) Planck-scale photon benchmark (|xi_2^gamma|=1); graviton xi_2^gw is NOT applied to photons.",
             "E_QG2_obs_lower_limit_GeV": g["E_QG2_limit_GeV"],
-            "safety_margin_EQG2_decades": round(math.log10(E_QG2_gw_GeV / g["E_QG2_limit_GeV"]), 2),
-            "status": "PASS (parity-protected xi_1=0; n=2 safe)",
+            "safety_margin_EQG2_decades": round(math.log10(E_QG2_photon_ref_GeV / g["E_QG2_limit_GeV"]), 2),
+            "status": "PASS (parity xi_1=0; O(1) Planck n=2 photon benchmark safe)",
         })
 
     # ------------------------------------------------------------------------
@@ -587,10 +592,10 @@ def main():
         print(f"  {k['source']:24s} (M={k['M_Msun']:7.1f}, chi={k['chi']:.3f}): "
               f"dt_echo = {k['dt_echo_s']:.4g} s ({k['f_echo_Hz']:.3g} Hz) | {k['phase6A_regime']}")
 
-    print("\n[17B] Channel 2 — Gamma-Ray Bursts (Parity-Protected xi_1 = 0):")
+    print("\n[17B] Channel 2 — Gamma-Ray Bursts (Parity-Protected xi_1 = 0; O(1) Planck Photon Benchmark):")
     for g in res_17b["channel2_gamma_ray_bursts"]["grb_bounds"]:
         print(f"  {g['source']:24s} (z={g['z']}, E={g['E_GeV']:.1f} GeV): "
-              f"dt_n1_if_broken = {g['generic_n1_Planck_dt_s']:.3e} s vs dt_n2_simp = {g['simplicial_n2_pred_s']:.3e} s "
+              f"dt_n1_if_broken = {g['generic_n1_Planck_dt_s']:.3e} s vs dt_n2_photon_ref = {g['planck_O1_photon_n2_benchmark_s']:.3e} s "
               f"| E_QG2 margin = +{g['safety_margin_EQG2_decades']} dec")
 
     c3 = res_17b["channel3_cmb_polarization"]

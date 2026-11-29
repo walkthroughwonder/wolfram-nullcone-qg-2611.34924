@@ -712,12 +712,13 @@ static void run_exp13a_multiway_pi(const std::string& out_dir) {
             euc_mean, euc_std, (k + 1 < hbar_grid.size() ? "," : ""));
     }
     std::fprintf(fp, "  ],\n  \"sample_S_sub\": [");
-    for (int h = 0; h < N_hist; h += 8) {
-        std::fprintf(fp, "%.4f%s", samples[h].S_regge - S_min, (h + 8 < N_hist ? "," : ""));
+    // Stride 7 is coprime to both 2 (classical/base parity) and 256 (temperature strata), avoiding parity aliasing
+    for (int h = 0; h < N_hist; h += 7) {
+        std::fprintf(fp, "%.4f%s", samples[h].S_regge - S_min, (h + 7 < N_hist ? "," : ""));
     }
     std::fprintf(fp, "],\n  \"sample_def_sub\": [");
-    for (int h = 0; h < N_hist; h += 8) {
-        std::fprintf(fp, "%.5f%s", samples[h].core_def, (h + 8 < N_hist ? "," : ""));
+    for (int h = 0; h < N_hist; h += 7) {
+        std::fprintf(fp, "%.5f%s", samples[h].core_def, (h + 7 < N_hist ? "," : ""));
     }
     std::fprintf(fp, "]\n}\n");
     std::fclose(fp);

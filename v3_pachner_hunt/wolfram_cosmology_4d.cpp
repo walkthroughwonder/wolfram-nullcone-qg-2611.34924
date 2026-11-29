@@ -357,9 +357,12 @@ static CDTDropletResult run_cdt_droplet(int V4_target, int T_slices, double Gamm
             int tm = (t - 1 + T_slices) % T_slices;
             int tp = (t + 1) % T_slices;
             double v_old = V[t];
-            double dv = (U(rng) * 2.0 - 1.0) * step_scale * std::max(4.0, std::sqrt(v_old));
+            double w_old = step_scale * std::max(4.0, std::sqrt(v_old));
+            double dv = (U(rng) * 2.0 - 1.0) * w_old;
             double v_new = v_old + dv;
             if (v_new < 5.0) continue; // Minimal closed S^3 combinatorial Planck bound: T >= 5!
+            double w_new = step_scale * std::max(4.0, std::sqrt(v_new));
+            if (std::abs(v_old - v_new) > w_new) continue; // Reverse move unreachable: preserve exact detailed balance!
 
             double old_loc = pair_S(V[tm], v_old) + pair_S(v_old, V[tp]) + slice_S(v_old)
                            + eps_vol * (V_tot - double(V4_target)) * (V_tot - double(V4_target));
@@ -367,7 +370,8 @@ static CDTDropletResult run_cdt_droplet(int V4_target, int T_slices, double Gamm
             double new_loc = pair_S(V[tm], v_new) + pair_S(v_new, V[tp]) + slice_S(v_new)
                            + eps_vol * (V_tot_new - double(V4_target)) * (V_tot_new - double(V4_target));
             double dS = new_loc - old_loc;
-            if (dS <= 0.0 || U(rng) < std::exp(-dS)) {
+            double log_acc = std::log(w_old / w_new) - dS; // Exact Metropolis-Hastings Jacobian ratio q(new->old)/q(old->new)
+            if (log_acc >= 0.0 || std::log(U(rng) + 1e-300) < log_acc) {
                 V[t] = v_new;
                 V_tot = V_tot_new;
             }

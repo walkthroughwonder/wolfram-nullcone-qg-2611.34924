@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
 \title{\textbf{Simplicial Lattice Yang--Mills, Curved $\mathrm{dS}_4$ Causal Sets, Polymer Cosmology, and Audited Multi-Messenger Constraints}}
 \author{Edwin Rosero\thanks{Independent Researcher, \texttt{edwinrosero@gmail.com}. Interactive research and software engineering collaboration with Google Gemini 4. Target venue: \textit{Physical Review D} (PRD). Archive DOI: \url{https://doi.org/10.5281/zenodo.24602840}.}}
-\date{November 2026 (v16.1.0 Audit-Hardened)}
+\date{November 2026 (v16.1.1 Audit-Hardened)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -14,24 +14,24 @@ We report audited gauge-matter, causal-set cosmology, and observational consiste
 In \texttt{wolfram\_yangmills\_4d.cpp}, 16-thread 4D $8^4$ heat-bath simulations ($4{,}096$ sites, $16{,}384$ links, $24{,}576$ plaquettes) match exact strong-coupling asymptotes ($0.097\%$ at $\beta=0.50$; Creutz $\chi(2,2)$ to $1.06\%$ at $\beta=1.80$) and 4D $\mathrm{SU}(3)$ lattice QCD plaquettes to $0.045\%$--$0.18\%$ across $\beta\in[5.8,6.2]$, while live 3D Pachner polar-Fr\'echet transport preserves local Haar gauge invariance to $\Delta S/S \le 3.04\times 10^{-16}$. In \texttt{exp15cd\_gibbons\_hawking\_primordial.py} (15C-2) and \texttt{wolfram\_cosmology\_4d.cpp} (15B-2), live 4D conformal $\mathrm{dS}_4$ causal diamonds track exact Gibbons--Solodukhin volume contraction to $0.09\%$--$0.40\%$ ($H\tau\le 2.0$, $d_{\mathrm{MM}}: 3.945\to 3.396$), while the 1D polymer-LQC wavepacket maintains unitarity to $2.11\times 10^{-13}$.
 
 \section{Exploratory RG, Cosmology, and Corrected Matter Asymptotic Safety}
-Our 3D Pachner phase diagram (\texttt{wolfram\_rg\_phase\_diagram.cpp}, $206/206$ $\chi_3\equiv 0$ ensembles) exhibits a $5.65\times$ widening first-order EDT hysteresis barrier ($\max|\Delta\rho_T|: 3.105\to 17.544$), and our 1D minisuperspace CDT slice-volume simulation (\texttt{wolfram\_cosmology\_4d.cpp}, 15A, $V_4=160\mathrm{k}$) fits $\cos^3$ to $R^2=0.999980$ ($d_H=3.995/3.974$). In Don\`a--Eichhorn--Percacci Type-II Litim Wetterich FRG~\cite{DonaEichhornPercacci2014} seeded from Phase-11B $S^4$ traces, the Standard Model ($N_S=4, N_D=22.5, N_V=12, B_1=+1$) retains a UV fixed point at $g_*=3.1630, \lambda_*=-4.3182$ ($-1.69\%$ shift; consistent \texttt{with\_grav=True} 2-loop Higgs mass $m_H^{\mathrm{AS,2L}}=130.47\,\mathrm{GeV}$~\cite{ShaposhnikovWetterich2010,Buttazzo2013}). \textbf{Correction (v16.1.0):} with the physical MSSM real scalar count $N_S=98$ ($49$ complex scalars, $B_1=+111$), the SUSY cosmological-constant loop $N_S + 2N_V - 4N_D = 0$ cancels identically and this Type-II truncation retains an MSSM fixed point at $g_*=0.5260, \lambda_*=+0.3323$ (simplicial $g_*=0.5295$); the v16.0 claim that MSSM destroys the fixed point is retracted.
+Our 3D Pachner phase diagram (\texttt{wolfram\_rg\_phase\_diagram.cpp}, $206/206$ $\chi_3\equiv 0$ ensembles) exhibits a $5.65\times$ widening first-order EDT hysteresis barrier ($\max|\Delta\rho_T|: 3.105\to 17.544$), and our 1D minisuperspace CDT slice-volume simulation (\texttt{wolfram\_cosmology\_4d.cpp}, 15A, $V_4=160\mathrm{k}$, with exact Metropolis--Hastings detailed balance restored in v16.1.1) retains a $\cos^3$ droplet profile ($R^2=0.9988$) with thermal stalk/width broadening ($d_H=7.03/6.85$ at $\Gamma=12,\mu=0.65$; the pre-fix $d_H=3.995$ was assisted by the missing Hastings Jacobian). In Don\`a--Eichhorn--Percacci Type-II Litim Wetterich FRG~\cite{DonaEichhornPercacci2014} seeded from Phase-11B $S^4$ traces, the Standard Model ($N_S=4, N_D=22.5, N_V=12, B_1=+1$) retains a UV fixed point at $g_*=3.1630, \lambda_*=-4.3182$ ($-1.69\%$ shift; consistent \texttt{with\_grav=True} 2-loop Higgs mass $m_H^{\mathrm{AS,2L}}=130.47\,\mathrm{GeV}$~\cite{ShaposhnikovWetterich2010,Buttazzo2013}). \textbf{Correction (v16.1):} with the physical MSSM real scalar count $N_S=98$ ($49$ complex scalars, $B_1=+111$), the SUSY cosmological-constant loop $N_S + 2N_V - 4N_D = 0$ cancels identically and this Type-II truncation retains an MSSM fixed point at $g_*=0.5260, \lambda_*=+0.3323$ (simplicial $g_*=0.5295$); the v16.0 claim that MSSM destroys the fixed point is retracted.
 
-\section{Audited Multi-Messenger Consistency Scorecard (Phase 17B, v16.1.0)}
-Table~\ref{tab:prd_scorecard} summarizes the surviving SI-unit checks alongside explicit v16.1.0 retractions.
+\section{Audited Multi-Messenger Consistency Scorecard (Phase 17B, v16.1.1)}
+Table~\ref{tab:prd_scorecard} summarizes the surviving SI-unit checks alongside explicit v16.1 retractions.
 
 \begin{table}[h]
 \centering
-\caption{Audited Multi-Messenger and Matter Consistency Scorecard (v16.1.0).}
+\caption{Audited Multi-Messenger and Matter Consistency Scorecard (v16.1.1).}
 \label{tab:prd_scorecard}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Channel / Observatory & Verified Prediction & Bound / Benchmark & v16.1.0 Audit Status \\
+Channel / Observatory & Verified Prediction & Bound / Benchmark & v16.1.1 Audit Status \\
 \midrule
 GW170817 (LVK) & $|\Delta v_g/c| = 3.40\times 10^{-82}$ & $< 3\times 10^{-15}$~\cite{GW170817Speed2017} & PASS ($67$ dec.\ margin) \\
-GRB 090510 / 221009A & $\xi_1 \equiv 0$; $E_{\mathrm{QG},2} = 2.75\times 10^{19}\,\mathrm{GeV}$ & $E_{\mathrm{QG},1} > 10\,M_{\mathrm{Pl}}$~\cite{Abdo2009GRB090510,Cao2024LHAASO} & PASS ($+8.3$--$8.7$ dec.) \\
+GRB 090510 / 221009A & $\xi_1 \equiv 0$; $\mathcal{O}(1)$ Planck $\gamma$: $1.22\times 10^{19}\,\mathrm{GeV}$ & $E_{\mathrm{QG},1} > 10\,M_{\mathrm{Pl}}$~\cite{Abdo2009GRB090510,Cao2024LHAASO} & PASS ($+8.0$--$8.3$ dec.) \\
 Starobinsky CMB $(n_s, r)$ & $n_s=0.96479$, $r_{\mathrm{GR}}=0.003601$ & Planck; LiteBIRD/S4~\cite{Planck2018Inflation,CMBS42019} & Planck $\xi_2$ shift $2.5\times 10^{-13}$ \\
 SM AS / Higgs Mass & $g_*=3.163$, $m_H^{\mathrm{2L}} = 130.47\,\mathrm{GeV}$ & $125.25\pm 0.17\,\mathrm{GeV}$ & MSSM $N_S=98$ retains FP \\
-Kerr Echo Cutoff & \textit{Retracted} ($\chi_c=0.935/0.989$) & Finite-box artifact & \textbf{RETRACTED (v16.1.0)} \\
+Kerr Echo Cutoff & \textit{Retracted} ($\chi_c=0.935/0.989$) & Finite-box artifact & \textbf{RETRACTED (v16.1)} \\
 BH QES Log Split & Matched microcanonical $167/90$ & Mixed $347/90$ corrected & Theor.\ discriminator \\
 \bottomrule
 \end{tabular}
@@ -40,12 +40,12 @@ BH QES Log Split & Matched microcanonical $167/90$ & Mixed $347/90$ corrected & 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/print/fig22_phase16_yangmills_fermions_sm_print.png}
-\caption{Phase~16 summary: 3D Pachner $\mathrm{SU}(2)/\mathrm{SU}(3)$ holonomy covariance and 4D $8^4$ lattice confinement (16A, Core), charged 3D Regge--Maxwell backreaction (16B), 4D $S^4$ K\"ahler--Dirac gravitational index and 2D $\mathrm{U}(1)$ Overlap proxy (16C), and matter-coupled Wetterich FRG (16D; note MSSM corrected to $N_S=98$ real scalars in v16.1.0).}
+\caption{Phase~16 summary (regenerated in v16.1.1): 3D Pachner $\mathrm{SU}(2)/\mathrm{SU}(3)$ holonomy covariance and 4D $8^4$ lattice confinement (16A, Core), charged 3D Regge--Maxwell backreaction (16B), 4D $S^4$ K\"ahler--Dirac gravitational index and 2D $\mathrm{U}(1)$ Overlap proxy (16C), and matter-coupled Wetterich FRG (16D; MSSM corrected to $N_S=98$ real scalars, FP retained).}
 \label{fig:prd_core}
 \end{figure}
 
 \section{Scope Boundaries}
-Phase~14A/B and 16A-1/16B evolve 3D spatial triangulations; Phase~15A is a 1D minisuperspace slice-volume model; Phase~16C-3 is a 2D $\mathrm{U}(1)$ Overlap proxy; and single-metric Wetterich FRG truncations carry $\pm 2$--$5\,\mathrm{GeV}$ regulator/scheme uncertainty. See \texttt{AUDIT\_AND\_ERRATA.md} for the full v16.1.0 audit record.
+Phase~14A/B and 16A-1/16B evolve 3D spatial triangulations; Phase~15A is a 1D minisuperspace slice-volume model; Phase~16C-3 is a 2D $\mathrm{U}(1)$ Overlap proxy; in Channel~2, the spin-2 graviton parameter $\xi_2^{\mathrm{gw}}$ is not applied to GRB photons (a conservative $\mathcal{O}(1)$ Planck-scale photon benchmark $|\xi_2^\gamma|=1$ is used instead); and single-metric Wetterich FRG truncations carry $\pm 2$--$5\,\mathrm{GeV}$ regulator/scheme uncertainty. See \texttt{AUDIT\_AND\_ERRATA.md} for the full v16.1.1 audit record.
 
 \bibliographystyle{unsrt}
 \bibliography{../references}

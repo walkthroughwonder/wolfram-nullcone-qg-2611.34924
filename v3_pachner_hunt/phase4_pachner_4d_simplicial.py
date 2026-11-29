@@ -792,16 +792,21 @@ def make_figure_10(data, theme_name, out_path, dpi):
     x_un, y_un, e_un = extract_curve(data["unfoliated_T3"]["bins"])
     x_lt, y_lt, e_lt = extract_curve(data["lattice_4d"]["bins"])
 
-    ax0.errorbar(x_t3, y_t3, yerr=e_t3, color=T["c1"], lw=2.4, marker="o", ms=6.0, capsize=3,
-                 label=f"Phase-C Pachner $\\mathbb{{T}}^3$ (peak={np.max(y_t3):.2f})")
-    ax0.errorbar(x_s3, y_s3, yerr=e_s3, color=T["c2"], lw=2.2, marker="s", ms=5.5, capsize=3,
-                 label=f"Phase-C Pachner $S^3$ (peak={np.max(y_s3):.2f})")
-    ax0.plot(x_lt, y_lt, color=T["c4"], lw=1.8, ls="-.", marker="^", ms=4.8,
-             label=f"3+1D cubic lattice ($\\ell_1$: {np.max(y_lt):.2f})")
-    ax0.plot(x_bp, y_bp, color=T["gold"], lw=1.8, ls="--", marker="D", ms=4.5,
-             label=f"Phase-B stacked $S^3$ (max={np.max(y_bp):.2f})")
-    ax0.plot(x_un, y_un, color=T["red"], lw=1.8, ls=":", marker="x", ms=5.5,
-             label=f"Unfoliated Poisson $\\mathbb{{T}}^3$ (tube={y_un[-1]:.2f})")
+    if len(y_t3) > 0:
+        ax0.errorbar(x_t3, y_t3, yerr=e_t3, color=T["c1"], lw=2.4, marker="o", ms=6.0, capsize=3,
+                     label=f"Phase-C Pachner $\\mathbb{{T}}^3$ (peak={np.max(y_t3):.2f})")
+    if len(y_s3) > 0:
+        ax0.errorbar(x_s3, y_s3, yerr=e_s3, color=T["c2"], lw=2.2, marker="s", ms=5.5, capsize=3,
+                     label=f"Phase-C Pachner $S^3$ (peak={np.max(y_s3):.2f})")
+    if len(y_lt) > 0:
+        ax0.plot(x_lt, y_lt, color=T["c4"], lw=1.8, ls="-.", marker="^", ms=4.8,
+                 label=f"3+1D cubic lattice ($\\ell_1$: {np.max(y_lt):.2f})")
+    if len(y_bp) > 0:
+        ax0.plot(x_bp, y_bp, color=T["gold"], lw=1.8, ls="--", marker="D", ms=4.5,
+                 label=f"Phase-B stacked $S^3$ (max={np.max(y_bp):.2f})")
+    if len(y_un) > 0:
+        ax0.plot(x_un, y_un, color=T["red"], lw=1.8, ls=":", marker="x", ms=5.5,
+                 label=f"Unfoliated Poisson $\\mathbb{{T}}^3$ (tube={y_un[-1]:.2f})")
     ax0.axhline(4.00, color=T["edge"], lw=1.5, ls="--", alpha=0.80, label=r"4D GR / Minkowski $\ell_2$ target ($4.00$)")
     ax0.axhline(2.704, color=T["gold"], lw=1.1, ls=":", alpha=0.75)
     ax0.text(420, 2.75, "Phase-3 binary 2-2 (2.70)", fontsize=6.4, color=T["gold"])
@@ -843,8 +848,8 @@ def make_figure_10(data, theme_name, out_path, dpi):
 
     t3 = data["phaseC_T3"]
     s3 = data["phaseC_S3"]
-    d_t3_pk = max(v["mean"] for v in t3["metric_dag"]["bins"].values() if v["n"] >= 20)
-    d_s3_pk = max(v["mean"] for v in s3["metric_dag"]["bins"].values() if v["n"] >= 20)
+    d_t3_pk = max((v["mean"] for v in t3["metric_dag"]["bins"].values() if v["n"] >= 5 and v["mean"] is not None), default=0.0)
+    d_s3_pk = max((v["mean"] for v in s3["metric_dag"]["bins"].values() if v["n"] >= 5 and v["mean"] is not None), default=0.0)
 
     v_single = [math.exp(-abs(4.935 - 4.0)), math.exp(-abs(2.747 - 3.0)), 0.278, 0.00, 0.210, 1.0 - 0.133]
     v_bin2   = [math.exp(-abs(2.704 - 4.0)), math.exp(-abs(2.987 - 3.0)), 0.892, 0.50, 0.726, 1.0 - 0.198]

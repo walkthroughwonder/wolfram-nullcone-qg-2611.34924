@@ -322,10 +322,19 @@ def run_experiment_8b(n_pts=650, n_steps=16, dt=0.10, seed=2026):
                 if len(M.vert_to_tets[p]) > 55 or len(M.vert_to_tets[q]) > 55:
                     continue
                 a, b, c = key
+                tri_edges = [tuple(sorted(e)) for e in ((a, b), (a, c), (b, c))]
+                if any(len(M.edge_to_tets[e]) <= 3 for e in tri_edges):
+                    continue
+                # Exact 10-edge 2-3 Regge delta: tri edges deg -1, 6 spokes deg +1
                 dI_reg = (3.0 - n_flat) ** 2
-                for e in ((a, b), (a, c), (b, c)):
+                for e in tri_edges:
                     ne = len(M.edge_to_tets[e])
-                    dI_reg += ((ne + 1.0 - n_flat) ** 2 - (ne - n_flat) ** 2)
+                    dI_reg += ((ne - 1.0 - n_flat) ** 2 - (ne - n_flat) ** 2)
+                for v_t in (a, b, c):
+                    for end in (p, q):
+                        e = (end, v_t) if end < v_t else (v_t, end)
+                        ne = len(M.edge_to_tets[e])
+                        dI_reg += ((ne + 1.0 - n_flat) ** 2 - (ne - n_flat) ** 2)
                 Tn = len(M.tets)
                 dI_vol = lam_T * (((Tn + 1) - T0) ** 2 - (Tn - T0) ** 2)
                 # Conserved live Klein-Gordon edge stress-energy T00(p, q; t)
@@ -352,15 +361,17 @@ def run_experiment_8b(n_pts=650, n_steps=16, dt=0.10, seed=2026):
                 if tri in M.tri_to_tets:
                     continue
                 a, b, c = tri
-                dI_reg = -(3.0 - n_flat) ** 2
-                ok = True
-                for e in ((a, b), (a, c), (b, c)):
-                    ne = len(M.edge_to_tets[e])
-                    if ne <= 3:
-                        ok = False; break
-                    dI_reg += ((ne - 1.0 - n_flat) ** 2 - (ne - n_flat) ** 2)
-                if not ok:
+                spoke_edges = [(end, v_t) if end < v_t else (v_t, end) for v_t in (a, b, c) for end in (p, q)]
+                if any(len(M.edge_to_tets[e]) <= 3 for e in spoke_edges):
                     continue
+                # Exact 10-edge 3-2 Regge delta: tri edges deg +1, 6 spokes deg -1
+                dI_reg = -(3.0 - n_flat) ** 2
+                for e in (tuple(sorted((a, b))), tuple(sorted((a, c))), tuple(sorted((b, c)))):
+                    ne = len(M.edge_to_tets[e])
+                    dI_reg += ((ne + 1.0 - n_flat) ** 2 - (ne - n_flat) ** 2)
+                for e in spoke_edges:
+                    ne = len(M.edge_to_tets[e])
+                    dI_reg += ((ne - 1.0 - n_flat) ** 2 - (ne - n_flat) ** 2)
                 Tn = len(M.tets)
                 dI_vol = lam_T * (((Tn - 1) - T0) ** 2 - (Tn - T0) ** 2)
                 dI_mat = -(0.5 * ((phi[p] - phi[q]) ** 2) + 0.15 * (pi[p] ** 2 + pi[q] ** 2 + m2 * (phi[p] ** 2 + phi[q] ** 2)))

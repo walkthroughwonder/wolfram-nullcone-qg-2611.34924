@@ -164,15 +164,23 @@ def run_experiment_7a(n_pts=650, n_steps=18, dt=0.10, seed=2026):
                 if len(M.vert_to_tets[a]) > 55 or len(M.vert_to_tets[b]) > 55:
                     continue
                 T_cur = len(M.tets)
+                x, y, z = tri
+                tri_edges = [(u, v) if u < v else (v, u) for u, v in ((x, y), (x, z), (y, z))]
+                if any(len(M.edge_to_tets[e]) <= 3 for e in tri_edges):
+                    continue
                 dS = lam_T * ((T_cur + 1 - T0) ** 2 - (T_cur - T0) ** 2)
                 dS += regge_beta * ((3.0 - n_flat) ** 2)
                 e_mat = 0.5 * ((phi[a] - phi[b]) ** 2) + 0.12 * (pi[a] ** 2 + pi[b] ** 2 + m2 * (phi[a] ** 2 + phi[b] ** 2))
                 dS += e_mat
-                x, y, z = tri
-                for u, v in ((x, y), (x, z), (y, z)):
-                    e = (u, v) if u < v else (v, u)
+                # Exact 10-edge 2-3 Regge delta: tri edges deg -1, 6 spokes deg +1
+                for e in tri_edges:
                     ne = len(M.edge_to_tets[e])
-                    dS += regge_beta * ((ne + 1 - n_flat) ** 2 - (ne - n_flat) ** 2)
+                    dS += regge_beta * ((ne - 1 - n_flat) ** 2 - (ne - n_flat) ** 2)
+                for v_t in (x, y, z):
+                    for end in (a, b):
+                        e = (end, v_t) if end < v_t else (v_t, end)
+                        ne = len(M.edge_to_tets[e])
+                        dS += regge_beta * ((ne + 1 - n_flat) ** 2 - (ne - n_flat) ** 2)
                 if dS <= 0.0 or rng.random() < math.exp(-min(50.0, dS)):
                     _do_23(M, tri, t1, t2, a, b)
             else:
@@ -191,20 +199,22 @@ def run_experiment_7a(n_pts=650, n_steps=18, dt=0.10, seed=2026):
                 if tri_new in M.tri_to_tets:
                     continue
                 T_cur = len(M.tets)
+                x, y, z = tri_new
+                spoke_edges = [(end, v_t) if end < v_t else (v_t, end) for v_t in (x, y, z) for end in (a, b)]
+                if any(len(M.edge_to_tets[e]) <= 3 for e in spoke_edges):
+                    continue
                 dS = lam_T * ((T_cur - 1 - T0) ** 2 - (T_cur - T0) ** 2)
                 dS -= regge_beta * ((3.0 - n_flat) ** 2)
                 e_mat = 0.5 * ((phi[a] - phi[b]) ** 2) + 0.12 * (pi[a] ** 2 + pi[b] ** 2 + m2 * (phi[a] ** 2 + phi[b] ** 2))
                 dS -= e_mat
-                x, y, z = tri_new
-                ok = True
+                # Exact 10-edge 3-2 Regge delta: tri edges deg +1, 6 spokes deg -1
                 for u, v in ((x, y), (x, z), (y, z)):
                     e = (u, v) if u < v else (v, u)
                     ne = len(M.edge_to_tets[e])
-                    if ne <= 3:
-                        ok = False; break
+                    dS += regge_beta * ((ne + 1 - n_flat) ** 2 - (ne - n_flat) ** 2)
+                for e in spoke_edges:
+                    ne = len(M.edge_to_tets[e])
                     dS += regge_beta * ((ne - 1 - n_flat) ** 2 - (ne - n_flat) ** 2)
-                if not ok:
-                    continue
                 if dS <= 0.0 or rng.random() < math.exp(-min(50.0, dS)):
                     _do_32(M, tids, a, b, tri_new)
 

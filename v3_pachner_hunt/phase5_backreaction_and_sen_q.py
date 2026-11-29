@@ -97,10 +97,23 @@ def evolve_coupled_pachner_matter(
             return None
 
         a, b, c = tri
+        # Exact 10-edge 3D Pachner 2-3 Regge energy change:
+        #   triangle edges (a,b),(a,c),(b,c): degree decreases by 1 (require deg >= 4)
+        #   6 spoke edges (p,a),(p,b),(p,c),(q,a),(q,b),(q,c): degree increases by 1
+        #   new interior edge (p,q): degree 0 -> 3
+        tri_edges = [tuple(sorted(e)) for e in ((a, b), (a, c), (b, c))]
+        for e in tri_edges:
+            if len(M.edge_to_tets[e]) <= 3:
+                return None
         dI_reg = (3.0 - NT_FLAT) ** 2
-        for e in ((a, b), (a, c), (b, c)):
+        for e in tri_edges:
             ne = len(M.edge_to_tets[e])
-            dI_reg += ((ne + 1.0 - NT_FLAT) ** 2 - (ne - NT_FLAT) ** 2)
+            dI_reg += ((ne - 1.0 - NT_FLAT) ** 2 - (ne - NT_FLAT) ** 2)
+        for v in (a, b, c):
+            for end in (p, q):
+                e = (end, v) if end < v else (v, end)
+                ne = len(M.edge_to_tets[e])
+                dI_reg += ((ne + 1.0 - NT_FLAT) ** 2 - (ne - NT_FLAT) ** 2)
         Tn = len(M.tets)
         dI_vol = lam_T * (((Tn + 1) - T_target) ** 2 - (Tn - T_target) ** 2)
         dI_mat = phi_func_map(p, q)
@@ -130,8 +143,19 @@ def evolve_coupled_pachner_matter(
             return None
 
         a, b, c = tri
+        # Exact 10-edge 3D Pachner 3-2 Regge energy change:
+        #   triangle edges (a,b),(a,c),(b,c): degree increases by 1
+        #   6 spoke edges (p,a),(p,b),(p,c),(q,a),(q,b),(q,c): degree decreases by 1 (require deg >= 4)
+        #   removed interior edge (p,q): degree 3 -> 0
+        spoke_edges = [(end, v) if end < v else (v, end) for v in (a, b, c) for end in (p, q)]
+        for e in spoke_edges:
+            if len(M.edge_to_tets[e]) <= 3:
+                return None
         dI_reg = -(3.0 - NT_FLAT) ** 2
-        for e in ((a, b), (a, c), (b, c)):
+        for e in (tuple(sorted((a, b))), tuple(sorted((a, c))), tuple(sorted((b, c)))):
+            ne = len(M.edge_to_tets[e])
+            dI_reg += ((ne + 1.0 - NT_FLAT) ** 2 - (ne - NT_FLAT) ** 2)
+        for e in spoke_edges:
             ne = len(M.edge_to_tets[e])
             dI_reg += ((ne - 1.0 - NT_FLAT) ** 2 - (ne - NT_FLAT) ** 2)
         Tn = len(M.tets)

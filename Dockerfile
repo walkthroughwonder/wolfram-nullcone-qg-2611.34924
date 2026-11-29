@@ -21,6 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       python3-numpy \
       python3-scipy \
       python3-matplotlib \
+      python3-mpmath \
       python3-networkx \
       python3-sympy \
     && rm -rf /var/lib/apt/lists/*

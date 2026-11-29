@@ -649,7 +649,19 @@ struct Simplicial3Manifold {
         int32_t d1 = opposite_vertex(tets[t1], w, a, b);
         int32_t d2 = opposite_vertex(tets[t2], w, a, c);
         int32_t d3 = opposite_vertex(tets[t3], w, b, c);
-        if (d1 < 0 || d1 != d2 || d1 != d3) return false;
+        if (d1 < 0 || d1 != d2 || d1 != d3 || d1 == w || d1 == a || d1 == b || d1 == c) return false;
+        if (t1 == tid0 || t2 == tid0 || t3 == tid0 || t1 == t2 || t1 == t3 || t2 == t3) return false;
+        // Exact simplicial-complex link/manifold guard: forbid creating a duplicate tetrahedron (a,b,c,d1)
+        TriSlot* so0 = tri_map.find(make_tri_key(a, b, c));
+        TriSlot* so1 = tri_map.find(make_tri_key(a, b, d1));
+        TriSlot* so2 = tri_map.find(make_tri_key(a, c, d1));
+        TriSlot* so3 = tri_map.find(make_tri_key(b, c, d1));
+        if (!so0 || !so1 || !so2 || !so3) return false;
+        int32_t ext0 = (so0->t0 == tid0) ? so0->t1 : so0->t0;
+        int32_t ext1 = (so1->t0 == t1)   ? so1->t1 : so1->t0;
+        int32_t ext2 = (so2->t0 == t2)   ? so2->t1 : so2->t0;
+        int32_t ext3 = (so3->t0 == t3)   ? so3->t1 : so3->t0;
+        if (ext0 >= 0 && ext0 == ext1 && ext0 == ext2 && ext0 == ext3) return false;
         remove_tet(tid0); remove_tet(t1); remove_tet(t2); remove_tet(t3);
         add_tet(a, b, c, d1, ev_id);
         return true;

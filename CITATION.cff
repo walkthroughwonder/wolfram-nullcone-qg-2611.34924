@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v16.1 — Audit-Hardened & Refocused Core Edition): Simplicial Regge-Lichnerowicz Hessians, Curved P3 S^4 Christensen-Duff & Schwarzschild Sen Heat Kernels, 4D Whitney Maxwell, 3D Handle Surgery, 4D Lattice Yang-Mills & Reproducibility Capsule for arXiv:2611.34924"
+title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v16.1.1 — Audit-Hardened & Refocused Core Edition): Simplicial Regge-Lichnerowicz Hessians, Curved P3 S^4 Christensen-Duff & Schwarzschild Sen Heat Kernels, 4D Whitney Maxwell, 3D Handle Surgery, 4D Lattice Yang-Mills & Reproducibility Capsule for arXiv:2611.34924"
 message: "If you use this audit-hardened formalization, 3D/4D simplicial Regge-Einstein Hessians, curved P3 S^4 Christensen-Duff (-571/45) & radial P2 Schwarzschild Sen (+106/45) heat-kernel solvers, 4D Whitney Maxwell DEC, 3D orientable 1-handle surgery with F_p homology, 4D 8^4 SU(2)/SU(3) heat-bath simulations, 1D unitary polymer-LQC bounce, curved 4D causal sets, Lean 4 finite algebraic checks, or reproducibility capsule, please cite it as below."
 type: software
 authors:
@@ -11,7 +11,7 @@ repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.
 doi: "10.5281/zenodo.24602840"
 url: "https://doi.org/10.5281/zenodo.24602840"
 date-released: "2026-11-29"
-version: "16.1.0"
+version: "16.1.1"
 license: MIT
 keywords:
   - wolfram-physics

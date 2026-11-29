@@ -54,13 +54,13 @@ def render_figure23(r17a, r17b, theme="dark"):
     fig.subplots_adjust(left=0.125, right=0.975, top=0.880, bottom=0.072, wspace=0.28, hspace=0.31)
 
     fig.suptitle(
-        "Phase 17 (v16.0.0 Grand Finale): Lean 4.36.0 Kernel Proofs, Multi-Messenger Bounds & Unified Falsifiability Scorecard",
-        fontsize=12.8, fontweight="bold", color=fg, y=0.964
+        "Phase 17 (v16.1.1 Audit-Hardened): Lean 4.36.0 Finite Checks & Audited Multi-Messenger / Matter Scorecard",
+        fontsize=12.4, fontweight="bold", color=fg, y=0.964
     )
     fig.text(
         0.5, 0.931,
-        "Zero-sorry Lean 4.36.0 verification (28 theorems, 0 custom axioms)  |  LVK / LISA / ET, Fermi-LAT / LHAASO, Planck / LiteBIRD / CMB-S4, LHC / QES",
-        ha="center", va="center", fontsize=9.1, color=muted
+        "Zero-sorry Lean 4.36.0 (28 finite checks, 0 custom axioms)  |  Audited LVK / GRB Dispersion, Starobinsky CMB, SM/MSSM AS & Matched QES",
+        ha="center", va="center", fontsize=8.9, color=muted
     )
 
     for ax in axes.flat:
@@ -116,8 +116,8 @@ def render_figure23(r17a, r17b, theme="dark"):
     ax.set_yticklabels(labels_a, fontsize=8.2)
     ax.invert_yaxis()
     ax.set_xlim(0, 9.4)
-    ax.set_xlabel("Kernel-Verified Lean 4.36.0 Theorems (Total = 28)")
-    ax.set_title("(a) 17A: Lean 4.36.0 Proof & #print axioms Audit", fontweight="bold", pad=8)
+    ax.set_xlabel("Kernel-Verified Lean 4.36.0 Finite Checks (Total = 28)")
+    ax.set_title("(a) 17A: Lean 4.36.0 Finite Checks & #print axioms Audit", fontweight="bold", pad=8)
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right", frameon=True, facecolor=bg, edgecolor=spine_col,
               labelcolor=fg, fontsize=7.6, borderpad=0.55)
@@ -137,123 +137,97 @@ def render_figure23(r17a, r17b, theme="dark"):
     )
 
     # ========================================================================
-    # PANEL (b): 17B KERR SPIN-SHIELDING ECHO CUTOFF & GW/GRB DISPERSION BOUNDS
+    # PANEL (b): 17B AUDITED GW DISPERSION LATTICE BOUNDS & PARITY-PROTECTED LIV
+    # (Kerr 0.9354/0.9893 spin-shielding echo cutoff explicitly RETRACTED in v16.1)
     # ========================================================================
     ax = axes[0, 1]
-    chi_c_dir = r17b["simplicial_inputs_from_prior_phases"]["Phase_6A_chi_c_Dirichlet"]
-    chi_c_neu = r17b["simplicial_inputs_from_prior_phases"]["Phase_6A_chi_c_Neumann"]
-    chi_curve = np.array(r17b["channel1_gravitational_waves"]["kerr_62Msun_curve"]["chi"])
-    dt_curve = np.array(r17b["channel1_gravitational_waves"]["kerr_62Msun_curve"]["dt_echo_s"])
+    gw_rows = r17b["channel1_gravitational_waves"]["dispersion_bounds"]
+    xi2_gw = abs(r17b["simplicial_inputs_from_prior_phases"]["Phase_10A_xi2_gw"])
+    c_light = 2.99792458e8
+    f_grid = np.logspace(-2.2, 3.2, 200)
+    # Lattice spacing upper bound a_max(f) from 1.5*|xi2_gw|*(2*pi*f*a_max/c)^2 <= bound
+    a_lvk = (c_light / (2.0 * math.pi * f_grid)) * math.sqrt(3.0e-15 / (1.5 * xi2_gw))
+    a_et  = (c_light / (2.0 * math.pi * f_grid)) * math.sqrt(1.0e-17 / (1.5 * xi2_gw))
 
-    # Shaded Phase 6A stability regimes
-    ax.axvspan(0.0, chi_c_dir, color=c_emerald, alpha=0.10)
-    ax.axvspan(chi_c_dir, chi_c_neu, color=c_amber, alpha=0.18)
-    ax.axvspan(chi_c_neu, 1.01, color=c_rose, alpha=0.22)
+    ax.loglog(f_grid, a_lvk, color=c_cyan, linewidth=2.2, label=r"LVK bound ($|\Delta v_g/c| < 3\times 10^{-15}$)")
+    ax.loglog(f_grid, a_et,  color=c_emerald, linewidth=2.2, linestyle="--", label=r"ET / LISA bound ($|\Delta v_g/c| < 10^{-17}$)")
+    ax.fill_between(f_grid, a_lvk, 1e4, color=c_rose, alpha=0.12)
 
-    ax.axvline(chi_c_dir, color=c_amber, linestyle="--", linewidth=1.2)
-    ax.axvline(chi_c_neu, color=c_rose, linestyle="-", linewidth=1.4)
+    pts_b = [
+        (gw_rows[0], "GW170817\n(4.8 cm)", c_cyan, (10, 12)),
+        (gw_rows[2], "Einstein Tel.\n(0.28 mm)", c_emerald, (-66, -24)),
+        (gw_rows[3], "LISA\n(28 m)", c_amber, (8, -22)),
+    ]
+    for row, lbl, col, off in pts_b:
+        ax.scatter([row["f_Hz"]], [row["lattice_spacing_upper_bound_m"]], color=col, edgecolor=fg, s=72, zorder=6)
+        ax.annotate(lbl, xy=(row["f_Hz"], row["lattice_spacing_upper_bound_m"]), xytext=off,
+                    textcoords="offset points", fontsize=7.6, fontweight="bold", color=fg,
+                    arrowprops=dict(arrowstyle="->", color=col, lw=1.0))
 
-    # Plot curve split by regime (solid active, dashed shielded)
-    m_act = chi_curve <= chi_c_dir
-    m_mid = (chi_curve >= chi_c_dir) & (chi_curve <= chi_c_neu)
-    m_off = chi_curve >= chi_c_neu
-    ax.plot(chi_curve[m_act], dt_curve[m_act], color=c_cyan, linewidth=2.3,
-            label=r"Kerr echo delay $\Delta t_{\mathrm{echo}}(\chi)$ ($62\,M_\odot$)")
-    ax.plot(chi_curve[m_mid], dt_curve[m_mid], color=c_amber, linewidth=2.2, linestyle="--",
-            label="Partially shielded (Dirichlet off)")
-    ax.plot(chi_curve[m_off], dt_curve[m_off], color=c_rose, linewidth=2.0, linestyle=":",
-            label="Spin-shielded cutoff (echoes off)")
+    ax.set_xlim(5e-3, 2e3)
+    ax.set_ylim(2e-5, 2e3)
+    ax.set_xlabel("Gravitational-Wave Frequency $f$ [Hz]")
+    ax.set_ylabel(r"Max Discrete Lattice Spacing $a_{\max}$ [m]")
+    ax.set_title("(b) 17B: Audited GW Dispersion Bounds & Parity-Protected LIV", fontweight="bold", pad=8)
+    ax.legend(loc="upper right", frameon=True, facecolor=bg, edgecolor=spine_col, labelcolor=fg, fontsize=7.3)
 
-    # Mark GW150914 remnant (chi=0.68) and high-spin ET benchmark scaled to 62 Msun
-    gw15_chi = 0.68
-    gw15_dt = r17b["channel1_gravitational_waves"]["kerr_spin_shielding_echoes"][0]["dt_echo_s"]
-    ax.scatter([gw15_chi], [gw15_dt], color=c_emerald, edgecolor=fg, s=75, zorder=6)
-    ax.annotate(
-        f"GW150914 remnant\n($\\chi=0.68$, {gw15_dt*1000:.0f} ms)",
-        xy=(gw15_chi, gw15_dt), xytext=(0.41, 0.68),
-        fontsize=8.0, color=fg, fontweight="bold",
-        arrowprops=dict(arrowstyle="->", color=c_emerald, lw=1.1)
-    )
-
-    ax.text(chi_c_dir - 0.015, 2.75, f"Dirichlet off\n$\\chi_c={chi_c_dir:.4f}$",
-            ha="right", va="top", fontsize=7.6, color=c_amber, fontweight="bold")
-    ax.text(0.992, 0.14, f"Cutoff {chi_c_neu:.4f}",
-            ha="right", va="bottom", fontsize=7.3, color=c_rose, fontweight="bold", rotation=90)
-
-    ax.set_yscale("log")
-    ax.set_xlim(0.0, 1.01)
-    ax.set_ylim(0.068, 4.2)
-    ax.set_xlabel(r"Remnant Dimensionless Kerr Spin $\chi = a/M$")
-    ax.set_ylabel(r"Planck-Membrane Echo Delay $\Delta t_{\mathrm{echo}}$ [s]")
-    ax.set_title("(b) 17B: Kerr Spin-Shielding Cutoff & Parity-Protected LIV", fontweight="bold", pad=8)
-    ax.legend(loc="upper left", frameon=True, facecolor=bg, edgecolor=spine_col,
-              labelcolor=fg, fontsize=7.5)
-
-    # Compact LIV box cleanly below the curve in bottom-left open corridor
     liv_txt = (
-        "Parity-Protected Dispersion (Ph. 10A):\n"
-        "  Linear n=1 : xi_1 = 0 (passes Fermi/LHAASO)\n"
-        "  Quadratic  : xi_2 = -0.1974 (sub-luminal)\n"
-        "  GW170817   : |dv/c| = 3.4e-82 (+67 dec safe)\n"
-        "  GRB 221009A: E_QG2 = 2.75e19 GeV (+8.7 dec)"
+        "Audited Dispersion Channels (v16.1.1):\n"
+        "  Ch.1 GW170817 (Ph.10A xi2_gw=-0.1974):\n"
+        "       |dv_g/c|=3.4e-82 (+67 dec safe)\n"
+        "  Ch.2 GRB 090510 / 221009A (photons):\n"
+        "       xi_1=0; O(1) Planck ref (+8.3 dec)\n"
+        "  RETRACTION: Kerr 0.9354/0.9893 echo\n"
+        "       cutoff retracted (finite-box art.)"
     )
     ax.text(
         0.025, 0.035, liv_txt, transform=ax.transAxes, ha="left", va="bottom",
-        fontsize=7.2, family="monospace", color=fg,
-        bbox=dict(boxstyle="round,pad=0.38", facecolor=bg, edgecolor=c_cyan, linewidth=0.95, alpha=0.96)
+        fontsize=6.9, family="monospace", color=fg,
+        bbox=dict(boxstyle="round,pad=0.38", facecolor=bg, edgecolor=c_rose, linewidth=1.0, alpha=0.96)
     )
 
     # ========================================================================
-    # PANEL (c): 17B PRIMORDIAL CMB (n_s, r) FALSIFIABILITY WINDOW
+    # PANEL (c): 17B PRIMORDIAL CMB (n_s, r) — AUDITED STANDARD STAROBINSKY R^2
     # ========================================================================
     ax = axes[1, 0]
     c3 = r17b["channel3_cmb_polarization"]
     ns_pred = c3["n_s_simplicial_N55"]
     r_gr = c3["r_GR_N55"]
-    r_simp = c3["r_simplicial_xi2_N55"]
 
-    # Planck 2018 n_s bands (1-sigma & 2-sigma)
     ax.axvspan(0.9649 - 2*0.0042, 0.9649 + 2*0.0042, color=c_cyan, alpha=0.09, label=r"Planck 2018 $n_s$ ($1\sigma, 2\sigma$)")
     ax.axvspan(0.9649 - 0.0042, 0.9649 + 0.0042, color=c_cyan, alpha=0.16)
 
-    # BICEP/Keck BK18 excluded zone (r > 0.036)
     ax.axhspan(0.036, 0.12, color=c_rose, alpha=0.18)
     ax.axhline(0.036, color=c_rose, linewidth=1.4, linestyle="-")
     ax.text(0.950, 0.043, "BICEP/Keck BK18 Excluded (95% CL: r > 0.036)",
             fontsize=7.8, fontweight="bold", color=c_rose)
 
-    # CMB-S4 / LiteBIRD detection & falsification floors
     ax.axhline(0.0015, color=c_amber, linewidth=1.2, linestyle="--")
-    ax.text(0.9492, 0.00105, "Falsification floor: r < 0.0015 (95% CL) rules out Phase 15D R^2",
-            fontsize=7.4, color=c_amber, fontweight="bold")
+    ax.text(0.9492, 0.00105, "Falsification floor: r < 0.0015 (95% CL) rules out Starobinsky R^2",
+            fontsize=7.3, color=c_amber, fontweight="bold")
 
-    # Starobinsky R^2 slow-roll locus N_* in [45, 65]
     N_arr = np.linspace(45.0, 65.0, 120)
     ns_sr = 1.0 - 2.0 / N_arr
     r_sr = 12.0 / (N_arr ** 2)
     ax.plot(ns_sr, r_sr, color=c_slate, linewidth=2.0, linestyle="-.",
             label=r"Starobinsky $R^2$ locus ($N_* \in [45, 65]$)")
 
-    # Mark N=50 and N=60 ticks cleanly off the curve
     ax.scatter([1 - 2/50.0, 1 - 2/60.0], [12/50.0**2, 12/60.0**2], color=c_slate, s=30, zorder=5)
     ax.text(1 - 2/50.0 - 0.0040, 12/50.0**2 + 0.0009, "$N_*=50$", fontsize=7.6, color=muted)
     ax.text(1 - 2/60.0 + 0.0012, 12/60.0**2 - 0.0009, "$N_*=60$", fontsize=7.6, color=muted)
 
-    # Exact Phase-15D numerical Mukhanov-Sasaki simplicial point
-    ax.scatter([ns_pred], [r_simp], marker="*", s=220, color=c_emerald, edgecolor=fg,
-               linewidth=0.9, zorder=7, label=r"Phase 15D Simplicial ($\xi_2=-0.1974$)")
-
-    # Error bars illustrating CMB-S4 (sigma_r=0.0007)
-    ax.errorbar([ns_pred], [r_simp], yerr=[c3["cmbs4_sigma_r"]], fmt="none",
+    ax.scatter([ns_pred], [r_gr], marker="*", s=220, color=c_emerald, edgecolor=fg,
+               linewidth=0.9, zorder=7, label=r"Phase 15D Starobinsky $R^2$ (Planck $M_{\mathrm{UV}}$)")
+    ax.errorbar([ns_pred], [r_gr], yerr=[c3["cmbs4_sigma_r"]], fmt="none",
                 ecolor=c_emerald, elinewidth=1.6, capsize=4, zorder=6)
 
     ax.annotate(
-        f"Phase 15D Simplicial (N*=55)\n"
+        f"Phase 15D Starobinsky R^2 (N*=55)\n"
         f"n_s = {ns_pred:.5f} (0.026 sigma vs Planck)\n"
-        f"r = {r_simp:.5f} (+0.89% vs GR {r_gr:.5f})\n"
-        f"LiteBIRD: {c3['litebird_detection_snr']:.2f} sigma  |  CMB-S4: {c3['cmbs4_detection_snr']:.2f} sigma",
-        xy=(ns_pred, r_simp), xytext=(0.9495, 0.0098),
-        fontsize=7.3, color=fg,
+        f"r_GR = {r_gr:.6f} (Planck shift: 2.5e-13)\n"
+        f"v16.0 +0.89% retracted (was M_UV=14 H_*)",
+        xy=(ns_pred, r_gr), xytext=(0.9492, 0.0096),
+        fontsize=7.1, color=fg,
         bbox=dict(boxstyle="round,pad=0.35", facecolor=bg, edgecolor=c_emerald, linewidth=1.0, alpha=0.96),
         arrowprops=dict(arrowstyle="->", color=c_emerald, lw=1.2)
     )
@@ -263,62 +237,68 @@ def render_figure23(r17a, r17b, theme="dark"):
     ax.set_ylim(0.00078, 0.095)
     ax.set_xlabel(r"Scalar Spectral Index $n_s$ ($k_* = 0.05\,\mathrm{Mpc}^{-1}$)")
     ax.set_ylabel(r"Tensor-to-Scalar Ratio $r_{0.05}$")
-    ax.set_title("(c) 17B: Primordial CMB Falsifiability (Planck / BK18 / CMB-S4)", fontweight="bold", pad=8)
+    ax.set_title("(c) 17B: Audited CMB Polarization Plane (Standard $R^2$)", fontweight="bold", pad=8)
     ax.legend(loc="upper right", bbox_to_anchor=(0.99, 0.77), frameon=True, facecolor=bg,
-              edgecolor=spine_col, labelcolor=fg, fontsize=7.2)
+              edgecolor=spine_col, labelcolor=fg, fontsize=7.0)
 
     # ========================================================================
-    # PANEL (d): 17B/17C QES PAGE-TIME SPLIT & COLLIDER AS SCORECARD
+    # PANEL (d): 17B MATCHED-ENSEMBLE QES PAGE-TIME SPLIT & CORRECTED MSSM AS
     # ========================================================================
     ax = axes[1, 1]
     q = r17b["channel4_collider_and_qes"]["qes_page_time_split"]
+    tau_sen_micro = q["tau_page_sen_microcanonical_16_45"]
+    tau_bare = q["tau_page_bare"]
+    tau_lqg = q["tau_page_lqg_p8"]
+    dp_sen_micro = 100.0 * (tau_sen_micro - tau_bare)
+    dp_lqg = q["delta_tau_lqg_minus_bare_pct"]
+    dp_matched = 100.0 * (tau_sen_micro - tau_lqg)
+
     models_d = [
-        ("Pure-Grav. Sen\n(c_log = +2.379)", q["tau_page_sen_pure_grav_rf"], q["delta_tau_pure_grav_sen_minus_bare_pct"], c_emerald),
-        ("Full-SM + Sen\n(c_log = +1.565)", q["tau_page_sen_full_sm_rf"], q["delta_tau_full_sm_sen_minus_bare_pct"], c_cyan),
-        ("Bare BH (GR)\n(c_log = 0.000)", q["tau_page_bare"], 0.0, c_slate),
-        ("LQG SU(2)\n(c_log = -1.467)", q["tau_page_lqg_p8"], q["delta_tau_lqg_minus_bare_pct"], c_rose),
+        ("Sen Microcanonical\n(fixed-area +16/45)", tau_sen_micro, dp_sen_micro, c_emerald),
+        ("Bare BH (GR)\n(c_log = 0.000)", tau_bare, 0.0, c_slate),
+        ("LQG SU(2) Micro.\n(fixed-area -3/2)", tau_lqg, dp_lqg, c_rose),
     ]
     y_d = np.arange(len(models_d))
     taus = [m[1] for m in models_d]
     cols = [m[3] for m in models_d]
 
-    ax.plot([q["tau_page_bare"], q["tau_page_bare"]], [-0.30, 3.45],
+    ax.plot([tau_bare, tau_bare], [-0.30, 2.45],
             color=muted, linestyle="--", linewidth=1.1, zorder=2)
-    ax.barh(y_d, taus, height=0.52, color=cols, edgecolor=bg, linewidth=0.9, zorder=3)
+    ax.barh(y_d, taus, height=0.48, color=cols, edgecolor=bg, linewidth=0.9, zorder=3)
 
     for i, (_, tv, dpct, col) in enumerate(models_d):
         sign = "+" if dpct > 0 else ""
-        lbl = f"{tv:.4f} ({sign}{dpct:.2f}%)" if i != 2 else f"{tv:.4f} (ref)"
+        lbl = f"{tv:.4f} ({sign}{dpct:.2f}%)" if i != 1 else f"{tv:.4f} (ref)"
         ax.text(tv + 0.003, i, lbl, va="center", ha="left", fontsize=8.1, fontweight="bold", color=fg)
 
-    # Annotate total split Sen vs LQG cleanly above the dashed reference line
     ax.annotate(
-        "", xy=(q["tau_page_lqg_p8"], -0.46), xytext=(q["tau_page_sen_pure_grav_rf"], -0.46),
+        "", xy=(tau_lqg, -0.48), xytext=(tau_sen_micro, -0.48),
         arrowprops=dict(arrowstyle="<->", color=c_amber, lw=1.6)
     )
     ax.text(
-        0.5 * (q["tau_page_lqg_p8"] + q["tau_page_sen_pure_grav_rf"]), -0.58,
-        f"Pure-Grav Sen vs LQG: {q['delta_tau_pure_grav_sen_minus_lqg_pct']:.2f}%  |  Full-SM vs LQG: {q['delta_tau_full_sm_sen_minus_lqg_pct']:.2f}%",
-        ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=c_amber
+        0.5 * (tau_lqg + tau_sen_micro), -0.60,
+        f"Matched Microcanonical Split (167/90): +{dp_matched:.2f}% t_evap",
+        ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=c_amber
     )
 
     ax.set_yticks(y_d)
     ax.set_yticklabels([m[0] for m in models_d], fontsize=8.2)
     ax.invert_yaxis()
-    ax.set_xlim(0.56, 0.778)
-    ax.set_ylim(4.80, -0.88)
-    ax.set_xlabel(r"Quantum Extremal Surface Page Time $\tau_{\mathrm{Page}} / t_{\mathrm{evap}}$ ($s_0 = 100$)")
-    ax.set_title("(d) 17B: QES Page-Time Split & Collider AS Matter Bound", fontweight="bold", pad=8)
+    ax.set_xlim(0.56, 0.760)
+    ax.set_ylim(3.55, -0.92)
+    ax.set_xlabel(r"QES Toy-Model Page Time $\tau_{\mathrm{Page}} / t_{\mathrm{evap}}$ ($s_0 = 100$)")
+    ax.set_title("(d) 17B: Matched-Ensemble QES Split & Audited AS Matter Check", fontweight="bold", pad=8)
     ax.grid(axis="y", visible=False)
 
-    # Clean collider AS summary strip strictly inside Panel (d)
     col_txt = (
-        "Collider AS (Ph. 16D): N_D <= 3+2 N_V | m_H^2L = 130.5 GeV (LHC 125.3)\n"
-        "SM (B1=+1) & SM+3nu_R: PASS  |  MSSM (B1=+62) & 4th-gen: FALSIFIED"
+        "Audited AS Matter Check (Ph. 16D, v16.1.1):\n"
+        "  SM (N_S=4, B1=+1): FP g*=3.163 | m_H^2L = 130.5 GeV\n"
+        "  MSSM (N_S=98 real, B1=+111): FP RETAINED (g*=0.526)\n"
+        "  [v16.0 MSSM destruction & mixed 347/90 corrected]"
     )
     ax.text(
         0.50, 0.035, col_txt, transform=ax.transAxes, ha="center", va="bottom",
-        fontsize=6.9, family="monospace", color=fg,
+        fontsize=6.8, family="monospace", color=fg,
         bbox=dict(boxstyle="round,pad=0.35", facecolor=bg, edgecolor=c_violet, linewidth=1.0, alpha=0.96)
     )
 

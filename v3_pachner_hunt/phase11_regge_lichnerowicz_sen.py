@@ -696,9 +696,10 @@ def main():
         exe = SCRIPT_DIR / "wolfram_schwarzschild_sen"
         src = SCRIPT_DIR / "wolfram_schwarzschild_sen.cpp"
         subprocess.run(["c++", "-O3", "-std=c++20", "-Wall", "-Wextra", "-pthread", str(src), "-o", str(exe)], check=True)
-        subprocess.run([str(exe), "schw", "100", "2.4", "3.2", "1350", "20", "16", str(p11c_n100)], check=True)
-        subprocess.run([str(exe), "schw", "150", "2.4", "3.2", "1350", "20", "16", str(p11c_n150)], check=True)
-        subprocess.run([str(exe), "flat", "120", "2.0", "3.2", "1350", "20", "16", str(p11c_flat)], check=True)
+        # r_cut_est = 3.80 exceeds max cumulative integration radius r_cut = 3.67 (k_cut = 28), preventing outer mode truncation
+        subprocess.run([str(exe), "schw", "100", "2.4", "3.8", "1350", "20", "16", str(p11c_n100)], check=True)
+        subprocess.run([str(exe), "schw", "150", "2.4", "3.8", "1350", "20", "16", str(p11c_n150)], check=True)
+        subprocess.run([str(exe), "flat", "120", "2.0", "3.8", "1350", "20", "16", str(p11c_flat)], check=True)
 
     d11a = json.loads(p11a.read_text())
     d11b = json.loads(p11b.read_text())

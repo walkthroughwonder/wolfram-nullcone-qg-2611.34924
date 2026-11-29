@@ -303,16 +303,16 @@ def render_figure22(data, out_path, dark=True):
         ("Standard Model", 22.5, 12.0, "*", c_gold, (-86, -15)),
         ("SM+3nu_R", 24.0, 12.0, "^", c_green, (6, 8)),
         ("SU(5) GUT", 22.5, 24.0, "D", c_purple, (8, -4)),
-        ("MSSM (N_S=49)", 30.5, 12.0, "X", c_rose, (-16, -20)),
+        ("MSSM (N_S=98:\nFP retained g*=0.53)", 30.5, 12.0, "P", c_teal, (-52, -26)),
     ]
     for lbl, x, y, mk, col, off in pts_meta:
         sz = 145 if mk == "*" else 68
         ax.scatter([x], [y], marker=mk, s=sz, color=col, edgecolor=fg, lw=0.8, zorder=10)
         ax.annotate(lbl, (x, y), xytext=off, textcoords="offset points",
-                    fontsize=7.2, fontweight="bold", color=fg,
+                    fontsize=6.9, fontweight="bold", color=fg,
                     bbox=dict(boxstyle="round,pad=0.18", fc=box_bg, ec=col, alpha=0.88), zorder=11)
 
-    ax.text(35.0, 3.0, "No Physical\nUV NGFP\n(Destroyed)", fontsize=8.2, fontweight="bold",
+    ax.text(35.0, 3.0, "No Physical\nUV NGFP\n(N_S = 4 slice)", fontsize=7.9, fontweight="bold",
             color=c_rose, ha="center", va="center",
             bbox=dict(boxstyle="round,pad=0.3", fc=box_bg, ec=c_rose, alpha=0.90), zorder=8)
 

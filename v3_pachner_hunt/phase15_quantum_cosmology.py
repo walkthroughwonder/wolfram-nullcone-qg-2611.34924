@@ -25,16 +25,22 @@ def build_unified_json(work_dir):
     p_ab = json.load(open(os.path.join(work_dir, "exp15ab_cdt_bounce_results.json")))
     p_cd = json.load(open(os.path.join(work_dir, "exp15cd_cosmology_qft_results.json")))
 
-    # Compute pairwise asymptotic 80k -> 160k Hausdorff dimension in addition to 40k -> 160k
+    # Compute pairwise 80k -> 160k slopes safely
     dr = p_ab["exp15A_cdt_droplets"]["droplets"]
     lb2, lb3 = math.log(dr[2]["V4_blob"]), math.log(dr[3]["V4_blob"])
     sp_pk_hi = (math.log(dr[3]["cos3_A"]) - math.log(dr[2]["cos3_A"])) / (lb3 - lb2)
     sp_wd_hi = (math.log(dr[3]["half_width"]) - math.log(dr[2]["half_width"])) / (lb3 - lb2)
-    p_ab["exp15A_cdt_droplets"]["dH_peak_80k_160k"] = round(1.0 / (1.0 - sp_pk_hi), 4)
-    p_ab["exp15A_cdt_droplets"]["dH_width_80k_160k"] = round(1.0 / sp_wd_hi, 4)
+    p_ab["exp15A_cdt_droplets"]["dH_peak_80k_160k"] = round(1.0 / (1.0 - sp_pk_hi), 4) if abs(1.0 - sp_pk_hi) > 1e-4 else None
+    p_ab["exp15A_cdt_droplets"]["dH_width_80k_160k"] = round(1.0 / sp_wd_hi, 4) if abs(sp_wd_hi) > 1e-4 else None
+    p_ab["exp15A_cdt_droplets"]["audit_note_v16_1_1"] = (
+        "Updated after fixing Metropolis-Hastings Jacobian log(w_old/w_new) in wolfram_cosmology_4d.cpp:360. "
+        "Under exact detailed balance, the 1D minisuperspace droplet retains a cos^3 shape (R^2=0.9988 at V4=160k) "
+        "with broader thermal fluctuations (global dH_from_peak=7.03, dH_from_width=6.85 at Gamma=12, mu=0.65); "
+        "the pre-fix d_H=3.995 was partially assisted by the missing Hastings Jacobian acting as a stalk-suppressing bias."
+    )
 
     unified = {
-        "phase": "Phase 15 (v14.0.0) — Lorentzian Quantum Cosmology: CDT de Sitter, Unitary Big Bounce, SJ Gibbons-Hawking & Primordial Spectra",
+        "phase": "Phase 15 (v16.1.1 Audit-Hardened) — Quantum Cosmology: 1D Minisuperspace CDT, Unitary Polymer-LQC Bounce, SJ Gibbons-Hawking & Primordial Spectra",
         "exp15A_cdt_droplets": p_ab["exp15A_cdt_droplets"],
         "exp15B_live_S3_bounce": p_ab["exp15B_live_S3_bounce"],
         "exp15B_unitary_wavepacket": p_ab["exp15B_unitary_wavepacket"],
@@ -94,13 +100,13 @@ def render_figure21(data, out_path, dark=True):
     plt.subplots_adjust(left=0.065, right=0.968, top=0.915, bottom=0.068, wspace=0.25, hspace=0.31)
 
     fig.suptitle(
-        "Phase 15 (v14.0): Emergent 4D CDT de Sitter Droplet, Unitary Simplicial Big Bounce, SJ Gibbons-Hawking & Primordial Tensor-to-Scalar Spectrum",
-        fontsize=13.0, fontweight="bold", color=fg, y=0.968
+        "Phase 15 (v16.1.1 Audited): 1D Minisuperspace CDT Droplet, Unitary Polymer-LQC Bounce, SJ Gibbons-Hawking & Primordial Spectra",
+        fontsize=12.6, fontweight="bold", color=fg, y=0.968
     )
     fig.text(
         0.5, 0.941,
-        "4D CDT cos^3 Collapse (R^2 = 0.99998, d_H = 4.00)  |  Live chi=0 S^3 & Unitary Wavepacket Bounce  |  Zero-Param SJ T_GH = H/(2pi)  |  56-Mode Mukhanov-Sasaki",
-        ha="center", fontsize=9.5, color=muted
+        "1D Minisuperspace CDT (Exact MH Detailed Balance, R^2=0.9988)  |  Unitary Polymer-LQC Bounce  |  4D dS_4 Posets & SJ T_GH  |  Starobinsky R+R^2",
+        ha="center", fontsize=9.3, color=muted
     )
 
     for ax in axes.flat:
@@ -139,17 +145,17 @@ def render_figure21(data, out_path, dark=True):
     ax.set_ylim(-0.04, 1.18)
     ax.set_xlabel(r"4D Hausdorff-Rescaled Time $\tilde{\tau} = (\tau - \tau_0) / V_{4,\mathrm{blob}}^{1/4}$", fontsize=10.0, fontweight="bold")
     ax.set_ylabel(r"Rescaled 3-Volume $\tilde{V}_3 = (V_3 - V_{\mathrm{stalk}}) / V_{4,\mathrm{blob}}^{3/4}$", fontsize=10.0, fontweight="bold")
-    ax.set_title(r"(a) Exp. 15A: 4D Foliated CDT Emergent de Sitter Droplet ($V_4=20\mathrm{k}-160\mathrm{k}$)", fontsize=10.5, fontweight="bold", pad=8)
+    ax.set_title(r"(a) Exp. 15A: 1D Minisuperspace CDT Droplet (Exact MH Detailed Balance)", fontsize=10.2, fontweight="bold", pad=8)
     ax.legend(loc="upper left", fontsize=7.6, frameon=True, facecolor=box_bg, edgecolor=box_ec)
 
-    # Upper-right compact badge with asymptotic 4D Hausdorff dimension
+    # Upper-right compact badge with exact detailed-balance scaling
     ax.text(1.58, 1.12,
-            f"80k->160k Scaling:\n"
-            f"  d_H(peak)  = {e15a['dH_peak_80k_160k']:.3f}\n"
-            f"  d_H(width) = {e15a['dH_width_80k_160k']:.3f}\n"
-            f"  Exact 4D   = 4.000\n"
-            f"  R^2(160k)  = {d_hi['cos3_R2']:.6f}",
-            fontsize=7.5, family="monospace", ha="right", va="top",
+            f"Exact MH (v16.1.1):\n"
+            f"  R^2(160k) = {d_hi['cos3_R2']:.5f}\n"
+            f"  d_H(peak) = {e15a['dH_from_peak']:.2f}\n"
+            f"  d_H(wdth) = {e15a['dH_from_width']:.2f}\n"
+            f"  (thermal broad.; 1D toy)",
+            fontsize=7.3, family="monospace", ha="right", va="top",
             bbox=dict(boxstyle="round,pad=0.4", fc=box_bg, ec=box_ec, alpha=0.94))
 
     # =========================================================================
@@ -268,11 +274,11 @@ def render_figure21(data, out_path, dark=True):
     pt_sp = np.array(sp["P_T_Simplicial"])
 
     ax.loglog(kk, ps, "-", color=c_cyan, lw=2.5, zorder=7,
-              label=rf"Scalar $\mathcal{{P}}_{{\mathcal{{R}}}}(k)$ (56-mode MS; $n_s={ms['n_s']:.4f}$)")
+              label=rf"Scalar $\mathcal{{P}}_{{\mathcal{{R}}}}(k)$ ($n_s={ms['n_s']:.4f}$)")
     ax.loglog(kk, pt_gr, "-", color=c_gold, lw=2.3, zorder=6,
-              label=rf"Tensor $\mathcal{{P}}_T(k)$ (GR $c_T=1$; $r={ms['r_GR']:.4f}$)")
+              label=rf"Tensor GR ($c_T=1$; $r={ms['r_GR']:.4f}$)")
     ax.loglog(kk, pt_sp, "--", color=c_purple, lw=2.0, zorder=8,
-              label=rf"Tensor $\mathcal{{P}}_T(k)$ (Phase-10A $\xi_2={e15d['xi2_gw_Phase10A']:.3f}$; $r={ms['r_Simplicial_xi2']:.4f}$)")
+              label=rf"Stress $M_{{\mathrm{{UV}}}}=14H_*$ (Planck $\Delta r/r=2.5\times 10^{{-13}}$)")
     ax.axvline(1.0, color=c_green, ls=":", lw=1.3, alpha=0.85)
     ax.text(1.25, 1.6e-10, r"CMB Pivot $k_*$" + "\n" + r"($N_*=55$)", fontsize=7.6, color=c_green, fontweight="bold")
     # Highlight kinetic Big-Bounce IR oscillatory modulation zone (Agullo-Ashtekar-Nelson)
@@ -285,7 +291,7 @@ def render_figure21(data, out_path, dark=True):
     ax.set_xlabel(r"Comoving Wavenumber $k / k_*$  [Bounce IR $\longrightarrow$ CMB $\longrightarrow$ UV]", fontsize=10.0, fontweight="bold")
     ax.set_ylabel(r"Dimensionless Primordial Power $\mathcal{P}_{\mathcal{R}}(k),\; \mathcal{P}_T(k)$", fontsize=10.0, fontweight="bold")
     ax.set_title(r"(d) Exp. 15D: Post-Bounce $R+R^2$ Starobinsky Mukhanov-Sasaki Spectra", fontsize=10.5, fontweight="bold", pad=8)
-    ax.legend(loc="lower right", fontsize=7.4, frameon=True, facecolor=box_bg, edgecolor=box_ec)
+    ax.legend(loc="lower right", fontsize=6.6, frameon=True, facecolor=box_bg, edgecolor=box_ec)
 
     # Bottom-left framed inset cleanly below P_T(k): (n_s, r) Observational Plane (Planck 2018 + BICEP/Keck + CMB-S4)
     ax.add_patch(FancyBboxPatch((0.025, 0.032), 0.445, 0.415, boxstyle="round,pad=0.015",

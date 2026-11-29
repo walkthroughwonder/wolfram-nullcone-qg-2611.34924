@@ -237,11 +237,12 @@
         "dt_obs_limit_s": 0.859,
         "generic_n1_Planck_dt_s": 1.1633589467059737,
         "simplicial_n1_pred_s": 0.0,
-        "simplicial_n2_pred_s": 1.2758521484623491e-18,
-        "E_QG2_simplicial_GeV": 2.748219928653318e+19,
+        "planck_O1_photon_n2_benchmark_s": 6.464726469855625e-18,
+        "E_QG2_photon_O1_benchmark_GeV": 1.2208901282098643e+19,
+        "photon_dispersion_note": "Conservative O(1) Planck-scale photon benchmark (|xi_2^gamma|=1); graviton xi_2^gw is NOT applied to photons.",
         "E_QG2_obs_lower_limit_GeV": 130000000000.0,
-        "safety_margin_EQG2_decades": 8.33,
-        "status": "PASS (parity-protected xi_1=0; n=2 safe)"
+        "safety_margin_EQG2_decades": 7.97,
+        "status": "PASS (parity xi_1=0; O(1) Planck n=2 photon benchmark safe)"
       },
       {
         "source": "GRB 221009A (LHAASO)",
@@ -252,11 +253,12 @@
         "dt_obs_limit_s": 10.0,
         "generic_n1_Planck_dt_s": 76.20850070507986,
         "simplicial_n1_pred_s": 0.0,
-        "simplicial_n2_pred_s": 2.5855128971335887e-14,
-        "E_QG2_simplicial_GeV": 2.748219928653318e+19,
+        "planck_O1_photon_n2_benchmark_s": 1.310076068327902e-13,
+        "E_QG2_photon_O1_benchmark_GeV": 1.2208901282098643e+19,
+        "photon_dispersion_note": "Conservative O(1) Planck-scale photon benchmark (|xi_2^gamma|=1); graviton xi_2^gw is NOT applied to photons.",
         "E_QG2_obs_lower_limit_GeV": 60000000000.0,
-        "safety_margin_EQG2_decades": 8.66,
-        "status": "PASS (parity-protected xi_1=0; n=2 safe)"
+        "safety_margin_EQG2_decades": 8.31,
+        "status": "PASS (parity xi_1=0; O(1) Planck n=2 photon benchmark safe)"
       },
       {
         "source": "CTA Future TeV GRB",
@@ -267,11 +269,12 @@
         "dt_obs_limit_s": 1.0,
         "generic_n1_Planck_dt_s": 1248.2388691629446,
         "simplicial_n1_pred_s": 0.0,
-        "simplicial_n2_pred_s": 1.3686263512743042e-12,
-        "E_QG2_simplicial_GeV": 2.748219928653318e+19,
+        "planck_O1_photon_n2_benchmark_s": 6.934812165412925e-12,
+        "E_QG2_photon_O1_benchmark_GeV": 1.2208901282098643e+19,
+        "photon_dispersion_note": "Conservative O(1) Planck-scale photon benchmark (|xi_2^gamma|=1); graviton xi_2^gw is NOT applied to photons.",
         "E_QG2_obs_lower_limit_GeV": 500000000000.0,
-        "safety_margin_EQG2_decades": 7.74,
-        "status": "PASS (parity-protected xi_1=0; n=2 safe)"
+        "safety_margin_EQG2_decades": 7.39,
+        "status": "PASS (parity xi_1=0; O(1) Planck n=2 photon benchmark safe)"
       }
     ]
   },

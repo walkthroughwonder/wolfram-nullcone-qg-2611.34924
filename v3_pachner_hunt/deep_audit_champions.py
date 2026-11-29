@@ -611,11 +611,22 @@ def make_figure_8(evo, audited, theme_name, out_path, dpi):
 
 def main():
     t0 = time.time()
-    with open(os.path.join(SCRIPT_DIR, "evolution_results.json")) as fp:
-        evo = json.load(fp)
-
-    # Deduplicate and select Top 20 evolved rules for merciless high-res deep audit
-    candidates = evo["top40"][:20]
+    evo_path = os.path.join(SCRIPT_DIR, "evolution_results.json")
+    audit_path = os.path.join(SCRIPT_DIR, "deep_audit_results.json")
+    evo = None
+    prev_meta = {}
+    if os.path.exists(evo_path):
+        with open(evo_path) as fp:
+            evo = json.load(fp)
+        candidates = evo["top40"][:20]
+    elif os.path.exists(audit_path):
+        # Standalone reproducibility mode when Stage-1 evolution_results.json is not stored
+        with open(audit_path) as fp:
+            prev_meta = json.load(fp)
+        candidates = prev_meta["champions"][:20]
+        print("  [standalone] evolution_results.json absent; loading 20 archived champions from deep_audit_results.json")
+    else:
+        raise FileNotFoundError(f"Neither {evo_path} nor {audit_path} exists.")
     print(f"=== PHASE 3 STAGE 2: Deep Audit of Top {len(candidates)} Champions (N -> 550, 3 seeds, Exact W1 OR, True C_MW) ===")
 
     audited = []
@@ -665,8 +676,8 @@ def main():
             "family": fam,
             "lhs": LHS_FAMILIES[fam]["lhs"],
             "rhs": cand["rhs"],
-            "stage1_d_mm": cand["d_mm"],
-            "stage1_d_H": cand["d_H"],
+            "stage1_d_mm": cand.get("d_mm", cand.get("stage1_d_mm")),
+            "stage1_d_H": cand.get("d_H", cand.get("stage1_d_H")),
             "n_ev_550": primary["n_ev"],
             "n_gcc_550": primary["n_gcc"],
             "d_mm_550": round(primary["d_mm"], 3),
@@ -704,16 +715,17 @@ def main():
     with open(os.path.join(SCRIPT_DIR, "deep_audit_results.json"), "w") as fp:
         json.dump({
             "elapsed_sec": round(time.time() - t0, 2),
-            "total_screened": evo["total_tested"],
-            "total_valid": evo["total_valid"],
+            "total_screened": evo["total_tested"] if evo is not None else prev_meta.get("total_screened", 40400),
+            "total_valid": evo["total_valid"] if evo is not None else prev_meta.get("total_valid", 11626),
+            "wl_hash_fix_v16_1": "Undirected bipartite incidence graph (replaces topology-blind DiGraph sink bug)",
             "champions": audited,
         }, fp, indent=2)
 
-    # Generate dark figure in artifact dir & release_bundle, and 300-DPI print figure in release_bundle!
-    f8_art = make_figure_8(evo, audited, "dark", os.path.join(ARTIFACT_DIR, "fig8_phase3_10k_rule_hunt.png"), dpi=220)
-    f8_dark = make_figure_8(evo, audited, "dark", os.path.join(RELEASE_DIR, "figures", "dark", "fig8_phase3_10k_rule_hunt.png"), dpi=180)
-    f8_print = make_figure_8(evo, audited, "print", os.path.join(RELEASE_DIR, "figures", "print", "fig8_phase3_10k_rule_hunt_print.png"), dpi=300)
-    print(f"\nSaved figures:\n  {f8_art}\n  {f8_dark}\n  {f8_print}")
+    if evo is not None:
+        f8_art = make_figure_8(evo, audited, "dark", os.path.join(ARTIFACT_DIR, "fig8_phase3_10k_rule_hunt.png"), dpi=220)
+        f8_dark = make_figure_8(evo, audited, "dark", os.path.join(RELEASE_DIR, "figures", "dark", "fig8_phase3_10k_rule_hunt.png"), dpi=180)
+        f8_print = make_figure_8(evo, audited, "print", os.path.join(RELEASE_DIR, "figures", "print", "fig8_phase3_10k_rule_hunt_print.png"), dpi=300)
+        print(f"\nSaved figures:\n  {f8_art}\n  {f8_dark}\n  {f8_print}")
     print(f"Total deep-audit time: {time.time() - t0:.1f}s")
 
 

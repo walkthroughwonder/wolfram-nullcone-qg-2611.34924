@@ -549,16 +549,14 @@ def run_exp16d_sm_asymptotic_safety(bundle_dir):
             r0_sh = float(seeds["shifted4_free_ratios"]["r0"])
             r2_sh = float(seeds["shifted4_free_ratios"]["r2"])
 
-    # Phase-11C simplicial Sen pure-gravity c_log for 16D-3
-    clog_grav_rf, clog_grav_free = 2.37915, 2.32375
-    p11_path = os.path.join(bundle_dir, "phase11_regge_lichnerowicz_sen.json")
-    if os.path.exists(p11_path):
-        p11 = json.load(open(p11_path))
-        s11 = p11.get("exp11C_schwarzschild_sen", {})
-        if "c_log_RF" in s11:
-            clog_grav_rf = float(s11["c_log_RF"])
-        if "c_log_FREE" in s11:
-            clog_grav_free = float(s11["c_log_FREE"])
+    # Phase-11C simplicial Sen pure-gravity c_log for 16D-3 (strict load from live archive; no silent fallback!)
+    p11_path = os.path.join(bundle_dir, "phase11_lichnerowicz_sen_results.json")
+    if not os.path.exists(p11_path):
+        raise FileNotFoundError(f"Required Phase 11 archive missing: {p11_path}")
+    p11 = json.load(open(p11_path))
+    hk11 = p11["exp11C"]["part2_heat_kernel"]
+    clog_grav_rf = float(hk11["asymptotic_ricci_flat"]["c_log_Schw"])
+    clog_grav_free = float(hk11["asymptotic_free"]["c_log_Schw"])
 
     # 16D-1: Benchmark theories (Continuum vs Phase-11B Simplicial vol_pinned & shifted4_free)
     # Note: N_S counts REAL scalar degrees of freedom (SM Higgs doublet = 4 real;
