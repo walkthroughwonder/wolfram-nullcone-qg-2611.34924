@@ -1,16 +1,34 @@
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v12.0.0` — Tier II Capstone)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (`v13.0.0` — Tier III Launch)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602840.svg)](https://doi.org/10.5281/zenodo.24602840)
 
-**C++20 4D Pachner ($`V=10^5`$), Spin-2 GWs, Simplicial Sen ($`+106/45`$), SJ Hawking Radiation, Multiway Lorentzian Path Integral, Live 4D Wormhole Surgery & Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$ for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
+**Simplicial RG Phase Diagram, $`L=20`$ Wilsonian Blocking, Wetterich FRG Asymptotic Safety, 4-Way UV Dimensional Reduction & Tier I–II Quantum Gravity Suite for Chandrasekaran ([arXiv:2611.34924](https://arxiv.org/abs/2611.34924))**
 
-> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v12.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines (6):** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp), [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp), [`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp) & [`wolfram_multiway_wormhole.cpp`](v3_pachner_hunt/wolfram_multiway_wormhole.cpp) &nbsp;|&nbsp; **Phases 3–13:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
+> **Zenodo Concept DOI (always latest):** [`10.5281/zenodo.24602840`](https://doi.org/10.5281/zenodo.24602840) &nbsp;|&nbsp; **Compiled v13.0 Paper (PDF):** [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) &nbsp;|&nbsp; **LaTeX:** [`paper.tex`](paper.tex) &nbsp;|&nbsp; **C++20 Engines (7):** [`wolfram_pachner_4d.cpp`](v3_pachner_hunt/wolfram_pachner_4d.cpp), [`wolfram_spin2_gw_4d.cpp`](v3_pachner_hunt/wolfram_spin2_gw_4d.cpp), [`wolfram_lichnerowicz_s4_p3.cpp`](v3_pachner_hunt/wolfram_lichnerowicz_s4_p3.cpp), [`wolfram_schwarzschild_sen.cpp`](v3_pachner_hunt/wolfram_schwarzschild_sen.cpp), [`wolfram_choptuik_14_horizon.cpp`](v3_pachner_hunt/wolfram_choptuik_14_horizon.cpp), [`wolfram_multiway_wormhole.cpp`](v3_pachner_hunt/wolfram_multiway_wormhole.cpp) & [`wolfram_rg_phase_diagram.cpp`](v3_pachner_hunt/wolfram_rg_phase_diagram.cpp) &nbsp;|&nbsp; **Phases 3–14:** [`v3_pachner_hunt/`](v3_pachner_hunt/) &nbsp;|&nbsp; **Wolfram Language:** [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl)
 
-This repository contains the complete **v12.0.0 (Tier II Capstone)** working paper, Overleaf-ready LaTeX source, six standalone zero-dependency C++20 engines, reproducible Python & Wolfram Language simulation suites, and all nineteen figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
+This repository contains the complete **v13.0.0 (Tier III Launch)** working paper, Overleaf-ready LaTeX source, seven standalone zero-dependency C++20 engines, reproducible Python & Wolfram Language simulation suites, and all twenty figures formalizing, analyzing, repairing, and extending Venkatesa Chandrasekaran's *"An algebraic quantization of gravity from the null cone"* (`arXiv:2611.34924`, submitted 25 Nov 2026) within the **Wolfram Physics Project**.
 
 ---
 
-## What's New in `v12.0.0` (Phase 13 — Tier II Capstone: Lorentzian Multiway Path Integral, Live 4D Wormhole Surgery, Replica-Wormhole Saddles & Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$)
+## What's New in `v13.0.0` (Phase 14 — Tier III Launch: Non-Perturbative RG Flow, Simplicial Phase Diagram & Hysteresis Audit, Live $`L=20`$ Wilsonian Blocking, Wetterich FRG Asymptotic Safety & 4-Way UV Dimensional Reduction)
+
+### Phase 14 — Launching Tier III: From Discrete Simplicial Phase Diagrams to Asymptotic Safety (Section 20, Fig. 20)
+- **Experiment 14A — 2D Non-Perturbative Simplicial Pachner Phase Diagram & First-Order Hysteresis Discovery (C++20):**
+  - Our compiled 16-thread C++20 engine ([`wolfram_rg_phase_diagram.cpp`](v3_pachner_hunt/wolfram_rg_phase_diagram.cpp), `9.70s`) evolves `206/206` closed $`\chi\equiv 0`$, `0`-tear 3-torus triangulations (`6×11 = 66` phase-diagram points on $`L=6`$ + `140` 4-volume $`L\in\{5,6,7,8\}`$ FSS & Cold/Hot hysteresis runs) via exact detailed-balance `2-3`/`3-2` moves under $`S[\mathcal{M}] = \mu_{\mathrm{eff}} T + \beta_{R^2}\sum_e(d_e - d_0)^2`$.
+  - **2D Phase Boundary:** Simplex density $`\rho_T = T/V`$ cleanly separates **Phase A (Crumpled, $`\rho_T \to 24.0`$, $`\max d_e/\bar d_e \approx 5.0`$)** from **Phase C/B (Extended Delaunay / Minimal, $`\rho_T \approx 6.0\text{–}8.5`$)** along a linear boundary **$`\mu_c(\beta_{R^2}) \approx 1.693 - 4.948\,\beta_{R^2}`$**.
+  - **Widening First-Order EDT Hysteresis Barrier:** Matched Cold-start ($`\rho_T(0)=6`$) vs. Hot-start ($`\rho_T(0)\approx 24`$) audits at $`L=6`$ (`3.46M` thermalization moves each) reveal a **first-order hysteresis jump widening $`5.65\times`$** from **`3.105`** ($`\beta_{R^2}=0.00`$) and **`3.678`** ($`\beta_{R^2}=0.14`$) to **`14.019`** ($`\beta_{R^2}=0.35`$) and **`17.544`** ($`\beta_{R^2}=0.50`$), directly reproducing the classic Euclidean Dynamical Triangulations (EDT) first-order barrier (`Laiho–Coumbe 2011`) and showing why a continuous lattice fixed point requires causal foliation (CDT) or volume-changing measure terms.
+- **Experiment 14B — Phase-Resolved Dual $`d_S(t)`$ & Live $`L=20`$ ($`V=8{,}000`$) Real-Space Wilsonian RG Blocking:**
+  - Dual random-walk spectral dimension separates **Crumpled Phase A** ($`L=10, T=24{,}000`$, runaway **$`d_S \to 4.069`$** in 3D!) from **Extended Phase C** ($`L=20, V=8{,}000, T=51{,}849`$, clean continuum 3D plateau **$`d_S: 2.065 \to 3.067 \to 3.050`$**) and **Minimal Phase B** ($`d_S \to 3.018`$).
+  - Coarse-graining local vertex deficit curvature over `320` unwrapped geodesic balls ($`b=1\dots 6`$, $`\langle V_{\mathrm{ball}}\rangle = 16.0 \to 2{,}091.0`$, $`k = 1/b`$) directly on the live $`L=20`$ Phase-C manifold extracts an effective Newton coupling $`g_{\mathrm{eff}}(k) = k^2\,\mathrm{Var}(R_b)\langle V_{\mathrm{ball}}\rangle`$ scaling as **$`g_{\mathrm{eff}}(k) \propto k^{2.11}`$** ($`b=1\dots 4`$; $`k^{2.25}`$ all 6), closely tracking canonical 4D Einstein–Hilbert Gaussian IR running $`g(k) = G_0 k^{2.00}`$ (`FRG Type-IIa slope = 1.9985`).
+- **Experiment 14C — Phase-11B Simplicial-Seeded Wetterich Functional RG (2-Coupling EH & 3-Coupling $`R+R^2`$):**
+  - Solving the exact 4D Type-I Litim Wetterich FRG ([`exp14cd_asymptotic_safety_rg.py`](v3_pachner_hunt/exp14cd_asymptotic_safety_rg.py)) reproduces the continuum UV Non-Gaussian Fixed Points to machine precision (**EH harmonic:** $`g_* = 0.70732, \lambda_* = 0.19320, \theta_{1,2} = 1.4753 \pm 3.0432i`$, res `2.7e-16`; **$`R+R^2`$ $`S^4`$ Landau–DeWitt:** $`g_* = 1.4833, \lambda_* = 0.1222, \beta_{R^2}^* = +0.001587`$, **3 UV-relevant directions** $`\theta_{1,2} = 1.6452 \pm 2.2958i, \theta_3 = 37.565`$, res `8.0e-17`).
+  - Seeding the heat-kernel traces $`(B_0, B_2, B_4)`$ with our live **Phase-11B** curved $`P_3`$ simplicial $`S^4`$ measurements preserves all UV-attractive spiral directions with tiny shifts (**`vol_pinned`**: **`-0.05%`** on $`g_*`$ in EH; **`+0.13%`** on $`g_*`$, **`+0.06%`** on $`\beta_{R^2}^*`$, **`+0.19%`** on $`\mathrm{Re}\,\theta_{1,2}`$ in $`R+R^2`$), generating the full **Type-Ia (AdS) / Type-IIa (asymptotically flat GR separatrix) / Type-IIIa (de Sitter)** phase portrait.
+- **Experiment 14D — 4-Way UV Dimensional-Reduction Synthesis ($`d_{\mathrm{eff}}: 2 \to 4`$):**
+  - Aligning four independent UV $`\to`$ IR flows on a common scale $`\log_{10}(\ell/\ell_{\mathrm{UV}})`$: (1) Wetterich FRG Type-IIa $`4/(1-\eta_N/2)`$ (**`2.000 → 4.000`**), (2) live foliated CDT Phase C $`1+d_S^{(3\mathrm{D})}`$ (**`2.50 → 4.07`** at $`V=8\mathrm{k}`$; **`2.36 → 4.13`** at Phase-9A $`V=97\mathrm{k}`$), (3) live 3-decade Alexandrov posets $`d_{\mathrm{MM}}^{\mathrm{loc}}`$ (**`1.87 → 3.75`**, $`d_\infty = 4.28 \pm 0.03`$, `288k` events), and (4) Chandrasekaran / Phase-6D corner Weyl–Nyquist scaling **$`d_{\mathrm{corner}} = 1/\alpha = 2.069`$** ($`\alpha = 0.4834`$, $`\xi_{\mathrm{FE}} = 0.0198 \pm 0.0007`$) — cleanly contrasting the Crumpled Phase-A runaway control (`5.10`).
+
+---
+
+## Recap of `v12.0.0` (Phase 13 — Tier II Capstone: Lorentzian Multiway Path Integral, Live 4D Wormhole Surgery, Replica-Wormhole Saddles & Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$)
 
 ### Phase 13 — Completing Tier II (Phases 10–13): Multi-History Interference, Topology Change & Null-State Quotient (Section 19, Fig. 19)
 - **Experiment 13A — Live `8,192`-History Multiway Lorentzian Regge Path Integral & Holomorphic Picard–Lefschetz Thimble Flow:**
@@ -147,22 +165,27 @@ This repository contains the complete **v12.0.0 (Tier II Capstone)** working pap
 
 | Path | Description |
 | :--- | :--- |
-| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v12.0 working paper (all 19 figures, 44 references — Tier II Complete) |
+| [`wolfram_nullcone_2611_34924.pdf`](wolfram_nullcone_2611_34924.pdf) | Compiled v13.0 working paper (all 20 figures, 49 references — Tier III Launch) |
 | [`paper.tex`](paper.tex) & [`references.bib`](references.bib) | Overleaf-ready LaTeX source & BibTeX database |
 | [`paper_print.html`](paper_print.html) | Print-HTML/KaTeX source used to generate the PDF via headless Chrome |
 | [`run_all_simulations.py`](run_all_simulations.py) & [`results_summary.json`](results_summary.json) | Phase 1 baseline suite (Figures 1–4) & verified JSON summary |
 | [`run_v2_sprints.py`](run_v2_sprints.py) & [`v2_sprints_summary.json`](v2_sprints_summary.json) | Phase 2 Sprints A–C suite (Figures 5–7) & verified JSON summary |
-| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–13 scripts, 6 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`, `wolfram_choptuik_14_horizon.cpp`, `wolfram_multiway_wormhole.cpp`) & raw JSON results (Figs. 8–19) |
+| [`v3_pachner_hunt/`](v3_pachner_hunt/) | Phases 3–14 scripts, 7 compiled C++20 engines (`wolfram_pachner_4d.cpp`, `wolfram_spin2_gw_4d.cpp`, `wolfram_lichnerowicz_s4_p3.cpp`, `wolfram_schwarzschild_sen.cpp`, `wolfram_choptuik_14_horizon.cpp`, `wolfram_multiway_wormhole.cpp`, `wolfram_rg_phase_diagram.cpp`) & raw JSON results (Figs. 8–20) |
 | [`wolfram_nullcone_formalization.wl`](wolfram_nullcone_formalization.wl) | Standalone Wolfram Language verification package |
-| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 19 figures in dark presentation & 300-DPI print themes |
+| [`figures/dark/`](figures/dark/) & [`figures/print/`](figures/print/) | All 20 figures in dark presentation & 300-DPI print themes |
 | [`LICENSE`](LICENSE) & [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) | MIT License (code) and CC-BY 4.0 notice (manuscript, docs & figures) |
 | [`CITATION.cff`](CITATION.cff) & [`.gitattributes`](.gitattributes) | Machine-readable citation metadata & GitHub Linguist classification |
 
 ---
 
-## Visual Summary (All 19 Reproducible Figures)
+## Visual Summary (All 20 Reproducible Figures)
 
-### Phase 13 Figure (New in `v12.0.0` — Tier II Capstone)
+### Phase 14 Figure (New in `v13.0.0` — Tier III Launch)
+
+#### Figure 20 — Phase 14: 2D Simplicial Pachner Phase Diagram & Hysteresis Audit, Live $`L=20`$ Wilsonian RG Blocking, Simplicial-Seeded Wetterich FRG & 4-Way UV Dimensional Reduction
+![Figure 20](figures/dark/fig20_phase14_rg_asymptotic_safety.png)
+
+### Phase 13 Figure (`v12.0.0` — Tier II Capstone)
 
 #### Figure 19 — Phase 13: Multiway Lorentzian Regge Path Integral, Live 1-Handle Wormhole Surgery, Replica-Wormhole Saddles & Finite-$`G_N`$ $`\mathrm{ER}=\mathrm{EPR}`$
 ![Figure 19](figures/dark/fig19_phase13_multiway_wormholes.png)
@@ -245,7 +268,7 @@ This repository contains the complete **v12.0.0 (Tier II Capstone)** working pap
 
 ---
 
-## Quick Reproduction (Phases 1–13)
+## Quick Reproduction (Phases 1–14)
 
 ```bash
 # Phase 1 baseline benchmarks (Figures 1-4 + results_summary.json)
@@ -298,6 +321,10 @@ python3 phase12_hawking_page_qes.py --recompute
 # Auto-compiles wolfram_multiway_wormhole.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
 python3 phase13_multiway_wormholes.py --recompute
 
+# Phase 14 (Tier III Launch): 2D Simplicial RG Phase Diagram & Hysteresis, Live L=20 Wilsonian Blocking, Wetterich FRG & 4-Way UV Dim Reduction (Figure 20)
+# Auto-compiles wolfram_rg_phase_diagram.cpp with c++ -O3 -std=c++20 -Wall -Wextra -pthread
+python3 phase14_rg_asymptotic_safety.py --rerun-cpp
+
 # Wolfram Language package (Mathematica / Wolfram Engine)
 cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 ```
@@ -309,12 +336,12 @@ cd .. && wolframscript -file wolfram_nullcone_formalization.wl
 **Edwin Rosero** (Independent Researcher) — `edwinrosero@gmail.com` · [`github.com/walkthroughwonder`](https://github.com/walkthroughwonder)
 
 ```bibtex
-@misc{Rosero2026WolframNullConeV12,
+@misc{Rosero2026WolframNullConeV13,
   author       = {Rosero, Edwin},
-  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v12.0 --- Tier II Capstone): C++20 4D Pachner, Spin-2 GWs, Simplicial Sen ($+106/45$), SJ Hawking Radiation, Multiway Lorentzian Path Integral, 4D Wormhole Surgery \& Finite-$G_N$ ER=EPR for arXiv:2611.34924},
+  title        = {Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v13.0 --- Tier III Launch): Simplicial RG Phase Diagram, L=20 Wilsonian Blocking, Wetterich FRG Asymptotic Safety & 4-Way UV Dimensional Reduction for arXiv:2611.34924},
   year         = {2026},
   month        = {11},
-  version      = {12.0.0},
+  version      = {13.0.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24602840},
   url          = {https://doi.org/10.5281/zenodo.24602840}
