@@ -545,19 +545,21 @@ def make_figure_12(data, theme_name, out_path, dpi):
     ax0.plot(chis, rm_rp, color=T["edge"], lw=2.0, ls="-", label=r"Inner Cauchy horizon $r_-(\chi)/r_+(\chi)$")
     ax0.fill_between(chis, 0.0, rm_rp, color=T["muted"], alpha=0.22, label=r"Behind inner Cauchy horizon ($r < r_-$)")
     ax0.plot([x[0] for x in c_dir], [x[1] for x in c_dir], color=T["c1"], lw=2.4, marker="o", ms=5.0,
-             label=f"Dirichlet cap bound $\\epsilon_c^{{\\mathrm{{Dir}}}}(\\chi)$ (SAFE $\\chi>{data['exp6A']['chi_c_dir']:.3f}$)")
+             label=f"Dirichlet cap curve (a>0 artifact $\\chi_c={data['exp6A']['chi_c_dir']:.3f}$ retracted)")
     ax0.plot([x[0] for x in c_neu], [x[1] for x in c_neu], color=T["red"], lw=2.2, ls="--", marker="s", ms=4.8,
-             label=f"Neumann cap bound $\\epsilon_c^{{\\mathrm{{Neu}}}}(\\chi)$ (SAFE $\\chi>{data['exp6A']['chi_c_neu']:.3f}$)")
+             label=f"Neumann cap curve (a>0 artifact $\\chi_c={data['exp6A']['chi_c_neu']:.3f}$ retracted)")
     ax0.axvline(data["exp6A"]["chi_c_dir"], color=T["c1"], lw=1.2, ls=":", alpha=0.85)
     ax0.fill_between([x[0] for x in c_dir], [rm_rp[list(chis).index(x[0])] for x in c_dir], [x[1] for x in c_dir],
                      color=T["c1"], alpha=0.14)
-    ax0.text(0.36, 0.57, "SAFE POSITIVE INTERIOR\n($\\lambda_{\\min} > 0$: Sen $+106/45$ holds)", fontsize=7.6,
-             color=T["c2"], fontweight="bold", ha="center")
+    ax0.text(0.42, 0.72,
+             "RETRACTED IN v16.1 (a > 0)\nRotating Kerr Darboux cutoffs (0.935 / 0.989)\nare finite-box tortoise artifacts on a non-Teukolsky ansatz.\nOnly exact a = 0 Schwarzschild cap is retained.",
+             fontsize=6.9, color="#FFFFFF", fontweight="bold", ha="center", va="center",
+             bbox=dict(boxstyle="round,pad=0.40", facecolor="#991B1B", edgecolor="#FECACA", lw=1.2, alpha=0.95))
     ax0.set_xlim(-0.02, 1.01); ax0.set_ylim(0.0, 1.04)
     ax0.set_xlabel(r"Kerr black-hole dimensionless spin $\chi_K = a / M$")
     ax0.set_ylabel(r"Normalized interior cap radius $\epsilon = r_{\Sigma_1} / r_+$")
-    ax0.set_title("(a) Rotating Kerr Interior Cap Phase Diagram (Audit #3 $\\to$ Kerr)\n(Inner Cauchy horizon swallows Hardy tachyons for $\\chi_K > 0.935$)", pad=8)
-    ax0.legend(loc="upper left", fontsize=6.6, framealpha=0.90)
+    ax0.set_title("(a) Historical Kerr Darboux Scan [a > 0 RETRACTED in v16.1]\n(Finite-box artifact on non-Teukolsky ansatz; exact $a=0$ retained)", pad=8)
+    ax0.legend(loc="upper left", fontsize=6.1, framealpha=0.90)
     ax0.grid(True)
 
     # Panel (b): Experiment 6B — 4D Simplicial S^4 Heat Kernel vs Continuum & Exact B_4 Coefficients

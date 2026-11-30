@@ -708,6 +708,11 @@ def run_exp16d_sm_asymptotic_safety(bundle_dir):
     def sen_clog(ns, nd, nv, c_grav_base=106.0 / 45.0):
         return c_grav_base + (2.0 * ns + 7.0 * nd - 26.0 * nv) / 180.0
 
+    p8_path = os.path.join(bundle_dir, "phase8_dec_b4_choptuik_kn_su2_results.json")
+    if not os.path.exists(p8_path):
+        raise FileNotFoundError(f"Required Phase 8 LQG JSON missing: {p8_path}")
+    lqg_p8d = float(json.load(open(p8_path))["exp8D"]["c_log_lqg_fit"])
+
     sen_table = {
         "pure_gravity_exact": round(sen_clog(0, 0, 0), 6),
         "pure_gravity_simplicial_RF": round(clog_grav_rf, 6),
@@ -717,8 +722,8 @@ def run_exp16d_sm_asymptotic_safety(bundle_dir):
         "full_SM_simplicial_RF": round(sen_clog(4, 22.5, 12, clog_grav_rf), 6),
         "full_SM_simplicial_FREE": round(sen_clog(4, 22.5, 12, clog_grav_free), 6),
         "SM_3nuR_exact": round(sen_clog(4, 24.0, 12), 6),
-        "LQG_SU2_Phase8D": -1.4671,
-        "split_SM_minus_LQG": round(sen_clog(4, 22.5, 12, clog_grav_rf) - (-1.4671), 4),
+        "LQG_SU2_Phase8D": round(lqg_p8d, 4),
+        "split_SM_minus_LQG": round(sen_clog(4, 22.5, 12, clog_grav_rf) - lqg_p8d, 4),
     }
 
     return {

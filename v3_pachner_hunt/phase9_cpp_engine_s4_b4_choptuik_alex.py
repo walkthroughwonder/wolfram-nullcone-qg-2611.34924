@@ -370,11 +370,13 @@ def plot_fig15(summary, out_path, theme="dark", dpi=180):
     ax1.set_ylim(1.55, 3.45)
     ax1.set_xlabel("Dual random-walk diffusion time $t$ (log scale)")
     ax1.set_ylabel("CDT dual spectral dimension $d_S(t)$")
-    ax1.set_title("(a) C++20 4D Pachner Engine: Macroscopic $d_S(t)$ ($V=10^3 \\to 10^5$)")
+    pk_att = max(r["attempts_per_sec"] for r in runs_a) / 1e6
+    pk_acc = max(r.get("accepted_per_sec", 0.0) for r in runs_a) / 1e3
+    ax1.set_title("(a) C++20 3D Pachner Engine (p_next Fixed, v16.1): $d_S(t)$ ($V=10^3 \\to 10^5$)")
     ax1.grid(True, which="both", ls=":", alpha=0.45)
     ax1.legend(loc="lower right", fontsize=7.0, framealpha=0.88, facecolor=panel_bg, edgecolor=grid_c)
     ax1.text(0.03, 0.94,
-             "Peak: 14.2M att/s · 717k acc/s (>3,000× Python)\nAll 5 scales: χ≡0, 0 tears, 100/100 bi-unitary",
+             f"Peak: {pk_att:.1f}M att/s · {pk_acc:.0f}k acc/s (p_next fixed)\nAll 5 scales: χ≡0, 0 tears, 100/100 bi-unitary",
              transform=ax1.transAxes, va="top", ha="left", fontsize=7.2,
              bbox=dict(boxstyle="round,pad=0.32", facecolor=panel_bg, edgecolor=c1, alpha=0.92))
 

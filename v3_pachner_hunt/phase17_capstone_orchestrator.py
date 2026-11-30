@@ -54,7 +54,7 @@ def render_figure23(r17a, r17b, theme="dark"):
     fig.subplots_adjust(left=0.125, right=0.975, top=0.880, bottom=0.072, wspace=0.28, hspace=0.31)
 
     fig.suptitle(
-        "Phase 17 (v16.1.1 Audit-Hardened): Lean 4.36.0 Finite Checks & Audited Multi-Messenger / Matter Scorecard",
+        "Phase 17 (v16.1.2 Audit-Hardened): Lean 4.36.0 Finite Checks & Audited Multi-Messenger / Matter Scorecard",
         fontsize=12.4, fontweight="bold", color=fg, y=0.964
     )
     fig.text(
@@ -172,7 +172,7 @@ def render_figure23(r17a, r17b, theme="dark"):
     ax.legend(loc="upper right", frameon=True, facecolor=bg, edgecolor=spine_col, labelcolor=fg, fontsize=7.3)
 
     liv_txt = (
-        "Audited Dispersion Channels (v16.1.1):\n"
+        "Audited Dispersion Channels (v16.1.2):\n"
         "  Ch.1 GW170817 (Ph.10A xi2_gw=-0.1974):\n"
         "       |dv_g/c|=3.4e-82 (+67 dec safe)\n"
         "  Ch.2 GRB 090510 / 221009A (photons):\n"
@@ -291,7 +291,7 @@ def render_figure23(r17a, r17b, theme="dark"):
     ax.grid(axis="y", visible=False)
 
     col_txt = (
-        "Audited AS Matter Check (Ph. 16D, v16.1.1):\n"
+        "Audited AS Matter Check (Ph. 16D, v16.1.2):\n"
         "  SM (N_S=4, B1=+1): FP g*=3.163 | m_H^2L = 130.5 GeV\n"
         "  MSSM (N_S=98 real, B1=+111): FP RETAINED (g*=0.526)\n"
         "  [v16.0 MSSM destruction & mixed 347/90 corrected]"
@@ -302,7 +302,13 @@ def render_figure23(r17a, r17b, theme="dark"):
         bbox=dict(boxstyle="round,pad=0.35", facecolor=bg, edgecolor=c_violet, linewidth=1.0, alpha=0.96)
     )
 
-    out_path = SCRATCH / f"fig23_phase17_lean4_observational_capstone_{theme}.png"
+    repo_root = SCRATCH.parent
+    fig_dir = repo_root / "figures" / ("dark" if theme == "dark" else "print")
+    if fig_dir.is_dir():
+        fname = "fig23_phase17_lean4_observational_capstone.png" if theme == "dark" else "fig23_phase17_lean4_observational_capstone_print.png"
+        out_path = fig_dir / fname
+    else:
+        out_path = SCRATCH / f"fig23_phase17_lean4_observational_capstone_{theme}.png"
     fig.savefig(out_path, dpi=300, facecolor=bg)
     plt.close(fig)
     return out_path

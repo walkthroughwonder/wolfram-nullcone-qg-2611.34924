@@ -560,7 +560,8 @@ def run_exp17b_observational_scorecard():
         },
         "channel2_gamma_ray_bursts": {
             "parity_symmetry_xi1": 0.0,
-            "E_QG2_simplicial_GeV": E_QG2_gw_GeV,
+            "E_QG2_photon_O1_benchmark_GeV": E_P_GeV,
+            "photon_vs_graviton_note": "Graviton xi_2^gw is NOT applied to GRB photons; conservative O(1) Planck photon benchmark |xi_2^gamma|=1 (E_QG2=E_P=1.2209e19 GeV) is used.",
             "grb_bounds": grb_rows,
         },
         "channel3_cmb_polarization": cmb_scorecard,

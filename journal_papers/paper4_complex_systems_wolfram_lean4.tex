@@ -3,11 +3,11 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
 \title{\textbf{An Audit-Hardened Multi-Threaded C++20 and Lean 4 Computational Architecture for Discrete Simplicial Quantum Gravity}}
 \author{Edwin Rosero\thanks{Independent Researcher, \texttt{edwinrosero@gmail.com}. Interactive research and software engineering collaboration with Google Gemini 4. Target venue: \textit{Complex Systems}. Archive DOI: \url{https://doi.org/10.5281/zenodo.24602840}.}}
-\date{November 2026 (v16.1.0 Audit-Hardened)}
+\date{November 2026 (v16.1.2 Audit-Hardened)}
 \begin{document}
 \maketitle
 \begin{abstract}
-We present the audit-hardened computational, formal-sanity-checking, and cryptographic reproducibility architecture underlying our formalization of Chandrasekaran's null-cone quantization of gravity~\cite{Chandrasekaran2026} inside the Wolfram Physics Project~\cite{Wolfram2020,Gorard2020GR,Gorard2020QM}. The open-source capsule comprises nine zero-dependency multi-threaded ISO C++20 engines (compiling warning-free with \texttt{-O3 -std=c++20 -Wall -Wextra -pthread}), an independent Python and Wolfram Language verification suite, twenty-three figures, and a zero-dependency Lean~4.36.0 library~\cite{deMouraUllrich2021} that kernel-verifies $28$ finite algebraic, combinatorial, and rational-arithmetic consistency checks with zero \texttt{sorry} and zero custom axioms. In v16.1.0, following a full independent technical audit (\texttt{AUDIT\_AND\_ERRATA.md}), we fixed a dense-to-sparse buffer reset bug (\texttt{p\_next}) in \texttt{wolfram\_pachner\_4d.cpp}, restored exact 10-edge Regge detailed balance in Phases~4--8, repaired the undirected bipartite WL incidence hash in Phase~3, fixed \texttt{reproduce\_all.sh} to verify (never overwrite) \texttt{sha256\_manifest.txt} and pass valid CLI flags in \texttt{--full} mode, completed \texttt{Dockerfile} dependencies, and explicitly tagged each engine by its actual simulated dimensionality and audit tier.
+We present the audit-hardened computational, formal-sanity-checking, and cryptographic reproducibility architecture underlying our formalization of Chandrasekaran's null-cone quantization of gravity~\cite{Chandrasekaran2026} inside the Wolfram Physics Project~\cite{Wolfram2020,Gorard2020GR,Gorard2020QM}. The open-source capsule comprises nine zero-dependency multi-threaded ISO C++20 engines (compiling warning-free with \texttt{-O3 -std=c++20 -Wall -Wextra -pthread}), an independent Python and Wolfram Language verification suite, twenty-three figures, and a zero-dependency Lean~4.36.0 library~\cite{deMouraUllrich2021} that kernel-verifies $28$ finite algebraic, combinatorial, and rational-arithmetic consistency checks with zero \texttt{sorry} and zero custom axioms. Across v16.1.0--v16.1.2, following full independent technical audits (\texttt{AUDIT\_AND\_ERRATA.md}), we fixed a dense-to-sparse buffer reset bug (\texttt{p\_next}) and outer-face link guard in \texttt{wolfram\_pachner\_4d.cpp}, restored exact 10-edge Regge detailed balance across all four Phase~4--8 scripts, repaired the undirected bipartite WL incidence hash in Phase~3, guarded all \texttt{std::fopen} and \texttt{inv4x4} calls, fixed \texttt{reproduce\_all.sh} to verify 100\% of tracked repository files against \texttt{sha256\_manifest.txt} in read-only mode and pass valid CLI flags in \texttt{--full} mode, completed \texttt{Dockerfile} dependencies, and explicitly tagged each engine by its actual simulated dimensionality and audit tier.
 \end{abstract}
 
 \section{Multi-Threaded C++20 Engine Suite}
@@ -15,7 +15,7 @@ Table~\ref{tab:cs_engines} catalogs all nine standalone ISO C++20 engines in \te
 
 \begin{table}[h]
 \centering
-\caption{Nine Multi-Threaded ISO C++20 Engines in \texttt{v3\_pachner\_hunt/} (v16.1.0 Verified Scales \& Scope).}
+\caption{Nine Multi-Threaded ISO C++20 Engines in \texttt{v3\_pachner\_hunt/} (v16.1.2 Verified Scales \& Scope).}
 \label{tab:cs_engines}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -24,7 +24,7 @@ Engine Source File & Phase & Actual Model / Algorithm & Verified Scale \& Tier \
 \texttt{wolfram\_pachner\_4d.cpp} & 9 & 3D spatial Pachner + dual $d_S$ (fixed \texttt{p\_next}) & $V=97{,}336, T=666{,}882$ \\
 \texttt{wolfram\_spin2\_gw\_4d.cpp} & 10BCD & Decoupled curved-metric wave + 3D Pachner & $V=8{,}192$; $21.6\mathrm{M}$ att. (Expl.) \\
 \texttt{wolfram\_lichnerowicz\_s4\_p3.cpp} & 11B & Curved $P_3$ 4D $S^4$ Lichnerowicz & $N_{\mathrm{dof}}=11{,}180$, 16 thr.\ (\textbf{Core}) \\
-\texttt{wolfram\_schwarzschild\_sen.cpp} & 11C-2 & Radial $P_2$ $S^2\times D^2$ Talbot heat kernel & $7{,}134$ sectors (\textbf{Core}) \\
+\texttt{wolfram\_schwarzschild\_sen.cpp} & 11C-2 & Radial $P_2$ $S^2\times D^2$ Talbot heat kernel & $8{,}758$ sectors (\textbf{Core}) \\
 \texttt{wolfram\_choptuik\_14\_horizon.cpp} & 12A & 3D adaptive $1\text{-}4$ Choptuik collapse & $20$ runs, $\chi_3\equiv 0$ (Expl.) \\
 \texttt{wolfram\_multiway\_wormhole.cpp} & 13AB & 3D multiway histories + 3D handle surgery & $8{,}192$ hist.; 13B $\mathbb{F}_p$ (\textbf{Core}) \\
 \texttt{wolfram\_rg\_phase\_diagram.cpp} & 14AB & 3D spatial $(\beta_{R^2},\mu)$ Pachner map & $206$ ensembles, $\chi_3\equiv 0$ (Expl.) \\
@@ -34,11 +34,11 @@ Engine Source File & Phase & Actual Model / Algorithm & Verified Scale \& Tier \
 \end{tabular}
 \end{table}
 
-\section{Zero-Dependency Lean 4.36.0 Finite Algebraic & Combinatorial Checks}
-The standalone Lean~4.36.0 package (\texttt{lean4\_proofs/}, 4 proof modules + \texttt{VerifyAxioms.lean}) builds from a cold cache in $<2\,\mathrm{s}$ with zero external dependencies, zero \texttt{sorry}, and zero custom axioms under \texttt{\#print axioms}. \textbf{Scope clarification (v16.1.0):} these $28$ theorems provide machine-checked verification of finite algebraic, combinatorial, and exact rational-arithmetic identities (corrected in v16.1.0 for MSSM real scalars $N_S=98 \implies B_1=+111$ and matched microcanonical Sen-vs.-LQG split $167/90$), not formal proofs of continuum quantum gravity or PDE measure theory.
+\section{Zero-Dependency Lean 4.36.0 Finite Algebraic \& Combinatorial Checks}
+The standalone Lean~4.36.0 package (\texttt{lean4\_proofs/}, 4 proof modules + \texttt{VerifyAxioms.lean}) builds from a cold cache in $1.53\,\mathrm{s}$ with zero external dependencies, zero \texttt{sorry}, and zero custom axioms under \texttt{\#print axioms}. \textbf{Scope clarification (v16.1.2):} these $28$ theorems provide machine-checked verification of finite algebraic, combinatorial, and exact rational-arithmetic identities (corrected in v16.1.0 for MSSM real scalars $N_S=98 \implies B_1=+111$ and matched microcanonical Sen-vs.-LQG split $167/90$), not formal proofs of continuum quantum gravity or PDE measure theory.
 
 \section{Hardened Cryptographic Reproducibility Capsule}
-Running \texttt{bash reproduce\_all.sh --verify-fast --clean-lake} executes the cold Lean~4 build and axiom audit, compiles all $9/9$ C++20 engines with \texttt{-O3 -std=c++20 -Wall -Wextra -pthread}, validates all $24$ archived JSON datasets, and verifies every file against the committed \texttt{sha256\_manifest.txt} in read-only mode (exiting non-zero on any mismatch; manifest regeneration requires the explicit \texttt{--update-manifest} maintainer flag). Running \texttt{bash reproduce\_all.sh --full} invokes all nine engines with validated CLI flags into an isolated temporary output directory, accompanied by an archival Ubuntu~24.04 \texttt{Dockerfile} (including \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, \texttt{networkx}, \texttt{sympy}, \texttt{g++}, and Lean~v4.36.0).
+Running \texttt{bash reproduce\_all.sh --verify-fast --clean-lake} executes the cold Lean~4 build and axiom audit, compiles all $9/9$ C++20 engines with \texttt{-O3 -std=c++20 -Wall -Wextra -pthread}, validates all $24$ archived JSON datasets, and verifies \textbf{100\% of tracked repository files} against the committed \texttt{sha256\_manifest.txt} in read-only mode (exiting non-zero on any mismatch; manifest regeneration requires the explicit \texttt{--update-manifest} maintainer flag). Running \texttt{bash reproduce\_all.sh --full} invokes all nine engines with validated CLI flags into an isolated temporary output directory, accompanied by an archival Ubuntu~24.04 \texttt{Dockerfile} (including \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, \texttt{mpmath}, \texttt{networkx}, \texttt{sympy}, \texttt{g++}, and Lean~v4.36.0).
 
 \bibliographystyle{unsrt}
 \bibliography{../references}

@@ -369,8 +369,10 @@ def main():
         subprocess.run([sys.executable, os.path.join(work_dir, "exp16cd_fermions_sm_as.py"), work_dir], check=True)
 
     unified, out_json = build_unified_json(work_dir)
-    fig_dark = os.path.join(work_dir, "fig22_phase16_yangmills_fermions_sm.png")
-    fig_print = os.path.join(work_dir, "fig22_phase16_yangmills_fermions_sm_print.png")
+    dark_dir = os.path.join(os.path.dirname(work_dir), "figures", "dark")
+    print_dir = os.path.join(os.path.dirname(work_dir), "figures", "print")
+    fig_dark = os.path.join(dark_dir if os.path.isdir(dark_dir) else work_dir, "fig22_phase16_yangmills_fermions_sm.png")
+    fig_print = os.path.join(print_dir if os.path.isdir(print_dir) else work_dir, "fig22_phase16_yangmills_fermions_sm_print.png")
     render_figure22(unified, fig_dark, dark=True)
     render_figure22(unified, fig_print, dark=False)
     print(f"[Phase 16 Orchestrator] Wrote {out_json}, dark & print Figure 22 in {time.time() - t0:.2f}s")

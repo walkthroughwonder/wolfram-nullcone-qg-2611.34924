@@ -635,6 +635,7 @@ int main(int argc, char** argv) {
 
     std::string out_json = out_dir + "/exp14ab_lattice_rg_results.json";
     FILE* fp = std::fopen(out_json.c_str(), "w");
+    if (!fp) { std::perror(("fopen " + out_json).c_str()); return 1; }
     std::fprintf(fp, "{\n  \"elapsed_s\": %.3f,\n", elapsed);
     std::fprintf(fp, "  \"map2d_chi0_ok\": %d, \"map2d_total\": %d,\n", map_ok, n_pts);
     std::fprintf(fp, "  \"beta_grid\": [");

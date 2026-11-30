@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v16.1.0 — Hardened)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v16.1.2 — Hardened)
 # One-Command Verification & Reproducibility Harness
 #
 # Usage:
@@ -178,33 +178,16 @@ if [ "$UPDATE_MANIFEST" -eq 1 ]; then
   "$PYTHON_BIN" - "$SCRIPT_DIR" <<'PYEOF'
 import hashlib, pathlib, sys
 root = pathlib.Path(sys.argv[1])
-patterns = [
-    "lean4_proofs/lean-toolchain",
-    "lean4_proofs/lakefile.toml",
-    "lean4_proofs/*.lean",
-    "lean4_proofs/WolframNullCone/*.lean",
-    "v3_pachner_hunt/*.cpp",
-    "v3_pachner_hunt/*.py",
-    "v3_pachner_hunt/*.json",
-    "journal_papers/*.tex",
-    "paper.tex",
-    "references.bib",
-    "CITATION.cff",
-    "Dockerfile",
-    "reproduce_all.sh",
-    "REPRODUCIBILITY.md",
-    "AUDIT_AND_ERRATA.md",
-    "wolfram_nullcone_formalization.wl",
-]
-files = []
-for pat in patterns:
-    files.extend(sorted(root.glob(pat)))
-seen = set()
+skip_dirs = {".git", ".lake", "__pycache__"}
+skip_names = {"sha256_manifest.txt", ".DS_Store"}
 unique_files = []
-for f in sorted(files):
-    if f.is_file() and f not in seen and ".lake" not in f.parts:
-        seen.add(f)
-        unique_files.append(f)
+for f in sorted(root.rglob("*")):
+    if not f.is_file():
+        continue
+    rel_parts = set(f.relative_to(root).parts)
+    if rel_parts & skip_dirs or f.name in skip_names:
+        continue
+    unique_files.append(f)
 
 lines = []
 for f in unique_files:

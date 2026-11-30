@@ -1,6 +1,6 @@
-# Reproducibility & Formal Verification Guide (`v16.1.1` — Audit-Hardened Core Edition)
+# Reproducibility & Formal Verification Guide (`v16.1.2` — Zero-Contradiction Audit-Hardened Core Edition)
 
-This repository provides a self-contained, audit-hardened reproducibility capsule for *Null-Cone Algebraic Quantum Gravity in the Wolfram Model* (analyzing Venkatesa Chandrasekaran, `arXiv:2611.34924`). For a complete list of verified non-circular core modules, `v16.1.0` + `v16.1.1` code fixes, explicit retractions, and dimensionality/scope relabeling, see [`AUDIT_AND_ERRATA.md`](AUDIT_AND_ERRATA.md).
+This repository provides a self-contained, audit-hardened reproducibility capsule for *Null-Cone Algebraic Quantum Gravity in the Wolfram Model* (analyzing Venkatesa Chandrasekaran, `arXiv:2611.34924`). For a complete list of verified non-circular core modules, `v16.1.0`–`v16.1.2` code/figure/prose fixes, explicit retractions, and dimensionality/scope relabeling, see [`AUDIT_AND_ERRATA.md`](AUDIT_AND_ERRATA.md).
 
 - **Author:** Edwin Rosero (`edwinrosero@gmail.com`) — interactive research & engineering collaboration with Google Gemini 4
 - **Concept Zenodo DOI (always resolves to latest):** `https://doi.org/10.5281/zenodo.24602840`

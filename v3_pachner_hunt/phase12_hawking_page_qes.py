@@ -307,35 +307,52 @@ def render_fig18(d12a, d12b, d12cd, out_path, dark=True):
 
     t_lqg = d12["tau_page_lqg"]
     t_bare = d12["tau_page_bare"]
-    t_sen = d12["tau_page_sen_rf"]
+    t_sen_mixed = d12["tau_page_sen_rf"]
+    # Compute matched microcanonical fixed-area Sen curve (c_log = +16/45 vs LQG -3/2, exact split 167/90)
+    # Matches exp12D / exp17B convention: S_BH(s) = s + c_log * ln(s), S_rad(s) = s0 - s
+    s0_val = 100.0
+    s_bh_tau = np.maximum(1e-9, s0_val * np.power(np.maximum(0.0, 1.0 - tau), 2.0 / 3.0))
+    S_rad_tau = s0_val - s_bh_tau
+    S_sen_micro_bh = s_bh_tau + (16.0 / 45.0) * np.log(np.maximum(1.0, s_bh_tau))
+    S_sen_micro = np.minimum(S_rad_tau, S_sen_micro_bh)
+    # Exact Page crossing via high-res interpolation (matches brentq 0.653766)
+    t_fine = np.linspace(0.55, 0.72, 20001)
+    sb_f = s0_val * np.power(1.0 - t_fine, 2.0 / 3.0)
+    sr_f = s0_val - sb_f
+    sm_f = np.minimum(sr_f, sb_f + (16.0 / 45.0) * np.log(np.maximum(1.0, sb_f)))
+    idx_f = int(np.argmax(sm_f))
+    t_sen_micro = float(t_fine[idx_f])
+    S_page_sen_micro = float(sm_f[idx_f])
 
-    ax.axvspan(t_lqg, t_sen, color=c_violet, alpha=0.14, zorder=0)
+    ax.axvspan(t_lqg, t_sen_micro, color=c_violet, alpha=0.18, zorder=0)
     ax.axvline(t_lqg, color=c_coral, linestyle=":", linewidth=1.2)
     ax.axvline(t_bare, color=muted, linestyle=":", linewidth=1.1)
-    ax.axvline(t_sen, color=c_cyan, linestyle=":", linewidth=1.2)
+    ax.axvline(t_sen_micro, color=c_cyan, linestyle=":", linewidth=1.2)
 
     # Plot Hawking branch only up to y=75 so top-left inset stays completely unobstructed
     mask_hk = S_hk_p <= 76.0
-    ax.plot(tau[mask_hk], S_hk_p[mask_hk], "--", color=muted, linewidth=1.4, alpha=0.85,
+    ax.plot(tau[mask_hk], S_hk_p[mask_hk], "--", color=muted, linewidth=1.3, alpha=0.80,
             label=r"Hawking radiation $S_{\mathrm{rad}}(\tau)$")
-    ax.plot(tau, S_bare, "-", color=fg, linewidth=1.7, alpha=0.85,
+    ax.plot(tau, S_bare, "-", color=fg, linewidth=1.6, alpha=0.80,
             label=rf"Bare BH QES ($\tau_{{\mathrm{{Page}}}}={t_bare:.4f}$)")
-    ax.plot(tau, S_sen, "-", color=c_cyan, linewidth=2.5,
-            label=rf"Phase-11C Simplicial Sen ($c_{{\log}}=+2.379$, $\tau={t_sen:.4f}$)")
+    ax.plot(tau, S_sen_micro, "-", color=c_cyan, linewidth=2.5,
+            label=rf"Sen microcanonical ($+16/45$, $\tau={t_sen_micro:.4f}$)")
     ax.plot(tau, S_lqg, "-", color=c_coral, linewidth=2.3,
-            label=rf"Phase-8D Simplicial LQG ($c_{{\log}}=-1.467$, $\tau={t_lqg:.4f}$)")
+            label=rf"LQG microcanonical ($-3/2$, $\tau={t_lqg:.4f}$)")
+    ax.plot(tau, S_sen, ":", color=c_gold, linewidth=1.4, alpha=0.85,
+            label=rf"Ref: Sen mixed ($+106/45$, $\tau={t_sen_mixed:.4f}$)")
 
-    ax.scatter([t_lqg, t_bare, t_sen],
-               [d12["S_page_lqg"], d12["S_page_bare"], d12["S_page_sen_rf"]],
+    ax.scatter([t_lqg, t_bare, t_sen_micro],
+               [d12["S_page_lqg"], d12["S_page_bare"], S_page_sen_micro],
                color=[c_coral, fg, c_cyan], s=55, zorder=5, edgecolor=bg, linewidth=1.0)
 
     ax.annotate(
-        rf"Falsifiable Split:" + "\n"
-        + rf"$\Delta\tau = +{100*(t_sen-t_lqg):.2f}\%\ t_{{\mathrm{{evap}}}}$" + "\n"
-        + rf"$\Delta S_{{\mathrm{{Page}}}} = +{d12['delta_S_page_sen_minus_lqg']:.2f}$",
-        xy=(0.5 * (t_lqg + t_sen), 52.8), xytext=(0.73, 62.5),
+        rf"Matched Split (167/90):" + "\n"
+        + rf"$\Delta\tau = +{100*(t_sen_micro-t_lqg):.2f}\%\ t_{{\mathrm{{evap}}}}$" + "\n"
+        + rf"$\Delta S_{{\mathrm{{Page}}}} = +{S_page_sen_micro - d12['S_page_lqg']:.2f}$",
+        xy=(0.5 * (t_lqg + t_sen_micro), 50.5), xytext=(0.70, 62.5),
         arrowprops=dict(arrowstyle="->", color=c_violet, lw=1.4),
-        fontsize=7.8, color=fg, fontweight="bold",
+        fontsize=7.6, color=fg, fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.3", facecolor=badge_bg, edgecolor=c_violet, alpha=0.93),
     )
 
@@ -343,20 +360,27 @@ def render_fig18(d12a, d12b, d12cd, out_path, dark=True):
     ax.set_ylim(0.0, 82.0)
     ax.set_xlabel(r"Evaporation Fraction $\tau = t / t_{\mathrm{evap}}$ ($s(\tau) = s_0(1-\tau)^{2/3},\ s_0=100$)")
     ax.set_ylabel(r"Generalized QES Entropy $S_{\mathrm{gen}}(\tau)$")
-    ax.set_title("(d) Exp. 12D: Null-Cone QES Island Formula & Sen vs. LQG Page Split", fontweight="bold", pad=8)
-    ax.legend(loc="lower center", frameon=True, facecolor=badge_bg, edgecolor=badge_ec, fontsize=7.5)
+    ax.set_title("(d) Exp. 12D: QES Toy Model & Matched Microcanonical Split (v16.1)", fontweight="bold", pad=8)
+    ax.legend(loc="lower center", frameon=True, facecolor=badge_bg, edgecolor=badge_ec, fontsize=6.9)
 
-    # Inset (d): Asymptotic Delta S_Page^(Sen-LQG) scaling vs (347/180)*ln(s0/2) in clear top-left!
+    # Inset (d): Matched microcanonical asymptotic Delta S_Page^(Sen-LQG) scaling vs (167/180)*ln(s0/2)!
     ax_in_d = inset_axes(ax, width="39%", height="35%", loc="upper left",
                          bbox_to_anchor=(0.09, 0.0, 0.91, 0.96), bbox_transform=ax.transAxes)
     ax_in_d.set_facecolor(bg)
     ax_in_d.grid(True, color=grid_c, linewidth=0.5, alpha=0.7)
-    s0_list = np.array([r["s0"] for r in d12["s0_scaling"]])
-    ds_emp = np.array([r["delta_S_page_emp"] for r in d12["s0_scaling"]])
-    ds_ex = np.array([r["delta_S_page_exact_347_180"] for r in d12["s0_scaling"]])
-    ax_in_d.semilogx(s0_list, ds_ex, "--", color=c_gold, linewidth=1.6, label=r"$\frac{347}{180}\ln(s_0/2)$")
-    ax_in_d.semilogx(s0_list, ds_emp, "o-", color=c_violet, linewidth=1.8, markersize=4.8, label="Simplicial QES")
-    ax_in_d.set_title(r"Peak Split $\Delta S_{\mathrm{Page}}^{\mathrm{Sen}-\mathrm{LQG}}(s_0)$", fontsize=7.4, pad=3)
+    s0_list = np.array([r["s0"] for r in d12["s0_scaling"]], dtype=float)
+    ds_micro_ex = (167.0 / 180.0) * np.log(s0_list / 2.0)
+    ds_micro_num = []
+    for s0v in s0_list:
+        t_g = np.linspace(0.0, 0.999, 4000)
+        sb = np.maximum(1e-9, s0v * np.power(1.0 - t_g, 2.0 / 3.0))
+        sr = s0v - sb
+        sp_s = float(np.max(np.minimum(sr, sb + (16.0 / 45.0) * np.log(np.maximum(1.0, sb)))))
+        sp_l = float(np.max(np.minimum(sr, sb + (-1.5) * np.log(np.maximum(1.0, sb)))))
+        ds_micro_num.append(sp_s - sp_l)
+    ax_in_d.semilogx(s0_list, ds_micro_ex, "--", color=c_gold, linewidth=1.6, label=r"$\frac{167}{180}\ln(s_0/2)$")
+    ax_in_d.semilogx(s0_list, ds_micro_num, "o-", color=c_violet, linewidth=1.8, markersize=4.8, label="Matched QES")
+    ax_in_d.set_title(r"Matched $\Delta S_{\mathrm{Page}}^{\mathrm{Sen}-\mathrm{LQG}}(s_0)$", fontsize=7.4, pad=3)
     ax_in_d.set_xlabel(r"Initial Entropy $s_0$", fontsize=7.0)
     ax_in_d.set_ylabel(r"$\Delta S_{\mathrm{Page}}$", fontsize=7.0)
     ax_in_d.tick_params(labelsize=6.6)

@@ -802,9 +802,9 @@ def make_figure_13(data, theme_name, out_path, dpi):
     ax0.axhline(0.0, color=T["edge"], lw=0.9, ls=":", alpha=0.6)
     ax0.set_xlabel(r"Proper time $t$ (live symplectic Klein–Gordon + Pachner 2–3/3–2 sweeps)")
     ax0.set_ylabel(r"Real-time core 3D Regge curvature $\Delta\langle\delta_e\rangle(t)$ (rad)")
-    ax0.set_title(f"(a) Real-Time Klein–Gordon Wave + 4D Pachner Gravity ($\\chi\\equiv 0$)\n(Static $|\\Delta H/H|={data['exp7A']['symplectic_static_drift']:.4f}$; live $T_{{00}}(t)$ curvature, throat pinch & Shapiro delay)", pad=8)
-    ax0.set_ylim(-0.012, 0.162)
-    ax0.legend(loc="lower right", fontsize=6.4, framealpha=0.92)
+    ax0.set_title(f"(a) Real-Time Klein–Gordon + 3D Pachner (Exact 10-Edge $\\Delta E$, $\\chi\\equiv 0$)\n(Static $|\\Delta H/H|={data['exp7A']['symplectic_static_drift']:.4f}$; Shapiro $\\Delta L>0$, $V=650$ curv/throat unpinned)", pad=8)
+    ax0.set_ylim(-0.062, 0.088)
+    ax0.legend(loc="upper right", fontsize=6.2, framealpha=0.92)
     ax0.grid(True)
 
     # Panel (b): Experiment 7B — Exact 4D Geometric DEC/FEM Hodge Star vs Combinatorial L_0 on S^4
@@ -857,19 +857,20 @@ def make_figure_13(data, theme_name, out_path, dpi):
     # Also grab prograde fraction inside ergosphere for chi=0.95
     b95_ergo = [b for b in ks_list[-1]["bins"] if b["n_pairs"] > 0 and b.get("in_ergo")]
     fpro_txt = f"{b95_ergo[0]['f_prograde']*100:.1f}%" if b95_ergo else "N/A"
-    box_c = (f"7C-i Non-Axisym. Kerr Shielding:\n"
-             f"  $|m|=0$: $\\chi_c^{{\\mathrm{{Dir}}}}={m0['chi_c_dir']:.4f}$ (worst case)\n"
-             f"  $|m|=1$: $\\chi_c^{{\\mathrm{{Dir}}}}={m1['chi_c_dir']:.4f}$ (stronger!)\n"
-             f"  $|m|=2$: $\\chi_c^{{\\mathrm{{Dir}}}}={m2['chi_c_dir']:.4f}$ (strongest!)\n"
-             f"7C-ii Ergosphere ($\\chi=0.95$):\n"
-             f"  Prograde causal links = {fpro_txt}!")
-    ax2.text(0.975, 0.965, box_c, transform=ax2.transAxes, fontsize=6.4, family="monospace",
-             ha="right", va="top",
-             bbox=dict(boxstyle="round,pad=0.35", facecolor=T["rc"]["legend.facecolor"], edgecolor=T["rc"]["legend.edgecolor"], alpha=0.92))
+    box_c = (f"7C-i Kerr Darboux Cutoffs:\n"
+             f"  RETRACTED IN v16.1 (finite-box\n"
+             f"  artifact on non-Teukolsky ansatz)\n"
+             f"7C-ii 4D Kerr Posets (RETAINED):\n"
+             f"  Ergosphere ($\\chi=0.95$): {fpro_txt} prograde\n"
+             f"  Frame-dragging err: 2.6% ($r=1.40M$)")
+    ax2.text(0.975, 0.965, box_c, transform=ax2.transAxes, fontsize=6.3, family="monospace",
+             ha="right", va="top", color="#FFFFFF" if theme_name == "dark" else "#111111",
+             bbox=dict(boxstyle="round,pad=0.38", facecolor="#7F1D1D" if theme_name == "dark" else "#FEF2F2",
+                       edgecolor="#DC2626", lw=1.1, alpha=0.94))
     ax2.set_xlim(1.30, 3.08); ax2.set_ylim(-0.04, 0.42)
     ax2.set_xlabel(r"Boyer–Lindquist equatorial radius $r / M$ (exact 4D Kerr causal sets)")
     ax2.set_ylabel(r"Discrete causal frame-dragging $\Omega_{\mathrm{causal}}(r) = \langle\Delta\phi/\Delta t\rangle$")
-    ax2.set_title("(c) 4D Rotating Kerr Causal Set Frame-Dragging & $|m|\\neq 0$ Shielding\n(Raw posets match exact GR $\\omega_{\\mathrm{LT}}(r)$ & tip 100% prograde in ergosphere)", pad=8)
+    ax2.set_title("(c) 4D Rotating Kerr Causal Set Frame-Dragging [7C-i Cutoffs Retracted]\n(Raw posets match exact GR $\\omega_{\\mathrm{LT}}(r)$ & tip 100% prograde in ergosphere)", pad=8)
     ax2.legend(loc="lower left", fontsize=6.2, framealpha=0.90)
     ax2.grid(True)
 

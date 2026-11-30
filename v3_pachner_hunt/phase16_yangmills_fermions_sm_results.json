@@ -1804,7 +1804,7 @@
         "Q_top": 0,
         "Q_chern_measured": 0.0,
         "gw_identity_err": 3.5130885573636334e-14,
-        "gw_circle_err": 1.6431300764452317e-14,
+        "gw_circle_err": 1.6653345369377348e-14,
         "n_zero": 2,
         "n_plus": 1,
         "n_minus": 1,
@@ -5166,15 +5166,15 @@
     },
     "sen_sm_bh_entropy": {
       "pure_gravity_exact": 2.355556,
-      "pure_gravity_simplicial_RF": 2.379171,
+      "pure_gravity_simplicial_RF": 2.37917,
       "low_energy_gamma_3nu_exact": 2.269444,
-      "low_energy_gamma_3nu_simp_RF": 2.29306,
+      "low_energy_gamma_3nu_simp_RF": 2.293059,
       "full_SM_exact_37_over_24": 1.541667,
-      "full_SM_simplicial_RF": 1.565282,
+      "full_SM_simplicial_RF": 1.565281,
       "full_SM_simplicial_FREE": 1.509848,
       "SM_3nuR_exact": 1.6,
-      "LQG_SU2_Phase8D": -1.4671,
-      "split_SM_minus_LQG": 3.0324
+      "LQG_SU2_Phase8D": -1.4696,
+      "split_SM_minus_LQG": 3.0349
     }
   }
 }

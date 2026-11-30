@@ -830,6 +830,7 @@ int main(int argc, char** argv) {
 
     std::string out_json = out_dir + "/exp12a_choptuik_14_results.json";
     FILE* fp = std::fopen(out_json.c_str(), "w");
+    if (!fp) { std::perror(("fopen " + out_json).c_str()); return 1; }
     auto write_vec = [&](const std::vector<double>& v) {
         std::fprintf(fp, "[");
         for (size_t i = 0; i < v.size(); ++i) std::fprintf(fp, "%.5f%s", v[i], i + 1 < v.size() ? "," : "");

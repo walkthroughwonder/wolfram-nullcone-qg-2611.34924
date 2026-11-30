@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref}
 \title{\textbf{Simplicial 4D Regge--Lichnerowicz Heat Kernels, Christensen--Duff and Sen Trace Anomalies, and Orientable 3D Wormhole Surgery for \texttt{arXiv:2611.34924}}}
 \author{Edwin Rosero\thanks{Independent Researcher, \texttt{edwinrosero@gmail.com}. Interactive research and software engineering collaboration with Google Gemini 4. Target venue: \textit{Journal of High Energy Physics} (JHEP). Archive DOI: \url{https://doi.org/10.5281/zenodo.24602840}.}}
-\date{November 2026 (v16.1.0 Audit-Hardened)}
+\date{November 2026 (v16.1.2 Audit-Hardened)}
 \newtheorem{theorem}{Theorem}
 \begin{document}
 \maketitle
@@ -15,11 +15,11 @@ We present the non-circular 4D simplicial heat-kernel, topological surgery, and 
 Auditing~\cite{Chandrasekaran2026} identifies two discrete obstructions: (i) the bare focusing clock diverges quadratically with UV cutoff $M$, regulated by corner Nyquist smearing $k_{\max}^2 \le \kappa^2 s$ (Theorem~6.1); and (ii) finite Hilbert-space dimensionality must follow from compact-resolvent energy bounds ($\log d_{\mathrm{rad}} \approx 2.15 s^{3/4} < s$ for $s\ge 22$, Theorem~6.2) rather than an assumed cyclic trace. Concrete finite algebraic and combinatorial checks of these relations (28 theorems, zero \texttt{sorry}, zero custom axioms) are machine-checked in Lean~4.36.0 (\texttt{lean4\_proofs/}).
 
 \section{Non-Circular Core: 4D Simplicial Anomalies \& Orientable Surgery (Phases 11 \& 13B)}
-Using 16-thread C++20 solvers (\texttt{wolfram\_lichnerowicz\_s4\_p3.cpp} on curved cubic $P_3$ $S^4$ pentachora up to $N_{\mathrm{dof}}=11{,}180$, and \texttt{wolfram\_schwarzschild\_sen.cpp} using covariant radial $P_2$ FEM + Complex Banded $LDL^\top$ Takahashi--Talbot contours across $7{,}134$ $(m,\ell)$ sectors), we extract both Christensen--Duff's $B_4^{\mathrm{grav}}(S^4)=-571/45$ and Sen's $B_4^{\mathrm{Schw}}=+212/45$ ($c_{\log}=+106/45$) with zero hardcoded continuum heat-kernel coefficients, verified against an $837.6:1$ flat $\mathbb{R}^3\times S^1$ null control (Table~\ref{tab:jhep_summary}). Independently, \texttt{wolfram\_multiway\_wormhole.cpp} and \texttt{exp13ab\_lefschetz\_and\_homology.py} perform tear-free orientable 3D simplicial 1-handle surgery verified by exact prime-field $\mathbb{F}_p$ homology ($p=10^9+7$, exact chain nilpotency), shifting $\mathbb{T}^3$ Betti numbers $[1,3,3,1]\to[1,4,4,1]$ stably across $20{,}000$ 3D Pachner moves.
+Using 16-thread C++20 solvers (\texttt{wolfram\_lichnerowicz\_s4\_p3.cpp} on curved cubic $P_3$ $S^4$ pentachora up to $N_{\mathrm{dof}}=11{,}180$, and \texttt{wolfram\_schwarzschild\_sen.cpp} using covariant radial $P_2$ FEM + Complex Banded $LDL^\top$ Takahashi--Talbot contours across $8{,}758$ $(m,\ell)$ sectors at $r_{\mathrm{cut,est}}=3.8$), we extract both Christensen--Duff's $B_4^{\mathrm{grav}}(S^4)=-571/45$ and Sen's $B_4^{\mathrm{Schw}}=+212/45$ ($c_{\log}=+106/45$) with zero hardcoded continuum heat-kernel coefficients, verified against an $837.6:1$ flat $\mathbb{R}^3\times S^1$ null control (Table~\ref{tab:jhep_summary}). Independently, \texttt{wolfram\_multiway\_wormhole.cpp} and \texttt{exp13ab\_lefschetz\_and\_homology.py} perform tear-free orientable 3D simplicial 1-handle surgery verified by exact prime-field $\mathbb{F}_p$ homology ($p=10^9+7$, exact chain nilpotency), shifting $\mathbb{T}^3$ Betti numbers $[1,3,3,1]\to[1,4,4,1]$ stably across $20{,}000$ 3D Pachner moves.
 
 \begin{table}[h]
 \centering
-\caption{Verified Core (Phases 11, 13B) and Exploratory Black-Hole/Wormhole Results (Phases 12--13, v16.1.0).}
+\caption{Verified Core (Phases 11A/B/C-2, 13B) and Exploratory Black-Hole/Wormhole Results (Phases 12--13, v16.1.2).}
 \label{tab:jhep_summary}
 \begin{tabular}{@{}llll@{}}
 \toprule

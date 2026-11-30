@@ -592,7 +592,7 @@ def make_figure_8(evo, audited, theme_name, out_path, dpi):
     x = np.arange(len(top6))
     w = 0.20
     ax2.bar(x - 1.5 * w, [r["c_diam_550"] for r in top6], width=w, color=T["c1"], edgecolor=T["edge"], lw=0.45, label=r"Diamond closure $C_{\mathrm{diam}}$")
-    ax2.bar(x - 0.5 * w, [r["c_mw_true"] for r in top6], width=w, color=T["c2"], edgecolor=T["edge"], lw=0.45, label=r"True multiway $C_{\mathrm{MW}}$")
+    ax2.bar(x - 0.5 * w, [r["c_mw_true"] for r in top6], width=w, color=T["c2"], edgecolor=T["edge"], lw=0.45, label=r"Undirected WL $C_{\mathrm{MW}}$ (fixed)")
     ax2.bar(x + 0.5 * w, [r["f_weyl_550"] for r in top6], width=w, color=T["c3"], edgecolor=T["edge"], lw=0.45, label=r"ADM Weyl shear $f_{\mathrm{Weyl}}$")
     ax2.bar(x + 1.5 * w, [max(0.0, 1.0 - abs(r["ricci_exact_spatial"])) for r in top6], width=w, color=T["c4"], edgecolor=T["edge"], lw=0.45,
             label=r"Ricci-flatness $1 - |\bar{\kappa}_{\mathrm{OR}}|$")
@@ -600,7 +600,8 @@ def make_figure_8(evo, audited, theme_name, out_path, dpi):
     ax2.set_xticklabels(labels, fontsize=7.4)
     ax2.set_ylim(0.0, 1.18)
     ax2.set_ylabel(r"Deep-audit normalized score ($1.0 =$ ideal)")
-    ax2.set_title("(c) Deep Audit of Top 6 Champions ($N\\approx 550$)\n(Exact $W_1$ Ollivier-Ricci & true multiway $C_{\\mathrm{MW}}$)", pad=8)
+    cmw_summary = " ".join(f"C{i+1}:{100.0*r['c_mw_true']:.0f}%" for i, r in enumerate(top6))
+    ax2.set_title(f"(c) Deep Audit of Top 6 Champions ($N\\approx 550$, v16.1)\n(Fixed WL $C_{{\\mathrm{{MW}}}}$: {cmw_summary})", pad=8)
     ax2.legend(loc="upper right", fontsize=6.5, ncol=2)
     ax2.grid(True, axis="y")
 

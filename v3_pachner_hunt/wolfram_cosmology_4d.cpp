@@ -691,6 +691,7 @@ int main(int argc, char** argv) {
     // Write JSON output
     std::string out_json = out_dir + "/exp15ab_cdt_bounce_results.json";
     FILE* fp = std::fopen(out_json.c_str(), "w");
+    if (!fp) { std::perror(("fopen " + out_json).c_str()); return 1; }
     std::fprintf(fp, "{\n  \"elapsed_s\": %.3f,\n", elapsed);
     std::fprintf(fp, "  \"exp15A_cdt_droplets\": {\n");
     std::fprintf(fp, "    \"T_slices\": %d, \"Gamma\": %.3f, \"mu\": %.3f,\n", T_slices, Gamma, mu);

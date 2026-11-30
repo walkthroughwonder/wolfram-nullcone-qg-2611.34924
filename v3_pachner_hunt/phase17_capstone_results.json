@@ -5,8 +5,8 @@
     "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
     "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
     "external_dependencies": 0,
-    "cold_build_time_s": 1.11,
-    "verify_exe_time_s": 0.218,
+    "cold_build_time_s": 1.526,
+    "verify_exe_time_s": 0.352,
     "total_lean_files": 6,
     "total_loc": 532,
     "sorry_count": 0,
@@ -437,7 +437,8 @@
     },
     "channel2_gamma_ray_bursts": {
       "parity_symmetry_xi1": 0.0,
-      "E_QG2_simplicial_GeV": 2.748219928653318e+19,
+      "E_QG2_photon_O1_benchmark_GeV": 1.2208901282098643e+19,
+      "photon_vs_graviton_note": "Graviton xi_2^gw is NOT applied to GRB photons; conservative O(1) Planck photon benchmark |xi_2^gamma|=1 (E_QG2=E_P=1.2209e19 GeV) is used.",
       "grb_bounds": [
         {
           "source": "GRB 090510 (Fermi-LAT)",
@@ -545,8 +546,8 @@
         "delta_tau_microcanonical_sen_minus_lqg_pct": 3.86,
         "tau_page_sen_pure_grav_rf": 0.693495,
         "tau_page_sen_pure_grav_recheck": 0.693495,
-        "tau_page_sen_full_sm_rf": 0.677918,
-        "S_page_sen_full_sm_rf": 53.013,
+        "tau_page_sen_full_sm_rf": 0.677919,
+        "S_page_sen_full_sm_rf": 53.0131,
         "tau_page_sen_full_sm_exact": 0.677459,
         "tau_page_lqg_p8": 0.615123,
         "tau_page_lqg_recheck": 0.615124,
@@ -558,9 +559,9 @@
         "c_log_values": {
           "Bare_BH": 0.0,
           "Pure_Gravity_Sen_Microcanonical_Exact_16_45": 0.355556,
-          "Pure_Gravity_Sen_Simplicial_RF_Mixed": 2.37915,
+          "Pure_Gravity_Sen_Simplicial_RF_Mixed": 2.379171,
           "Pure_Gravity_Sen_Exact_Mixed_106_45": 2.355556,
-          "Full_SM_Sen_Simplicial_RF": 1.565261,
+          "Full_SM_Sen_Simplicial_RF": 1.565282,
           "Full_SM_Sen_Exact": 1.541667,
           "LQG_SU2_Simplicial_Microcanonical": -1.4671
         },
@@ -599,7 +600,7 @@
     "lean4_custom_axioms": 0
   },
   "figures": {
-    "dark": "fig23_phase17_lean4_observational_capstone_dark.png",
+    "dark": "fig23_phase17_lean4_observational_capstone.png",
     "print": "fig23_phase17_lean4_observational_capstone_print.png"
   }
 }

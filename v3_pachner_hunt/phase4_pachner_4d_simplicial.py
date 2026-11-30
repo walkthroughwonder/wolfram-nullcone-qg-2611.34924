@@ -815,7 +815,7 @@ def make_figure_10(data, theme_name, out_path, dpi):
     ax0.set_ylim(1.15, 4.90)
     ax0.set_xlabel(r"Interior open Alexandrov sub-diamond volume $|I(p,q)|$")
     ax0.set_ylabel("Local Myrheim–Meyer dimension $d_{\\mathrm{MM}}^{\\mathrm{loc}}(|I|)$")
-    ax0.set_title("(a) UV $\\to$ IR Alexandrov Sub-Diamond Flow\n(Foliated 4D Pachner beats $\\ell_1$ lattice $\\to 4.00$)", pad=8)
+    ax0.set_title("(a) UV $\\to$ IR Alexandrov Sub-Diamond Flow (Exact 10-Edge $\\Delta E$)\n($V=650$: $1{,}765$ moves, $d_{\\mathrm{MM}}^{\\mathrm{loc}}=2.76$; see Ph. 9D for $288\\mathrm{k}$)", pad=8)
     ax0.legend(loc="upper left", fontsize=6.2, framealpha=0.88)
     ax0.grid(True)
 
@@ -837,7 +837,7 @@ def make_figure_10(data, theme_name, out_path, dpi):
     ax1.set_ylim(1.05, 3.85)
     ax1.set_xlabel(r"Lazy random-walk diffusion time $t$ on 4-regular dual $G^*_{\mathrm{tet}}$")
     ax1.set_ylabel(r"Spatial spectral dimension $d_S(t) = -2\,\mathrm{d}\ln P/\mathrm{d}\ln t$")
-    ax1.set_title("(b) CDT Dual Spectral Dimension Flow (Phase C vs. Phase B)\n(Smooth UV$\\to$IR $1.83\\to 3.01$ vs. stacked $S^3$ near $4/3$)", pad=8)
+    ax1.set_title("(b) CDT Dual Spectral Dimension Flow (Phase C vs. Phase B)\n(Exact 10-edge $\\Delta E$: UV$\\to$IR $2.05\\to 3.10$ vs. stacked $S^3$ near $4/3$)", pad=8)
     ax1.legend(loc="upper left", fontsize=6.3, framealpha=0.88)
     ax1.grid(True)
 

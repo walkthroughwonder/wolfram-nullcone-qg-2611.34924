@@ -760,45 +760,50 @@ def make_figure_14(data, theme_name, out_path, dpi):
     cd_x = [r["chi_dir"] for r in b2d]; cd_y = [r["q_dir"] for r in b2d]
     cn_x = [r["chi_neu"] for r in b2d]; cn_y = [r["q_neu"] for r in b2d]
     ax2.plot(cd_x, cd_y, color=T["c1"], lw=2.5, marker="o", ms=5.0,
-             label=f"Dirichlet SAFE boundary (Kerr $\\chi_c={data['exp8C']['chi_c_dir']:.3f}$, RN $q_c={data['exp8C']['q_c_dir']:.3f}$)")
+             label=f"Dirichlet curve (a=0 RN $q_c={data['exp8C']['q_c_dir']:.3f}$; a>0 retracted)")
     ax2.plot(cn_x, cn_y, color=T["red"], lw=2.1, ls="--", marker="s", ms=4.5,
-             label=f"Neumann SAFE boundary (Kerr ${data['exp8C']['chi_c_neu']:.3f}$, RN ${data['exp8C']['q_c_neu']:.3f}$)")
-    # Fill the universal near-extremal SAFE shielding ring between Dirichlet boundary and extremal arc!
+             label=f"Neumann curve (a=0 RN $q_c={data['exp8C']['q_c_neu']:.3f}$; a>0 retracted)")
+    # Fill the historical region between Dirichlet boundary and extremal arc (a>0 retracted; a=0 RN retained)
     ring_x = cd_x + list(np.cos(th_ext)[::-1])
     ring_y = cd_y + list(np.sin(th_ext)[::-1])
-    ax2.fill(ring_x, ring_y, color=T["c2"], alpha=0.22, label=r"Universal SAFE shielding ring ($\lambda_{\min}^{\mathrm{Dir}} > 0$ $\forall$ caps)")
+    ax2.fill(ring_x, ring_y, color=T["c2"], alpha=0.22, label=r"Retracted $a>0$ region ($a=0$ RN retained)")
     ax2.fill([0.0] + cd_x + [0.0], [0.0] + cd_y + [0.0], color=T["muted"], alpha=0.14)
     ax2.text(0.36, 0.34, "HARDY CAP-BOUND REGION\n(Requires cap $\\epsilon > \\epsilon_c(a,Q)$;\nSchwarzschild $(0,0)$: $\\epsilon_c=0.042$)",
              fontsize=7.0, color=T["edge"], ha="center", fontweight="bold")
-    ax2.text(0.24, 0.85, "SAFE\nSHIELDING\nRING", fontsize=7.2, color=T["c2"], ha="center", fontweight="bold")
+    ax2.text(0.46, 0.87,
+             "a > 0 KERR-NEWMAN RETRACTED (v16.1)\nFinite-box Darboux artifact;\nexact a = 0 RN ($q_c=0.533/0.593$) retained",
+             fontsize=6.4, color="#FFFFFF", ha="center", va="center", fontweight="bold",
+             bbox=dict(boxstyle="round,pad=0.32", facecolor="#991B1B", edgecolor="#FECACA", lw=1.1, alpha=0.95))
     ax2.set_xlim(0.0, 1.06); ax2.set_ylim(0.0, 1.06)
     ax2.set_aspect("equal", adjustable="box")
     ax2.set_xlabel(r"Dimensionless Kerr–Newman spin $\chi_K = a / M$")
     ax2.set_ylabel(r"Dimensionless electric charge $q_e = Q / M$")
-    ax2.set_title("(c) 2D Kerr–Newman $(a/M, Q/M)$ Interior Cap Phase Diagram\n(Universal near-extremal Cauchy-horizon shielding ring; EM mode $>0$)", pad=8)
-    ax2.legend(loc="lower left", fontsize=6.0, framealpha=0.92)
+    ax2.set_title("(c) Interior Cap Scan: Exact $a=0$ RN Retained [$a>0$ RETRACTED v16.1]\n(Exact RN $q_c=0.533/0.593$, EM mode $>0$; rotating $a>0$ cutoffs retracted)", pad=8)
+    ax2.legend(loc="lower left", fontsize=5.8, framealpha=0.92)
     ax2.grid(True)
 
-    # Panel (d): Experiment 8D — Microscopic SU(2)_k Corner Intertwiners vs. Sen +106/45 Log Split
+    # Panel (d): Experiment 8D — Microscopic SU(2)_k Corner Intertwiners vs. Matched & Mixed Sen Log Split
     c8d = data["exp8D"]["corners"]
     ss = np.array([r["s"] for r in c8d])
     y_lqg = np.array([r["lqg_log_residual"] for r in c8d])
-    y_grav = np.array([r["grav_sen_log_residual"] for r in c8d])
-    y_split = np.array([r["log_split_grav_minus_lqg"] for r in c8d])
-    s_line = np.geomspace(ss[0] * 0.9, ss[-1] * 1.1, 50)
+    y_grav_mixed = np.array([r["grav_sen_log_residual"] for r in c8d])
+    y_grav_micro = (16.0 / 45.0) * np.log(ss)
+    y_split_micro = y_grav_micro - y_lqg
 
-    ax3.plot(ss, y_grav, color=T["c2"], lw=2.4, marker="o", ms=5.8,
-             label=f"Pachner mixed-ensemble edge modes: $c_{{\\log}}={data['exp8D']['c_log_grav_fit']:+.3f}$ (Sen $+106/45$)")
+    ax3.plot(ss, y_grav_micro, color=T["c2"], lw=2.5, marker="o", ms=5.8,
+             label=r"Sen matched microcanonical ($+16/45\ln s = +0.356\ln s$)")
     ax3.plot(ss, y_lqg, color=T["red"], lw=2.4, ls="--", marker="s", ms=5.6,
-             label=f"Live corner $\\mathrm{{SU}}(2)$ LQG singlets $\\ln C_s - 2s\\ln 2$: $c_{{\\log}}={data['exp8D']['c_log_lqg_fit']:+.3f}$ ($-3/2$)")
-    ax3.plot(ss, y_split, color=T["c1"], lw=2.1, ls=":", marker="^", ms=5.2,
-             label=f"Exact log separation $\\Delta c_{{\\log}} = {data['exp8D']['delta_c_log_fit']:+.3f}$ (theory $+347/90 = +3.856$)")
+             label=f"Live corner $\\mathrm{{SU}}(2)$ LQG singlets: $c_{{\\log}}={data['exp8D']['c_log_lqg_fit']:+.3f}$ ($-3/2$)")
+    ax3.plot(ss, y_split_micro, color=T["c1"], lw=2.3, ls="-.", marker="^", ms=5.4,
+             label=r"Matched microcanonical split $\Delta c_{\log} = +167/90 = +1.856$ (v16.1)")
+    ax3.plot(ss, y_grav_mixed, color=T["muted"], lw=1.4, ls=":", alpha=0.85,
+             label=r"Ref: Sen mixed-ensemble ($+106/45\ln s$; mixed split $+347/90$)")
     ax3.axhline(0.0, color=T["edge"], lw=0.9, ls="-", alpha=0.5)
     ax3.set_xscale("log")
     ax3.set_xlabel(r"Live triangulated corner 2-sphere area $s = F_S/2$ ($\chi=2$, $b_1(S^*)=s+1$)")
     ax3.set_ylabel(r"Sub-leading logarithmic entropy correction $\Delta S_{\log}(s)$")
-    ax3.set_title("(d) Live Corner $\\mathrm{SU}(2)_k$ Intertwiners vs. Sen $+106/45$ Log Split\n(Exact $-3/2\\ln s$ LQG singlet vs. $+106/45\\ln s$ gravity on identical live $S^2$!)", pad=8)
-    ax3.legend(loc="upper left", fontsize=6.2, framealpha=0.92)
+    ax3.set_title("(d) Live Corner $\\mathrm{SU}(2)_k$ Intertwiners vs. Matched Sen Log Split\n(Matched microcanonical $+16/45$ vs. $-3/2$: exact $+167/90$; v16.1 corrected)", pad=8)
+    ax3.legend(loc="upper left", fontsize=6.0, framealpha=0.92)
     ax3.grid(True, which="both", alpha=0.45)
 
     fig.savefig(out_path, bbox_inches="tight", facecolor=fig.get_facecolor())

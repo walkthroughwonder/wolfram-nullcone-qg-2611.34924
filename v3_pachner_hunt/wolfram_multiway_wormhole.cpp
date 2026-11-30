@@ -649,6 +649,7 @@ static void run_exp13a_multiway_pi(const std::string& out_dir) {
 
     std::string out_json = out_dir + "/exp13a_multiway_pi_results.json";
     FILE* fp = std::fopen(out_json.c_str(), "w");
+    if (!fp) { std::perror(("fopen " + out_json).c_str()); std::exit(1); }
     std::fprintf(fp, "{\n  \"L\": %d, \"V\": %d, \"N_hist\": %d, \"chi0_ok\": %d, \"zero_tears_ok\": %d,\n",
                  L, L*L*L, N_hist, all_chi0, all_0tears);
     std::fprintf(fp, "  \"S_init\": %.6f, \"def_init\": %.6f, \"S_classical_annealed\": %.6f, \"def_classical_annealed\": %.6f,\n",
@@ -805,6 +806,7 @@ static void run_exp13b_wormhole_surgery(const std::string& out_dir) {
     // Scan wormhole throat length L_throat in {2, 3, 4, 5, 6} + live post-surgery Pachner evolution!
     std::string out_json = out_dir + "/exp13b_wormhole_surgery_results.json";
     FILE* fp = std::fopen(out_json.c_str(), "w");
+    if (!fp) { std::perror(("fopen " + out_json).c_str()); std::exit(1); }
     std::fprintf(fp, "{\n  \"s3_bridge\": {\"dist_before\": %d, \"dist_after\": %d, "
                      "\"V_after\": %d, \"T_after\": %zu, \"chi_after\": %d, \"tears_after\": %d, \"orientable_after\": %s},\n",
                  dist_ss_before, dist_ss_after, M_ss.n_verts_alive, M_ss.alive_tets.size(),
