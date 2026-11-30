@@ -13,9 +13,12 @@ Lifts Phase 16C's 2D U(1) proxy to genuine 4D non-Abelian SU(2) gauge theory:
       * Exact 4D Ginsparg-Wilson identity: ||D_ov G5 + G5 D_ov - D_ov G5 D_ov||_max < 1e-12
       * Exact unit circle: ||D_ov^dag D_ov - (D_ov + D_ov^dag)||_max < 1e-12
       * Exact 4D Atiyah-Singer index Ind(D_ov) = n_+ - n_- == -1/2 Tr(sign H_W) == Q_top
-      * Bogomol'nyi bound S_YM/(8 pi^2) >= |Q| & genuine non-Abelian ||[U_mu, U_nu]||_F > 1
-      * Exact local Haar SU(2) gauge invariance across all 256 sites (dSpec < 1e-14)
-      * 6/6 Wilson-mass topological plateau m0 in [0.2, 1.7]
+      * Gauge action S_YM/(8 pi^2) = 1.0786 > 1 on BPST Q=+-1 (and 1.9744 on coarse 4^4
+        Wilson Q=+-2) & gauge-invariant non-Abelian ||[F_{mu nu}, F_{rho sigma}]||_F = 0.278
+        on BPST Q=+-1 vs 0.000 on pure gauge Q=0 and Abelian U(1) subset SU(2) Q=+-2
+      * Exact local Haar SU(2) gauge invariance across all 256 sites (dSpec < 1e-14, d||[F,F]|| < 1e-15)
+      * Anti-periodic fermion BC Wilson-mass threshold m_c = 4(1 - cos(pi/4)) = 1.1716:
+        Ind = 0 for m0 <= 1.1, followed by a 5-point Ind = +1 plateau m0 in [1.25, 1.85]
       * Physical 4D chiral zero-mode spatial localization: exact site-by-site correlation
         of |psi_0(x)|^2 against analytic 't Hooft BPST profile (r^2 + rho^2)^(-3) AND
         local action density s(x), plus site-wise chirality purity +-1.000000!

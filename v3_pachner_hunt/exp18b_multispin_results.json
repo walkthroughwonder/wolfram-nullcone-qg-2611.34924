@@ -36,10 +36,10 @@
       2.48767
     ],
     "flat_null_r_range": [
-      2.9525,
-      3.4475
+      2.7875,
+      3.2825
     ],
-    "flat_null_vol4": 891.5592
+    "flat_null_vol4": 802.2075
   },
   "spin_sectors": {
     "scalar": {
@@ -69,9 +69,9 @@
       "off_horizon_shells_RF_deg3": 0.022687,
       "off_horizon_shells_RF_deg3_err_pct": 2.092,
       "weyl_volume_a0_err_pct": 1.2e-05,
-      "flat_null_a4_raw": 1.1466889146733129e-05,
-      "flat_null_a4_per_V4": 1.2861612733243087e-08,
-      "flat_null_snr": 1828.9,
+      "flat_null_a4_raw": 1.0324577546334325e-05,
+      "flat_null_a4_per_V4": 1.287020821695377e-08,
+      "flat_null_snr": 2031.2,
       "shell_weyl_pearson_r": 0.9999721
     },
     "dirac": {
@@ -101,9 +101,9 @@
       "off_horizon_shells_RF_deg3": -0.075837,
       "off_horizon_shells_RF_deg3_err_pct": 2.495,
       "weyl_volume_a0_err_pct": 1.3e-05,
-      "flat_null_a4_raw": 4.587028512075569e-05,
-      "flat_null_a4_per_V4": 5.144951133975872e-08,
-      "flat_null_snr": 1576.8,
+      "flat_null_a4_raw": 4.1298967935856815e-05,
+      "flat_null_a4_per_V4": 5.1481652793483034e-08,
+      "flat_null_snr": 1751.3,
       "shell_weyl_pearson_r": 0.9999867
     },
     "vec": {
@@ -133,9 +133,9 @@
       "off_horizon_shells_RF_deg3": -0.242464,
       "off_horizon_shells_RF_deg3_err_pct": 0.81,
       "weyl_volume_a0_err_pct": 1.2e-05,
-      "flat_null_a4_raw": 4.586824071471744e-05,
-      "flat_null_a4_per_V4": 5.1447218271569345e-08,
-      "flat_null_snr": 4986.7,
+      "flat_null_a4_raw": 4.129251827111366e-05,
+      "flat_null_a4_per_V4": 5.147361289763243e-08,
+      "flat_null_snr": 5539.3,
       "shell_weyl_pearson_r": 0.9999996
     },
     "maxwell": {
@@ -165,9 +165,9 @@
       "off_horizon_shells_RF_deg3": -0.287838,
       "off_horizon_shells_RF_deg3_err_pct": 0.364,
       "weyl_volume_a0_err_pct": 1.1e-05,
-      "flat_null_a4_raw": 2.2933444064467705e-05,
-      "flat_null_a4_per_V4": 2.5722850585043734e-08,
-      "flat_null_snr": 11802.5,
+      "flat_null_a4_raw": 2.0648186683319722e-05,
+      "flat_null_a4_per_V4": 2.5739209253284024e-08,
+      "flat_null_snr": 13108.8,
       "shell_weyl_pearson_r": 0.9999995
     },
     "grav": {
@@ -197,9 +197,9 @@
       "off_horizon_shells_RF_deg3": 4.709789,
       "off_horizon_shells_RF_deg3_err_pct": 0.028,
       "weyl_volume_a0_err_pct": 8.9e-05,
-      "flat_null_a4_raw": 2.2933301116953358e-05,
-      "flat_null_a4_per_V4": 2.5722690250750173e-08,
-      "flat_null_snr": 192212.4,
+      "flat_null_a4_raw": 2.0648588959190482e-05,
+      "flat_null_a4_per_V4": 2.5739710714403775e-08,
+      "flat_null_snr": 213480.2,
       "shell_weyl_pearson_r": 0.9999999
     }
   },
@@ -222,8 +222,8 @@
       "FREE_deg3_err_pct": 0.602,
       "RF_deg3_t062": 2.349829,
       "RF_deg3_t062_err_pct": 0.243,
-      "flat_null_a4_raw": 1.1466650558476679e-05,
-      "flat_null_snr": 192212.4
+      "flat_null_a4_raw": 1.0324294479595241e-05,
+      "flat_null_snr": 213480.2
     },
     "grav_photon": {
       "label": "Gravity + Photon (IR)",
@@ -243,8 +243,8 @@
       "FREE_deg3_err_pct": 0.677,
       "RF_deg3_t062": 2.205389,
       "RF_deg3_t062_err_pct": 0.259,
-      "flat_null_a4_raw": 2.2933371743282945e-05,
-      "flat_null_snr": 90204.6
+      "flat_null_a4_raw": 2.0648386944665192e-05,
+      "flat_null_snr": 100186.8
     },
     "grav_photon_3nu": {
       "label": "Gravity + Photon + 3 Weyl nu",
@@ -264,8 +264,8 @@
       "FREE_deg3_err_pct": 0.577,
       "RF_deg3_t062": 2.263497,
       "RF_deg3_t062_err_pct": 0.262,
-      "flat_null_a4_raw": -1.1469340752285456e-05,
-      "flat_null_snr": 185097.1
+      "flat_null_a4_raw": -1.0325838968085817e-05,
+      "flat_null_snr": 205595.1
     },
     "full_sm_plus_gravity": {
       "label": "Full Massless SM + Gravity",
@@ -285,8 +285,8 @@
       "FREE_deg3_err_pct": 0.198,
       "RF_deg3_t062": 1.532734,
       "RF_deg3_t062_err_pct": 0.579,
-      "flat_null_a4_raw": -0.0003440396421373096,
-      "flat_null_snr": 4172.8
+      "flat_null_a4_raw": -0.0003097508384672956,
+      "flat_null_snr": 4634.8
     }
   },
   "radial_weyl_profiles": {
@@ -1115,7 +1115,7 @@
     "max_spin_RF_deg3_err_pct": 0.817,
     "max_spin_RF_deg3_t062_err_pct": 0.385,
     "max_spin_FREE_deg3_err_pct": 3.199,
-    "min_flat_null_snr": 1576.8,
+    "min_flat_null_snr": 1751.3,
     "min_shell_weyl_pearson_r": 0.9999721,
     "sm_plus_gravity_RF_deg3_err_pct": 0.679,
     "sm_plus_gravity_FREE_deg3_err_pct": 0.198,

@@ -108,10 +108,10 @@ def main():
 
     # Primary curved region: smooth horizon-inclusive S^2 x D^2 interior r in [1.0, 2.52] (93.76% of total curvature!)
     # Secondary off-horizon shell-scaling region: r in [1.46, 2.52] (18 shells spanning 22x change in C^2 = 12/r^6)
-    # Volume-matched flat R^3 x S^1 deep interior null control: r in [2.90, 3.50] (>= 1.9 from both Dirichlet walls)
+    # Volume-matched flat R^3 x S^1 deep interior null control: r in [2.75, 3.30] (strictly < r_safe=3.36, >=1.79 from walls)
     hor_mask = rmid_s <= 2.52
     shell_mask = (rmid_s >= 1.46) & (rmid_s <= 2.52)
-    flat_mask = (rmid_f >= 2.90) & (rmid_f <= 3.50)
+    flat_mask = (rmid_f >= 2.75) & (rmid_f <= 3.30)
 
     weyl_frac_hor = float(np.sum(elem_weyl_frac[hor_mask]))
     weyl_frac_shell = float(np.sum(elem_weyl_frac[shell_mask]))
@@ -127,7 +127,7 @@ def main():
     print(f"Nested mesh audit:  schw dx={sm_diff:.2e}, dV={sv_diff:.2e} | flat dx={fm_diff:.2e}, dV={fv_diff:.2e}")
     print(f"Primary Schw region: r in [1.000, 2.520] ({int(hor_mask.sum())} elems, {weyl_frac_hor*100:.2f}% total Weyl C^2, V4={vol4_hor:.2f})")
     print(f"Shell-profile zone:  r in [1.485, 2.488] ({int(shell_mask.sum())} elems, {weyl_frac_shell*100:.2f}% total Weyl C^2)")
-    print(f"Flat null interior:  r in [2.900, 3.500] ({int(flat_mask.sum())} elems, V4={vol4_flat:.2f}, >=1.9 from walls)\n")
+    print(f"Flat null interior:  r in [{rmid_f[flat_mask][0]:.4f}, {rmid_f[flat_mask][-1]:.4f}] ({int(flat_mask.sum())} elems, V4={vol4_flat:.2f}, strictly < r_safe=3.36)\n")
 
     spin_results = {}
     radial_profiles = {}

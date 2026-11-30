@@ -231,11 +231,13 @@ def render_fig24(d18a, d18b, d18c, d18d, out_path, theme="dark"):
     ax.legend(loc="lower center", ncol=2, fontsize=7.2, frameon=True, facecolor=p["badge_bg"], edgecolor=p["badge_edge"], labelcolor=p["fg"])
 
     au_b = d18b["audit_summary"]
+    min_snr_k = au_b["min_flat_null_snr"] / 1000.0
+    max_snr_k = max(v["flat_null_snr"] for v in d18b["spin_sectors"].values()) / 1000.0
     add_badge(
         ax,
         f"All 5 spins RF3 ≤ {au_b['max_spin_RF_deg3_err_pct']:.2f}%\n"
         f"SM+Grav FREE3: {au_b['sm_plus_gravity_FREE_deg3_err_pct']:.2f}%\n"
-        f"Flat SNR: 1.6k–192k:1\n"
+        f"Flat SNR: {min_snr_k:.1f}k–{max_snr_k:.0f}k:1\n"
         f"Shell C² r ≥ {au_b['min_shell_weyl_pearson_r']:.5f}",
         0.015, 0.63, p, fontsize=7.0,
     )
