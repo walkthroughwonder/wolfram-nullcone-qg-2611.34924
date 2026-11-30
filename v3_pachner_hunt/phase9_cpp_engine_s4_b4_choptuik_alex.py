@@ -347,9 +347,9 @@ def plot_fig15(summary, out_path, theme="dark", dpi=180):
                   left=0.065, right=0.955, top=0.905, bottom=0.065)
 
     fig.suptitle(
-        "Phase 9 (v8.0): Compiled C++20 4D Pachner Engine (V = 10⁵), Direct Simplicial B₄ = +29/90, "
+        "Phase 9 (v16.1.2): Compiled C++20 3D Pachner Engine (V = 10⁵), Direct Simplicial B₄ = +29/90, "
         "Macroscopic Choptuik Collapse & 3-Decade Alexandrov Scaling",
-        fontsize=11.6, fontweight="bold", y=0.965, color=fg,
+        fontsize=10.9, fontweight="bold", y=0.965, color=fg,
     )
 
     # -------------------------------------------------------------------------

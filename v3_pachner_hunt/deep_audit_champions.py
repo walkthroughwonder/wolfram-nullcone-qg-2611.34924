@@ -573,11 +573,22 @@ def make_figure_8(evo, audited, theme_name, out_path, dpi):
         markeredgecolor=T["edge"], markeredgewidth=0.6, zorder=6,
         label="Top 15 champions (3 seeds, $N\\approx 550$)"
     )
+    label_offsets = {
+        1: (-32, 6),   # C1 (3.96, 2.42) — upper-left, cleanly separated from C3
+        2: (8, 6),     # C2 (4.07, 3.16) — upper-right
+        3: (14, -15),  # C3 (3.96, 2.38) — lower-right, cleanly separated from C1
+        4: (-38, 12),  # C4 (3.96, 2.72) — upper-left, clear of error bar
+        5: (22, 6),    # C5 (4.09, 2.83) — upper-right, clear of error bar
+    }
     for idx_c, r in enumerate(top15[:5], 1):
-        ox = 6 if idx_c % 2 == 1 else -18
-        oy = 5 if idx_c <= 3 else -11
-        ax1.annotate(f"C{idx_c}", (r["seed_d_mm_mean"], r["seed_d_H_mean"]),
-                     xytext=(ox, oy), textcoords="offset points", fontsize=7.2, fontweight="bold")
+        ox, oy = label_offsets[idx_c]
+        ax1.annotate(
+            f"C{idx_c}", (r["seed_d_mm_mean"], r["seed_d_H_mean"]),
+            xytext=(ox, oy), textcoords="offset points", fontsize=7.2, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.12", facecolor=T["rc"]["axes.facecolor"], edgecolor="none", alpha=0.82),
+            arrowprops=dict(arrowstyle="-", lw=0.55, color=T["rc"]["text.color"], alpha=0.55, shrinkA=0, shrinkB=3),
+            zorder=9,
+        )
     ax1.set_xlim(1.5, 6.5)
     ax1.set_ylim(1.0, 5.2)
     ax1.set_xlabel(r"Causal dimension $d_{\mathrm{MM}}(\mathcal{G}_C)$ (target $4.0$)")
