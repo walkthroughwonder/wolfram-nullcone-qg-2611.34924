@@ -1,0 +1,316 @@
+{
+  "experiment": "18C_4D_SU2_BPST_Overlap_Atiyah_Singer",
+  "fermion_bc": "anti-periodic (all 4 cycles)",
+  "lattice": "4^4",
+  "N_sites": 256,
+  "N_dof": 2048,
+  "rho_bpst": 1.35,
+  "elapsed_s": 87.255,
+  "sectors": [
+    {
+      "name": "SelfDual_T4_Q-2",
+      "Q_expected": -2,
+      "S_YM_over_8pi2": 1.97443,
+      "Q_clover_naive": -1.89928,
+      "max_nonabelian_comm_F": 0.0,
+      "N_dof": 2048,
+      "m0": 1.4,
+      "herm_err": 0.0,
+      "min_abs_HW": 0.6849371579354256,
+      "gw_err": 5.461210990385164e-14,
+      "circle_err": 5.460917685126878e-14,
+      "n_zero": 2,
+      "n_plus": 0,
+      "n_minus": 2,
+      "ind_nplus_minus_nminus": -2,
+      "ind_neg_half_tr_signHW": -2,
+      "lowest_6_sq_evals": [
+        -7.975620479823719e-15,
+        6.34489643382326e-16,
+        0.5475653501484354,
+        0.5475653501484403,
+        0.5475653501484403,
+        0.5475653501484457
+      ],
+      "exact_index_match": true
+    },
+    {
+      "name": "BPST_SU2_Anti_Q-1",
+      "Q_expected": -1,
+      "S_YM_over_8pi2": 1.078632,
+      "Q_clover_naive": -0.51434,
+      "max_nonabelian_comm_F": 0.27783,
+      "N_dof": 2048,
+      "m0": 1.4,
+      "herm_err": 0.0,
+      "min_abs_HW": 0.08584971162967392,
+      "gw_err": 4.594191443616481e-13,
+      "circle_err": 4.594185591934052e-13,
+      "n_zero": 1,
+      "n_plus": 0,
+      "n_minus": 1,
+      "ind_nplus_minus_nminus": -1,
+      "ind_neg_half_tr_signHW": -1,
+      "lowest_6_sq_evals": [
+        1.6160873121081411e-15,
+        1.2791148943837451,
+        1.2791148943837478,
+        1.2792151831529441,
+        1.27921518315295,
+        1.279299162079412
+      ],
+      "exact_index_match": true
+    },
+    {
+      "name": "Haar_PureGauge_Q0",
+      "Q_expected": 0,
+      "S_YM_over_8pi2": -0.0,
+      "Q_clover_naive": -0.0,
+      "max_nonabelian_comm_F": 0.0,
+      "N_dof": 2048,
+      "m0": 1.4,
+      "herm_err": 0.0,
+      "min_abs_HW": 1.4325428270455918,
+      "gw_err": 9.325873444792017e-15,
+      "circle_err": 9.325873801020913e-15,
+      "n_zero": 0,
+      "n_plus": 0,
+      "n_minus": 0,
+      "ind_nplus_minus_nminus": 0,
+      "ind_neg_half_tr_signHW": 0,
+      "lowest_6_sq_evals": [
+        1.6810885923497332,
+        1.6810885923497358,
+        1.6810885923497358,
+        1.6810885923497367,
+        1.6810885923497372,
+        1.6810885923497385
+      ],
+      "exact_index_match": true
+    },
+    {
+      "name": "BPST_SU2_Inst_Q+1",
+      "Q_expected": 1,
+      "S_YM_over_8pi2": 1.078629,
+      "Q_clover_naive": 0.51429,
+      "max_nonabelian_comm_F": 0.27833,
+      "N_dof": 2048,
+      "m0": 1.4,
+      "herm_err": 0.0,
+      "min_abs_HW": 0.08576056233101337,
+      "gw_err": 9.53015444338235e-13,
+      "circle_err": 9.530154443382774e-13,
+      "n_zero": 1,
+      "n_plus": 1,
+      "n_minus": 0,
+      "ind_nplus_minus_nminus": 1,
+      "ind_neg_half_tr_signHW": 1,
+      "lowest_6_sq_evals": [
+        8.730473359520762e-16,
+        1.2791481834063236,
+        1.279148183406332,
+        1.2792324751522757,
+        1.2792324751522801,
+        1.279330906943664
+      ],
+      "exact_index_match": true
+    },
+    {
+      "name": "SelfDual_T4_Q+2",
+      "Q_expected": 2,
+      "S_YM_over_8pi2": 1.97443,
+      "Q_clover_naive": 1.89928,
+      "max_nonabelian_comm_F": 0.0,
+      "N_dof": 2048,
+      "m0": 1.4,
+      "herm_err": 0.0,
+      "min_abs_HW": 0.6849371579354246,
+      "gw_err": 3.628920729295575e-13,
+      "circle_err": 3.6289041820870644e-13,
+      "n_zero": 2,
+      "n_plus": 2,
+      "n_minus": 0,
+      "ind_nplus_minus_nminus": 2,
+      "ind_neg_half_tr_signHW": 2,
+      "lowest_6_sq_evals": [
+        -1.7569396165263531e-15,
+        1.203726492287867e-15,
+        0.5475653501483894,
+        0.5475653501484219,
+        0.5475653501484419,
+        0.5475653501484434
+      ],
+      "exact_index_match": true
+    }
+  ],
+  "all_5_sectors_exact": true,
+  "max_gw_err": 9.53015444338235e-13,
+  "max_circle_err": 9.530154443382774e-13,
+  "gauge_invariance_audit": {
+    "delta_S_YM": 1.3322676295501878e-15,
+    "delta_Q_clover": 2.220446049250313e-16,
+    "delta_max_comm_F": 4.440892098500626e-16,
+    "max_delta_lowest6_sq_evals": 1.687538997430238e-14,
+    "ind_before": 1,
+    "ind_after": 1,
+    "exact_gauge_invariant": true
+  },
+  "m0_plateau": [
+    {
+      "m0": 0.2,
+      "ind_overlap": 0,
+      "min_abs_HW": 0.734192
+    },
+    {
+      "m0": 0.5,
+      "ind_overlap": 0,
+      "min_abs_HW": 0.469888
+    },
+    {
+      "m0": 0.8,
+      "ind_overlap": 0,
+      "min_abs_HW": 0.228108
+    },
+    {
+      "m0": 1.1,
+      "ind_overlap": 0,
+      "min_abs_HW": 0.030668
+    },
+    {
+      "m0": 1.25,
+      "ind_overlap": 1,
+      "min_abs_HW": 0.040147
+    },
+    {
+      "m0": 1.4,
+      "ind_overlap": 1,
+      "min_abs_HW": 0.085761
+    },
+    {
+      "m0": 1.55,
+      "ind_overlap": 1,
+      "min_abs_HW": 0.103769
+    },
+    {
+      "m0": 1.7,
+      "ind_overlap": 1,
+      "min_abs_HW": 0.095236
+    },
+    {
+      "m0": 1.85,
+      "ind_overlap": 1,
+      "min_abs_HW": 0.063428
+    }
+  ],
+  "zero_mode_localization_Q_plus1": {
+    "pearson_vs_thooft_profile": 0.971012,
+    "pearson_vs_ym_action_density": 0.99354,
+    "core_16site_probability_frac": 0.373024,
+    "uniform_16site_baseline": 0.0625,
+    "core_enrichment_factor": 5.968,
+    "max_sitewise_chirality_purity_err": 0.0,
+    "radial_shells": [
+      {
+        "r2": 1.0,
+        "r": 1.0,
+        "n_sites": 16,
+        "rho_overlap_mean": 0.02331402,
+        "rho_thooft_mean": 0.02631029,
+        "action_density_mean": 1.75187471
+      },
+      {
+        "r2": 3.0,
+        "r": 1.7321,
+        "n_sites": 64,
+        "rho_overlap_mean": 0.00756095,
+        "rho_thooft_mean": 0.00527486,
+        "action_density_mean": 0.512668
+      },
+      {
+        "r2": 5.0,
+        "r": 2.2361,
+        "n_sites": 96,
+        "rho_overlap_mean": 0.00135083,
+        "rho_thooft_mean": 0.00186293,
+        "action_density_mean": 0.18663415
+      },
+      {
+        "r2": 7.0,
+        "r": 2.6458,
+        "n_sites": 64,
+        "rho_overlap_mean": 0.0002024,
+        "rho_thooft_mean": 0.00086149,
+        "action_density_mean": 0.08711668
+      },
+      {
+        "r2": 9.0,
+        "r": 3.0,
+        "n_sites": 16,
+        "rho_overlap_mean": 2.76e-05,
+        "rho_thooft_mean": 0.00046671,
+        "action_density_mean": 0.05200207
+      }
+    ]
+  },
+  "zero_mode_localization_Q_minus1": {
+    "pearson_vs_thooft_profile": 0.971008,
+    "pearson_vs_ym_action_density": 0.993543,
+    "core_16site_probability_frac": 0.373015,
+    "uniform_16site_baseline": 0.0625,
+    "core_enrichment_factor": 5.968,
+    "max_sitewise_chirality_purity_err": 0.0,
+    "radial_shells": [
+      {
+        "r2": 1.0,
+        "r": 1.0,
+        "n_sites": 16,
+        "rho_overlap_mean": 0.02331343,
+        "rho_thooft_mean": 0.02631029,
+        "action_density_mean": 1.75176163
+      },
+      {
+        "r2": 3.0,
+        "r": 1.7321,
+        "n_sites": 64,
+        "rho_overlap_mean": 0.00756099,
+        "rho_thooft_mean": 0.00527486,
+        "action_density_mean": 0.51268628
+      },
+      {
+        "r2": 5.0,
+        "r": 2.2361,
+        "n_sites": 96,
+        "rho_overlap_mean": 0.00135089,
+        "rho_thooft_mean": 0.00186293,
+        "action_density_mean": 0.18664222
+      },
+      {
+        "r2": 7.0,
+        "r": 2.6458,
+        "n_sites": 64,
+        "rho_overlap_mean": 0.00020242,
+        "rho_thooft_mean": 0.00086149,
+        "action_density_mean": 0.08711886
+      },
+      {
+        "r2": 9.0,
+        "r": 3.0,
+        "n_sites": 16,
+        "rho_overlap_mean": 2.76e-05,
+        "rho_thooft_mean": 0.00046671,
+        "action_density_mean": 0.05200246
+      }
+    ]
+  },
+  "bc_diagnostic": {
+    "note": "Anti-periodic fermion BCs remove free p=0 torus modes (8 spurious zero modes in Q=0 and 2.3e-8 near-zero mixing in Q=+1 on L=4) while keeping gauge action S_YM and topological index Q_top identical.",
+    "anti_periodic_Q0_n_zero": 0,
+    "periodic_Q0_n_zero": 8,
+    "anti_periodic_Q1_gap": 1.2791481834063236,
+    "periodic_Q1_gap": 2.2967674758101614e-08,
+    "anti_periodic_Q1_pearson_thooft": 0.971012,
+    "periodic_Q1_pearson_thooft": -0.384329,
+    "anti_periodic_Q1_core_enrichment": 5.968,
+    "periodic_Q1_core_enrichment": 0.631
+  }
+}

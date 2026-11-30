@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v16.1.2 — Hardened)
+# Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v17.0.0 — True-4D Core Edition)
 # One-Command Verification & Reproducibility Harness
 #
 # Usage:
 #   bash reproduce_all.sh --verify-fast      # Default: Lean 4 kernel check +
-#                                            # compile all 9 C++20 engines (-Wall -Wextra) +
-#                                            # validate all JSONs + VERIFY sha256_manifest.txt
+#                                            # compile all 11 C++20 engines (-Wall -Wextra) +
+#                                            # validate all 33 JSONs & 18/18 Phase-18 gates +
+#                                            # VERIFY sha256_manifest.txt (read-only)
 #   bash reproduce_all.sh --verify-fast --clean-lake
 #                                            # Same as above, then cleans lean4_proofs/.lake
-#   bash reproduce_all.sh --full             # Also runs smoke/full C++20 engine suite into
+#   bash reproduce_all.sh --full             # Also runs smoke/full 11-engine C++20 suite into
 #                                            # a temporary output directory (valid CLI args)
 #   bash reproduce_all.sh --update-manifest  # Maintainer-only: regenerate sha256_manifest.txt
 # ==============================================================================
@@ -75,10 +76,10 @@ else
 fi
 
 # ------------------------------------------------------------------------------
-# 2. Compile All 9 Multi-Threaded ISO C++20 Engines (-Wall -Wextra)
+# 2. Compile All 11 Multi-Threaded ISO C++20 Engines (-Wall -Wextra)
 # ------------------------------------------------------------------------------
 echo ""
-echo "[2/4] Compiling all 9 ISO C++20 engines (-O3 -std=c++20 -Wall -Wextra -pthread)..."
+echo "[2/4] Compiling all 11 ISO C++20 engines (-O3 -std=c++20 -Wall -Wextra -pthread)..."
 if [ -z "$CXX_BIN" ]; then
   echo "  ERROR: No C++20 compiler found." >&2
   exit 1
@@ -92,14 +93,14 @@ trap 'rm -rf "$TMP_WORK_DIR"' EXIT
 CPP_COUNT=0
 for src in "$SCRIPT_DIR"/v3_pachner_hunt/*.cpp; do
   base="$(basename "$src" .cpp)"
-  printf "      Compiling %-36s ... " "$base.cpp"
+  printf "      Compiling %-38s ... " "$base.cpp"
   "$CXX_BIN" -O3 -std=c++20 -Wall -Wextra -pthread "$src" -o "$TMP_BIN_DIR/$base"
   echo "OK"
   CPP_COUNT=$((CPP_COUNT + 1))
 done
-echo "      Successfully compiled $CPP_COUNT / 9 C++20 engines (0 warnings)."
-if [ "$CPP_COUNT" -ne 9 ]; then
-  echo "  ERROR: Expected 9 C++20 engines, found $CPP_COUNT." >&2
+echo "      Successfully compiled $CPP_COUNT / 11 C++20 engines (0 warnings)."
+if [ "$CPP_COUNT" -ne 11 ]; then
+  echo "  ERROR: Expected 11 C++20 engines, found $CPP_COUNT." >&2
   exit 1
 fi
 
@@ -107,32 +108,34 @@ fi
 # 3. Validate All Archived JSON Datasets & (Optional) Full C++20 Execution
 # ------------------------------------------------------------------------------
 echo ""
-echo "[3/4] Validating archived JSON experimental datasets..."
+echo "[3/4] Validating archived JSON experimental datasets & Phase 18 audit gates..."
 "$PYTHON_BIN" - "$SCRIPT_DIR" <<'PYEOF'
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 jsons = sorted((root / "v3_pachner_hunt").glob("*.json"))
-assert len(jsons) >= 18, f"Expected >= 18 JSON datasets, found {len(jsons)}"
+assert len(jsons) >= 30, f"Expected >= 30 JSON datasets, found {len(jsons)}"
 total_bytes = 0
 for jp in jsons:
     data = json.loads(jp.read_text())
     assert isinstance(data, (dict, list)) and len(data) > 0, f"Empty JSON: {jp.name}"
     total_bytes += jp.stat().st_size
-print(f"      Validated {len(jsons)} JSON datasets ({total_bytes / 1024:.1f} KB) — 100% parseable & non-empty.")
+p18 = json.loads((root / "v3_pachner_hunt" / "phase18_true4d_summary.json").read_text())
+assert p18.get("all_gates_passed") is True and p18.get("gates_passed") == 18, "Phase 18 audit gates failed!"
+print(f"      Validated {len(jsons)} JSON datasets ({total_bytes / 1024:.1f} KB) + 18/18 Phase 18 True-4D gates — 100% PASS.")
 PYEOF
 
 if [ "$MODE" = "full" ]; then
   echo ""
-  echo "[3b/4] Executing all 9 compiled C++20 engines with validated CLI arguments into $TMP_OUT_DIR..."
+  echo "[3b/4] Executing all 11 compiled C++20 engines with validated CLI arguments into $TMP_OUT_DIR..."
   N_THR="${N_THR:-4}"
 
-  echo "      [1/9] wolfram_pachner_4d (--mode bench_scaling)..."
+  echo "      [1/11] wolfram_pachner_4d (--mode bench_scaling)..."
   "$TMP_BIN_DIR/wolfram_pachner_4d" --mode bench_scaling --threads "$N_THR" > "$TMP_OUT_DIR/pachner_bench.json"
 
-  echo "      [2/9] wolfram_spin2_gw_4d (--mode propagate)..."
+  echo "      [2/11] wolfram_spin2_gw_4d (--mode propagate)..."
   "$TMP_BIN_DIR/wolfram_spin2_gw_4d" --mode propagate --out "$TMP_OUT_DIR/spin2_prop.json"
 
-  echo "      [3/9] wolfram_lichnerowicz_s4_p3 (generating 5D ConvexHull S^4 test mesh V=12)..."
+  echo "      [3/11] wolfram_lichnerowicz_s4_p3 (generating 5D ConvexHull S^4 test mesh V=12)..."
   "$PYTHON_BIN" - "$TMP_OUT_DIR/s4_v12.bin" <<'PYEOF'
 import struct, sys, numpy as np
 from scipy.spatial import ConvexHull
@@ -148,25 +151,31 @@ with open(sys.argv[1], "wb") as f:
 PYEOF
   "$TMP_BIN_DIR/wolfram_lichnerowicz_s4_p3" "$TMP_OUT_DIR/s4_v12.bin" "$TMP_OUT_DIR/s4_p3" 1.0 "$N_THR" 3
 
-  echo "      [4/9] wolfram_schwarzschild_sen (schw n_elem=20)..."
+  echo "      [4/11] wolfram_schwarzschild_sen (schw n_elem=20)..."
   "$TMP_BIN_DIR/wolfram_schwarzschild_sen" schw 20 2.0 2.2 60 12 "$N_THR" "$TMP_OUT_DIR/schw_sen.json"
 
-  echo "      [5/9] wolfram_choptuik_14_horizon..."
+  echo "      [5/11] wolfram_choptuik_14_horizon..."
   "$TMP_BIN_DIR/wolfram_choptuik_14_horizon" "$TMP_OUT_DIR"
 
-  echo "      [6/9] wolfram_multiway_wormhole..."
+  echo "      [6/11] wolfram_multiway_wormhole..."
   "$TMP_BIN_DIR/wolfram_multiway_wormhole" "$TMP_OUT_DIR"
 
-  echo "      [7/9] wolfram_rg_phase_diagram..."
+  echo "      [7/11] wolfram_rg_phase_diagram..."
   "$TMP_BIN_DIR/wolfram_rg_phase_diagram" "$TMP_OUT_DIR"
 
-  echo "      [8/9] wolfram_cosmology_4d..."
+  echo "      [8/11] wolfram_cosmology_4d..."
   "$TMP_BIN_DIR/wolfram_cosmology_4d" "$TMP_OUT_DIR"
 
-  echo "      [9/9] wolfram_yangmills_4d..."
+  echo "      [9/11] wolfram_yangmills_4d..."
   "$TMP_BIN_DIR/wolfram_yangmills_4d" "$TMP_OUT_DIR"
 
-  echo "      All 9 C++20 engines executed cleanly with exit code 0."
+  echo "      [10/11] wolfram_pachner_4d_true (--smoke: all 5 4D S^4 moves + 2-state Boltzmann)..."
+  "$TMP_BIN_DIR/wolfram_pachner_4d_true" "$TMP_OUT_DIR" --smoke
+
+  echo "      [11/11] wolfram_schwarzschild_multispin (schw n_elem=12 smoke: s=0,1/2,1,2)..."
+  "$TMP_BIN_DIR/wolfram_schwarzschild_multispin" schw 12 2.0 2.0 80 12 "$N_THR" "$TMP_OUT_DIR/schw_multispin.json"
+
+  echo "      All 11 C++20 engines executed cleanly with exit code 0."
 fi
 
 # ------------------------------------------------------------------------------

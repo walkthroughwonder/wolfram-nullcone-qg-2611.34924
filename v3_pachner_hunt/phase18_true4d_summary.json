@@ -1,0 +1,50 @@
+{
+  "phase": "Phase 18 (v17.0.0 True-4D Core Edition)",
+  "gates_passed": 18,
+  "gates_total": 18,
+  "all_gates_passed": true,
+  "gates": {
+    "18A_reversibility_300_of_300": true,
+    "18A_local_global_dS_lt_1e12": true,
+    "18A_all_chi4_exact_and_0_bad_tets": true,
+    "18A_2state_symmetry_boltzmann_lt_1pct": true,
+    "18B_all_5_spins_RF3_lt_1pct": true,
+    "18B_sm_plus_gravity_RF3_lt_1pct": true,
+    "18B_sm_plus_gravity_FREE3_lt_1pct": true,
+    "18B_flat_null_snr_gt_1000": true,
+    "18B_shell_weyl_pearson_gt_0p9999": true,
+    "18C_all_5_sectors_exact_index": true,
+    "18C_gw_identity_lt_1e12": true,
+    "18C_gauge_invariance_exact": true,
+    "18C_bpst_zero_mode_pearson_gt_0p97": true,
+    "18D_a0_regge_wheeler_lt_1e15": true,
+    "18D_bcs_qnm_rel_err_lt_1e7": true,
+    "18D_flux_conservation_lt_5e5": true,
+    "18D_schw_and_counterrot_null_lt_1": true,
+    "18D_phase6a_static_teukolsky_spin_invariant": true
+  },
+  "highlights": {
+    "18A_max_local_dS_err": 4.809486143e-13,
+    "18A_2state_boltz_err_pct": 0.727,
+    "18A_chi_N0_peak": 0.103424877,
+    "18A_dS_crumpled_N6400": 3.374826148,
+    "18A_dS_bp_N6400": 1.323712498,
+    "18B_spin_errs_RF3_pct": {
+      "scalar": 0.654,
+      "dirac": 0.817,
+      "vec": 0.199,
+      "maxwell": 0.068,
+      "grav": 0.203
+    },
+    "18B_sm_plus_grav_RF3": 1.531195,
+    "18B_sm_plus_grav_FREE3": 1.544716,
+    "18C_max_gw_err": 9.53015444338235e-13,
+    "18C_pearson_thooft": 0.971012,
+    "18C_pearson_action": 0.99354,
+    "18D_max_bcs_rel_err": 1.6070352568306728e-08,
+    "18D_max_flux_err": 2.1249018734570413e-05,
+    "18D_peak_Z_chi099_pct": 55.5092,
+    "18D_peak_Z_chi09999_pct": 124.4754,
+    "18D_phase6a_spin_inv_diff": 6.284750497798086e-12
+  }
+}
