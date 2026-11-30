@@ -390,11 +390,11 @@ Following line-by-line independent technical audits of `v16.0.0`–`v16.1.2` (fu
 
 ---
 
-## Quick Reproduction (All 17 Phases — One-Command Harness)
+## Quick Reproduction (All 18 Phases — One-Command Harness)
 
 ```bash
 # One-command fast verification: Lean 4.36.0 finite checks (28 theorems, 0 sorry) +
-# compile all 9 C++20 engines + validate all 24 JSON datasets + verify sha256_manifest.txt (read-only)
+# compile all 11 C++20 engines + validate all 33 JSON datasets & 18/18 Phase 18 gates + verify sha256_manifest.txt (read-only)
 bash reproduce_all.sh --verify-fast --clean-lake
 
 # Standalone Lean 4.36.0 audit (zero external dependencies, <2s cold build)
