@@ -1,6 +1,6 @@
-# Reproducibility & Formal Verification Guide (`v17.0.0` — True-4D Core Edition)
+# Reproducibility & Formal Verification Guide (`v17.1.0` — True-4D Core & Specialist-Referee Deep-Audit Edition)
 
-This repository provides a self-contained, audit-hardened reproducibility capsule for *Null-Cone Algebraic Quantum Gravity in the Wolfram Model* (analyzing Venkatesa Chandrasekaran, `arXiv:2611.34924`). For the complete 14-module verified non-circular core table (including Phase 18's four new True-4D modules), `v16.1.0`–`v17.0.0` code/figure/prose audits, explicit retractions, and dimensionality/scope relabeling, see [`AUDIT_AND_ERRATA.md`](AUDIT_AND_ERRATA.md).
+This repository provides a self-contained, audit-hardened reproducibility capsule for *Null-Cone Algebraic Quantum Gravity in the Wolfram Model* (analyzing Venkatesa Chandrasekaran, `arXiv:2611.34924`). For the complete 14-module verified non-circular core table, `v17.1.0` specialist-referee deep verification error budgets (`18A`–`18D`), `v16.1.0`–`v17.0.0` code/figure/prose audits, explicit retractions, and dimensionality/scope relabeling, see [`AUDIT_AND_ERRATA.md`](AUDIT_AND_ERRATA.md).
 
 - **Author:** Edwin Rosero (`edwinrosero@gmail.com`) — interactive research & engineering collaboration with Google Gemini 4
 - **Concept Zenodo DOI (always resolves to latest):** `https://doi.org/10.5281/zenodo.24602840`
@@ -9,7 +9,7 @@ This repository provides a self-contained, audit-hardened reproducibility capsul
 
 ## 1. One-Command Verification (`reproduce_all.sh`)
 
-Run the fast verification harness (~20–35 seconds on a modern laptop) to verify the Lean 4.36.0 finite-check suite (`28/28`), compile all **11 ISO C++20 engines** with `-Wall -Wextra` (zero warnings), validate all **33 archived JSON datasets** plus **18/18 Phase 18 True-4D audit gates**, and **verify** (read-only) every digest in `sha256_manifest.txt`:
+Run the fast verification harness (~20–35 seconds on a modern laptop) to verify the Lean 4.36.0 finite-check suite (`28/28`), compile all **12 ISO C++20 engines** with `-Wall -Wextra` (zero warnings), validate all **38 archived JSON datasets** plus **18/18 Phase 18 True-4D gates** and **`v17.1.0` specialist deep-audit gates** (`18A` 4/5 strict & 5/5 1σ-JK, `18B` 5/5, `18C` 6/6, `18D` 5/5), and **verify** (read-only) every digest in `sha256_manifest.txt`:
 
 ```bash
 bash reproduce_all.sh --verify-fast
@@ -21,13 +21,13 @@ To clean `lean4_proofs/.lake` after verification:
 bash reproduce_all.sh --verify-fast --clean-lake
 ```
 
-To re-execute all **11 compiled C++20 engines** (including Phase 18's `wolfram_pachner_4d_true --smoke` and `wolfram_schwarzschild_multispin`) with validated CLI flags into an isolated temporary output directory:
+To re-execute all **12 compiled C++20 engines** (including Phase 18's `wolfram_pachner_4d_true --smoke`, `wolfram_schwarzschild_multispin`, and `wolfram_pachner_4d_deep_audit --smoke`) with validated CLI flags into an isolated temporary output directory:
 
 ```bash
 bash reproduce_all.sh --full
 ```
 
-To reproduce the four Phase 18 (`v17.0.0`) True-4D Core modules directly from source:
+To reproduce the four Phase 18 (`v17.0.0`) True-4D Core modules and the `v17.1.0` deep specialist-referee audits directly from source:
 
 ```bash
 # Exp 18A: True 4D S^4 Pachner Engine (all 5 moves, 19 runs, ~28 s)
@@ -36,7 +36,7 @@ c++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -pthread v3_pachner_hunt/wolfram_pac
 
 # Exp 18B: Multi-Spin 4D Schwarzschild P2-FEM Richardson Heat Kernel (~3 min total for 4 meshes)
 c++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -pthread v3_pachner_hunt/wolfram_schwarzschild_multispin.cpp -o /tmp/ms4d
-for g in schw flat; do for n in 80 160; do /tmp/ms4d $g $n 2.2 3.0 850 20 16 /tmp/p18_out/exp18b_${g}_n${n}.json; done; done
+for n in 80 160; do /tmp/ms4d schw $n 2.2 3.0 850 20 16 /tmp/p18_out/exp18b_schw_n${n}.json; /tmp/ms4d flat $n 2.2 3.6 850 20 16 /tmp/p18_out/exp18b_flat_n${n}.json; done
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 v3_pachner_hunt/exp18b_multispin_analyze.py /tmp/p18_out
 
 # Exp 18C: 4D Non-Abelian SU(2) BPST Instantons & 4D Overlap Index (~87 s)
@@ -47,6 +47,15 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 v3_pachner_hunt/exp18d_kerr_teu
 
 # Unified 18-Gate Audit & Figure 24 (dark + print)
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 v3_pachner_hunt/phase18_true4d_orchestrator.py v3_pachner_hunt
+
+# v17.1.0 Deep Specialist-Referee Stress Test & Figure 25 (dark + print)
+c++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -pthread v3_pachner_hunt/wolfram_pachner_4d_deep_audit.cpp -o /tmp/p4d_deep
+/tmp/p4d_deep /tmp/p18_deep                                                           # 16 unbinned trajectories (~150 s)
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 v3_pachner_hunt/exp18a_deep_statmech_audit.py /tmp/p18_deep
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 v3_pachner_hunt/exp18b_deep_3mesh_audit.py /tmp/p18_deep
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 v3_pachner_hunt/exp18c_deep_zolotarev_audit.py /tmp/p18_deep
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 v3_pachner_hunt/exp18d_deep_nollert_sn_audit.py /tmp/p18_deep
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 v3_pachner_hunt/phase18_deep_audit_figure.py v3_pachner_hunt
 ```
 
 Maintainer-only manifest regeneration (never run automatically during `--verify-fast`):
@@ -77,7 +86,7 @@ Expected audit verdict:
 
 ## 3. Multi-Threaded C++20 Engine Suite (`v3_pachner_hunt/*.cpp`)
 
-All **11 engines** compile warning-free with any ISO C++20 compiler (`g++ >= 11` or `clang++ >= 14`):
+All **12 engines** compile warning-free with any ISO C++20 compiler (`g++ >= 11` or `clang++ >= 14`):
 
 ```bash
 c++ -O3 -std=c++20 -Wall -Wextra -pthread v3_pachner_hunt/<engine>.cpp -o /tmp/<engine>

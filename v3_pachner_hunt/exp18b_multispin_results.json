@@ -8,12 +8,12 @@
     "N_quad": 20,
     "schw_b_tasks": 4205,
     "schw_f_tasks": 4009,
-    "flat_b_tasks": 4734,
-    "flat_f_tasks": 4538,
+    "flat_b_tasks": 5680,
+    "flat_f_tasks": 5444,
     "elapsed_s_schw_n80": 26.547,
     "elapsed_s_schw_n160": 56.621,
-    "elapsed_s_flat_n80": 31.242,
-    "elapsed_s_flat_n160": 64.987,
+    "elapsed_s_flat_n80": 42.544,
+    "elapsed_s_flat_n160": 85.752,
     "nested_mesh_max_dx": 0.0,
     "nested_mesh_max_dV": 1.000017846308765e-09,
     "t_vals": [
@@ -69,9 +69,9 @@
       "off_horizon_shells_RF_deg3": 0.022687,
       "off_horizon_shells_RF_deg3_err_pct": 2.092,
       "weyl_volume_a0_err_pct": 1.2e-05,
-      "flat_null_a4_raw": 1.0324577546334325e-05,
-      "flat_null_a4_per_V4": 1.287020821695377e-08,
-      "flat_null_snr": 2031.2,
+      "flat_null_a4_raw": 1.0317276244573589e-05,
+      "flat_null_a4_per_V4": 1.2861106704229035e-08,
+      "flat_null_snr": 2032.7,
       "shell_weyl_pearson_r": 0.9999721
     },
     "dirac": {
@@ -101,9 +101,9 @@
       "off_horizon_shells_RF_deg3": -0.075837,
       "off_horizon_shells_RF_deg3_err_pct": 2.495,
       "weyl_volume_a0_err_pct": 1.3e-05,
-      "flat_null_a4_raw": 4.1298967935856815e-05,
-      "flat_null_a4_per_V4": 5.1481652793483034e-08,
-      "flat_null_snr": 1751.3,
+      "flat_null_a4_raw": 4.1275271814340615e-05,
+      "flat_null_a4_per_V4": 5.145211414974879e-08,
+      "flat_null_snr": 1752.3,
       "shell_weyl_pearson_r": 0.9999867
     },
     "vec": {
@@ -133,9 +133,9 @@
       "off_horizon_shells_RF_deg3": -0.242464,
       "off_horizon_shells_RF_deg3_err_pct": 0.81,
       "weyl_volume_a0_err_pct": 1.2e-05,
-      "flat_null_a4_raw": 4.129251827111366e-05,
-      "flat_null_a4_per_V4": 5.147361289763243e-08,
-      "flat_null_snr": 5539.3,
+      "flat_null_a4_raw": 4.126523318433689e-05,
+      "flat_null_a4_per_V4": 5.1439600392378954e-08,
+      "flat_null_snr": 5542.9,
       "shell_weyl_pearson_r": 0.9999996
     },
     "maxwell": {
@@ -165,9 +165,9 @@
       "off_horizon_shells_RF_deg3": -0.287838,
       "off_horizon_shells_RF_deg3_err_pct": 0.364,
       "weyl_volume_a0_err_pct": 1.1e-05,
-      "flat_null_a4_raw": 2.0648186683319722e-05,
-      "flat_null_a4_per_V4": 2.5739209253284024e-08,
-      "flat_null_snr": 13108.8,
+      "flat_null_a4_raw": 2.0635488210437295e-05,
+      "flat_null_a4_per_V4": 2.5723379841446037e-08,
+      "flat_null_snr": 13116.9,
       "shell_weyl_pearson_r": 0.9999995
     },
     "grav": {
@@ -197,9 +197,9 @@
       "off_horizon_shells_RF_deg3": 4.709789,
       "off_horizon_shells_RF_deg3_err_pct": 0.028,
       "weyl_volume_a0_err_pct": 8.9e-05,
-      "flat_null_a4_raw": 2.0648588959190482e-05,
-      "flat_null_a4_per_V4": 2.5739710714403775e-08,
-      "flat_null_snr": 213480.2,
+      "flat_null_a4_raw": 2.0634957338112134e-05,
+      "flat_null_a4_per_V4": 2.572271807709483e-08,
+      "flat_null_snr": 213621.2,
       "shell_weyl_pearson_r": 0.9999999
     }
   },
@@ -222,8 +222,8 @@
       "FREE_deg3_err_pct": 0.602,
       "RF_deg3_t062": 2.349829,
       "RF_deg3_t062_err_pct": 0.243,
-      "flat_null_a4_raw": 1.0324294479595241e-05,
-      "flat_null_snr": 213480.2
+      "flat_null_a4_raw": 1.0317478669056067e-05,
+      "flat_null_snr": 213621.2
     },
     "grav_photon": {
       "label": "Gravity + Photon (IR)",
@@ -243,8 +243,8 @@
       "FREE_deg3_err_pct": 0.677,
       "RF_deg3_t062": 2.205389,
       "RF_deg3_t062_err_pct": 0.259,
-      "flat_null_a4_raw": 2.0648386944665192e-05,
-      "flat_null_snr": 100186.8
+      "flat_null_a4_raw": 2.0635222073857277e-05,
+      "flat_null_snr": 100250.7
     },
     "grav_photon_3nu": {
       "label": "Gravity + Photon + 3 Weyl nu",
@@ -264,8 +264,8 @@
       "FREE_deg3_err_pct": 0.577,
       "RF_deg3_t062": 2.263497,
       "RF_deg3_t062_err_pct": 0.262,
-      "flat_null_a4_raw": -1.0325838968085817e-05,
-      "flat_null_snr": 205595.1
+      "flat_null_a4_raw": -1.0321229789531765e-05,
+      "flat_null_snr": 205686.9
     },
     "full_sm_plus_gravity": {
       "label": "Full Massless SM + Gravity",
@@ -285,8 +285,8 @@
       "FREE_deg3_err_pct": 0.198,
       "RF_deg3_t062": 1.532734,
       "RF_deg3_t062_err_pct": 0.579,
-      "flat_null_a4_raw": -0.0003097508384672956,
-      "flat_null_snr": 4634.8
+      "flat_null_a4_raw": -0.00030958181340632484,
+      "flat_null_snr": 4637.3
     }
   },
   "radial_weyl_profiles": {
@@ -1115,7 +1115,7 @@
     "max_spin_RF_deg3_err_pct": 0.817,
     "max_spin_RF_deg3_t062_err_pct": 0.385,
     "max_spin_FREE_deg3_err_pct": 3.199,
-    "min_flat_null_snr": 1751.3,
+    "min_flat_null_snr": 1752.3,
     "min_shell_weyl_pearson_r": 0.9999721,
     "sm_plus_gravity_RF_deg3_err_pct": 0.679,
     "sm_plus_gravity_FREE_deg3_err_pct": 0.198,

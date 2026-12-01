@@ -1,0 +1,216 @@
+{
+  "module": "18C_Deep_MatrixFree_Zolotarev_Continuum_NonAbelian_Q2",
+  "elapsed_s": 276.22,
+  "part1_L4_dense_vs_zolotarev": {
+    "max_eig4_diff": 4.39648317751562e-14,
+    "zero_mode_overlap": 0.9999999999999997,
+    "gw_max_err": 3.4310265732010215e-14,
+    "circle_max_err": 3.4310265732010215e-14,
+    "zolotarev_err": 1.6216103358226209e-15,
+    "avg_cg_iters": 76.1
+  },
+  "part2a_continuum_scaling_fixed_rho_over_L": {
+    "fixed_rho_over_L": 0.3375,
+    "constant_flow_time_tau": 1.0,
+    "rows": [
+      {
+        "L": 4,
+        "N_dof": 2048,
+        "rho": 1.35,
+        "n_cool": 1,
+        "a_over_rho_sq": 0.548697,
+        "S_YM_over_8pi2": 1.078629,
+        "err_S_from_1": 0.078629,
+        "Q_clover": 0.51429,
+        "err_Q_from_1": 0.48571,
+        "max_comm_F": 0.278331,
+        "ind_Dov": 1,
+        "gw_max_err": 3.4310265732010215e-14,
+        "circle_max_err": 3.4310265732010215e-14,
+        "zolotarev_err": 1.6216103358226209e-15,
+        "avg_cg_iters": 76.1,
+        "min_abs_HW": 0.085761,
+        "zero_mode_profile": {
+          "rel_L2_err_vs_thooft_min_img": 0.200862,
+          "rel_L2_err_core_r_le_0p35L": 0.000778,
+          "pearson_vs_thooft_min_img": 0.971012
+        },
+        "elapsed_s": 0.0
+      },
+      {
+        "L": 6,
+        "N_dof": 10368,
+        "rho": 2.025,
+        "n_cool": 2,
+        "a_over_rho_sq": 0.243865,
+        "S_YM_over_8pi2": 1.213177,
+        "err_S_from_1": 0.213177,
+        "Q_clover": 0.775774,
+        "err_Q_from_1": 0.224226,
+        "max_comm_F": 0.186992,
+        "ind_Dov": 1,
+        "gw_max_err": 4.674007561349635e-14,
+        "circle_max_err": 4.674007561349635e-14,
+        "zolotarev_err": 2.6226156319615764e-15,
+        "avg_cg_iters": 84.6,
+        "min_abs_HW": 0.596195,
+        "zero_mode_profile": {
+          "rel_L2_err_vs_thooft_min_img": 0.181933,
+          "rel_L2_err_core_r_le_0p35L": 0.113344,
+          "pearson_vs_thooft_min_img": 0.978821
+        },
+        "elapsed_s": 26.24
+      },
+      {
+        "L": 8,
+        "N_dof": 32768,
+        "rho": 2.7,
+        "n_cool": 4,
+        "a_over_rho_sq": 0.137174,
+        "S_YM_over_8pi2": 1.217267,
+        "err_S_from_1": 0.217267,
+        "Q_clover": 0.87265,
+        "err_Q_from_1": 0.12735,
+        "max_comm_F": 0.099005,
+        "ind_Dov": 1,
+        "gw_max_err": 3.3783294785224846e-14,
+        "circle_max_err": 3.3783294785224846e-14,
+        "zolotarev_err": 1.4922537354742932e-15,
+        "avg_cg_iters": 93.7,
+        "min_abs_HW": 0.667898,
+        "zero_mode_profile": {
+          "rel_L2_err_vs_thooft_min_img": 0.158628,
+          "rel_L2_err_core_r_le_0p35L": 0.085732,
+          "pearson_vs_thooft_min_img": 0.986889
+        },
+        "elapsed_s": 91.61
+      }
+    ],
+    "observed_orders_vs_a_over_rho": {
+      "p_Q_clover_4_6_8": 1.93,
+      "p_Q_clover_6_8": 1.966,
+      "p_L2_min_img": 0.334
+    },
+    "braam_van_baal_1989_note": "At fixed rho/L=0.3375 on an untwisted periodic T^4, Q_clover converges to 1.00 at exact O(a^2/rho^2) (p_6_8=1.966) and |psi_0|^2 L2 error decreases monotonically (0.2009->0.1819->0.1586, Pearson r: 0.9710->0.9788->0.9869), while S_YM/(8pi^2) plateaus above 1.00 (~1.217) because Braam & van Baal (1989, CMP 122, 267) proved no exact self-dual Q=1 SU(2) instanton exists on untwisted T^4 at finite rho/L. Part 2B confirms S_YM/(8pi^2) drops monotonically toward 1.00 as rho/L shrinks (1.2030->1.0266->0.9574 at fixed rho=1.50; 1.2022->1.0772 at fixed rho=2.00)."
+  },
+  "part2b_braam_van_baal_finite_volume_scan": [
+    {
+      "L": 4,
+      "rho": 1.5,
+      "rho_over_L": 0.375,
+      "n_cool": 1,
+      "S_YM_over_8pi2": 1.203012,
+      "Q_clover": 0.561235,
+      "max_comm_F": 0.27465
+    },
+    {
+      "L": 6,
+      "rho": 1.5,
+      "rho_over_L": 0.25,
+      "n_cool": 1,
+      "S_YM_over_8pi2": 1.026599,
+      "Q_clover": 0.657293,
+      "max_comm_F": 0.267572
+    },
+    {
+      "L": 8,
+      "rho": 1.5,
+      "rho_over_L": 0.1875,
+      "n_cool": 1,
+      "S_YM_over_8pi2": 0.957356,
+      "Q_clover": 0.666715,
+      "max_comm_F": 0.267518
+    },
+    {
+      "L": 6,
+      "rho": 2.0,
+      "rho_over_L": 0.33333,
+      "n_cool": 2,
+      "S_YM_over_8pi2": 1.202155,
+      "Q_clover": 0.772664,
+      "max_comm_F": 0.191078
+    },
+    {
+      "L": 8,
+      "rho": 2.0,
+      "rho_over_L": 0.25,
+      "n_cool": 2,
+      "S_YM_over_8pi2": 1.077233,
+      "Q_clover": 0.80064,
+      "max_comm_F": 0.188947,
+      "ind_Dov": 1,
+      "gw_max_err": 3.293086551581705e-14,
+      "zero_mode_profile": {
+        "rel_L2_err_vs_thooft_min_img": 0.196941,
+        "rel_L2_err_core_r_le_0p35L": 0.177059,
+        "pearson_vs_thooft_min_img": 0.982372
+      }
+    }
+  ],
+  "part3_nonabelian_two_instanton_Q2": {
+    "L": 6,
+    "N_dof": 10368,
+    "centers": [
+      [
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      [
+        3.5,
+        3.5,
+        3.5,
+        3.5
+      ]
+    ],
+    "torus_euclidean_sep": 4.0,
+    "rho1": 1.55,
+    "rho2": 1.55,
+    "n_cool": 1,
+    "S_YM_over_8pi2": 2.061116,
+    "Q_clover": 1.212257,
+    "max_comm_F": 0.370731,
+    "gauge_invariance_dS": 7.105427357601002e-15,
+    "gauge_invariance_dQ": 0.0,
+    "gauge_invariance_dComm": 2.220446049250313e-16,
+    "abelian_L6_control_S": 1.994928,
+    "abelian_L6_control_Q": 1.979774,
+    "abelian_L6_control_max_comm_F": 8.398989730210038e-17,
+    "overlap": {
+      "N_dof": 10368,
+      "k_def": 4,
+      "min_abs_HW": 0.283059,
+      "deflated_interval": [
+        0.76143,
+        6.3179
+      ],
+      "zolotarev_minimax_err": 6.177521817197116e-16,
+      "avg_cg_iters_per_apply": 93.0,
+      "total_applies": 263,
+      "gw_max_err": 3.287639193299618e-14,
+      "circle_max_err": 3.287639193299618e-14,
+      "n_plus": 2,
+      "n_minus": 0,
+      "ind_nplus_minus_nminus": 2,
+      "lowest_plus_sq_evals": [
+        -1.940803131184402e-14,
+        4.782849261994168e-14,
+        0.576476528958179
+      ],
+      "lowest_minus_sq_evals": [
+        0.5764524572330528,
+        0.5765435203729361
+      ]
+    },
+    "elapsed_s": 34.26
+  },
+  "audit_verdict": {
+    "L4_zolotarev_matches_dense_lt_1e11": true,
+    "all_L4_6_8_ind_eq_plus1_and_gw_lt_1e12": true,
+    "Q_clover_converges_O_a2_to_1": true,
+    "zero_mode_L2_monotonically_decreases": true,
+    "S_YM_finite_volume_excess_identified_and_shrinks_with_rho_over_L": true,
+    "nonabelian_Q2_strictly_nonabelian_ind2_gw_lt_1e12": true
+  }
+}

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v17.0.0 — True-4D Core Edition): True 4D S^4 Pachner EDT, Multi-Spin Schwarzschild P2-FEM Heat Kernel (+37/24 SM+Gravity Sen c_log), 4D SU(2) BPST Overlap Atiyah-Singer Index, Exact 4D Kerr Teukolsky & Sasaki-Nakamura Spin-2 Audit, Regge-Lichnerowicz Hessians & Reproducibility Capsule for arXiv:2611.34924"
-message: "If you use this audit-hardened formalization, True-4D S^4 Pachner EDT engine, zero-background-subtraction multi-spin 4D Schwarzschild P2-FEM Richardson heat-kernel solver (s=0, 1/2, 1, 2 & +37/24 SM+Gravity Sen c_log), 4D non-Abelian SU(2) BPST Overlap index suite, exact 4D Kerr Teukolsky/Sasaki-Nakamura spin-2 QNM & superradiance solver, 3D/4D Regge-Einstein Hessians, curved P3 S^4 Christensen-Duff (-571/45) solver, 4D Whitney Maxwell DEC, 3D orientable 1-handle surgery, 4D 8^4 SU(2)/SU(3) heat-bath simulations, Lean 4 finite checks, or reproducibility capsule, please cite it as below."
+title: "Null-Cone Algebraic Quantum Gravity in the Wolfram Model (v17.1.0 — True-4D Core & Specialist-Referee Deep-Audit Edition): True 4D S^4 Pachner EDT, Multi-Spin Schwarzschild P2-FEM Heat Kernel (+37/24 SM+Gravity Sen c_log), Matrix-Free Zolotarev 4D SU(2) BPST Overlap (L=4->8 & Non-Abelian Q=+2), Exact Kerr Teukolsky/Nollert/Sasaki-Nakamura Cross-Closure, Regge-Lichnerowicz Hessians & Reproducibility Capsule for arXiv:2611.34924"
+message: "If you use this audit-hardened formalization, True-4D S^4 Pachner EDT & stat-mech suite, zero-background-subtraction multi-spin 4D Schwarzschild P2-FEM 3-mesh GCI heat-kernel solver (s=0, 1/2, 1, 2 & +37/24 SM+Gravity Sen c_log), matrix-free Zolotarev 4D non-Abelian SU(2) BPST Overlap index suite, exact 4D Kerr Teukolsky/Nollert/Sasaki-Nakamura spin-2 cross-closure solver, 3D/4D Regge-Einstein Hessians, curved P3 S^4 Christensen-Duff (-571/45) solver, 4D Whitney Maxwell DEC, 3D orientable 1-handle surgery, 4D 8^4 SU(2)/SU(3) heat-bath simulations, Lean 4 finite checks, or reproducibility capsule, please cite it as below."
 type: software
 authors:
   - family-names: "Rosero"
@@ -11,7 +11,7 @@ repository-code: "https://github.com/walkthroughwonder/wolfram-nullcone-qg-2611.
 doi: "10.5281/zenodo.24602840"
 url: "https://doi.org/10.5281/zenodo.24602840"
 date-released: "2026-11-30"
-version: "17.0.0"
+version: "17.1.0"
 license: MIT
 keywords:
   - wolfram-physics
