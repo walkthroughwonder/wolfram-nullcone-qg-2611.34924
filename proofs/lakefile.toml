@@ -1,0 +1,10 @@
+name = "pachner4dCert"
+version = "0.1.0"
+defaultTargets = ["Pachner4D", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "Pachner4D"
+
+[[lean_exe]]
+name = "VerifyAxioms"
+root = "VerifyAxioms"
