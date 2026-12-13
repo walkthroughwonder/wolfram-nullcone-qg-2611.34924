@@ -4,27 +4,33 @@
 // Untrusted C++20 4D Simplicial Pachner Engine + Lean 4 Witness Emitter.
 //
 // Based directly on `v3_pachner_hunt/wolfram_pachner_4d_true.cpp`, this binary:
-//   1. Reads `specifications/pachner_4d_s4.spec.json`
+//   1. Reads and validates `specifications/pachner_4d_s4.spec.json`
+//      (seed_manifold, seed_vertices, expected_seed_f_vector, expected_chi4,
+//      required_move_kinds, trace_steps, rng_seed, action_params)
 //   2. Starts from S^4 = boundary(Delta^5) (6 pentachora, chi_4 = +2)
-//   3. Executes a live trajectory exercising ALL FIVE 4D Pachner bistellar moves
-//      (1,5), (2,4), (3,3), (4,2), (5,1), auditing local vs global Regge Delta_S
-//      to < 1e-12 at every step
+//   3. Executes an ergodic move-coverage trajectory (unconditional acceptance
+//      of proposed PL-manifold moves, NOT Metropolis-Hastings EDT) exercising
+//      ALL FIVE 4D Pachner bistellar moves (1,5), (2,4), (3,3), (4,2), (5,1),
+//      auditing local vs global Regge Delta_S to < 1e-12 in float64 at runtime
 //   4. Encodes every executed move into its exact unified 6-vertex dDelta^5
 //      witness `{ cluster := (a0..a5), m0..m5 }`
 //   5. Emits:
 //        - `specifications/live_s4_trace.cert.json`
 //        - `proofs/Pachner4D/Traces/LiveS4Trace.lean`
-//        - `proofs/VerifyAxioms.lean`
+//      (`proofs/VerifyAxioms.lean` is maintained separately as the kernel audit.)
 //
-// Trust boundary: NOTHING in this C++20 binary is trusted for topological
-// correctness or bi-unitarity. Every emitted move is verified independently
-// by the zero-dependency Lean 4.36.0 kernel in `proofs/Pachner4D/`.
+// Trust boundary: NOTHING in this C++20 binary is trusted for PL-manifold move
+// legality, closed-4-pseudomanifold closure, f-vector/chi_4/Dehn-Sommerville
+// invariance, or microscopic bi-unitarity. Every emitted move is verified
+// independently by the zero-dependency Lean 4.36.0 kernel in `proofs/Pachner4D/`.
+// Floating-point Regge Delta_S consistency is checked in C++20 float64 only.
 //
 // Build: c++ -O3 -std=c++20 -Wall -Wextra pachner_4d_certifier.cpp -o pachner_4d_certifier
 // ============================================================================
 
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -509,7 +515,7 @@ public:
     }
 };
 
-// Minimal numeric value extractor from flat/nested spec JSON
+// Minimal JSON extractors for flat/nested spec fields
 double extract_json_number(const std::string &src, const std::string &key, double def_val) {
     std::string pat = "\"" + key + "\"";
     auto pos = src.find(pat);
@@ -523,6 +529,61 @@ double extract_json_number(const std::string &src, const std::string &key, doubl
     } catch (...) {
         return def_val;
     }
+}
+
+std::string extract_json_string(const std::string &src, const std::string &key, const std::string &def_val) {
+    std::string pat = "\"" + key + "\"";
+    auto pos = src.find(pat);
+    if (pos == std::string::npos) return def_val;
+    pos = src.find(':', pos + pat.size());
+    if (pos == std::string::npos) return def_val;
+    auto q1 = src.find('"', pos + 1);
+    if (q1 == std::string::npos) return def_val;
+    auto q2 = src.find('"', q1 + 1);
+    if (q2 == std::string::npos) return def_val;
+    return src.substr(q1 + 1, q2 - q1 - 1);
+}
+
+std::vector<int> extract_json_int_array(const std::string &src, const std::string &key) {
+    std::vector<int> out;
+    std::string pat = "\"" + key + "\"";
+    auto pos = src.find(pat);
+    if (pos == std::string::npos) return out;
+    auto b1 = src.find('[', pos + pat.size());
+    auto b2 = (b1 == std::string::npos) ? std::string::npos : src.find(']', b1 + 1);
+    if (b1 == std::string::npos || b2 == std::string::npos) return out;
+    std::string inner = src.substr(b1 + 1, b2 - b1 - 1);
+    size_t i = 0;
+    while (i < inner.size()) {
+        while (i < inner.size() && !(std::isdigit(static_cast<unsigned char>(inner[i])) || inner[i] == '-')) i++;
+        if (i >= inner.size()) break;
+        size_t j = i;
+        if (inner[j] == '-') j++;
+        while (j < inner.size() && std::isdigit(static_cast<unsigned char>(inner[j]))) j++;
+        out.push_back(std::stoi(inner.substr(i, j - i)));
+        i = j;
+    }
+    return out;
+}
+
+std::vector<std::string> extract_json_string_array(const std::string &src, const std::string &key) {
+    std::vector<std::string> out;
+    std::string pat = "\"" + key + "\"";
+    auto pos = src.find(pat);
+    if (pos == std::string::npos) return out;
+    auto b1 = src.find('[', pos + pat.size());
+    auto b2 = (b1 == std::string::npos) ? std::string::npos : src.find(']', b1 + 1);
+    if (b1 == std::string::npos || b2 == std::string::npos) return out;
+    size_t i = b1 + 1;
+    while (i < b2) {
+        auto q1 = src.find('"', i);
+        if (q1 == std::string::npos || q1 >= b2) break;
+        auto q2 = src.find('"', q1 + 1);
+        if (q2 == std::string::npos || q2 >= b2) break;
+        out.push_back(src.substr(q1 + 1, q2 - q1 - 1));
+        i = q2 + 1;
+    }
+    return out;
 }
 
 } // namespace
@@ -546,6 +607,21 @@ int main(int argc, char **argv) {
     ss << sf.rdbuf();
     std::string spec_src = ss.str();
 
+    std::string seed_manifold = extract_json_string(spec_src, "seed_manifold", "S4_boundary_Delta5");
+    if (seed_manifold != "S4_boundary_Delta5") {
+        std::cerr << "FATAL: Unsupported seed_manifold in spec: " << seed_manifold
+                  << " (expected S4_boundary_Delta5)\n";
+        return 1;
+    }
+    std::vector<int> seed_verts = extract_json_int_array(spec_src, "seed_vertices");
+    if (!seed_verts.empty() && seed_verts != std::vector<int>({0, 1, 2, 3, 4, 5})) {
+        std::cerr << "FATAL: Unsupported seed_vertices in spec (expected [0,1,2,3,4,5])\n";
+        return 1;
+    }
+    std::vector<int> expected_f = extract_json_int_array(spec_src, "expected_seed_f_vector");
+    int expected_chi4 = static_cast<int>(extract_json_number(spec_src, "expected_chi4", 2));
+    std::vector<std::string> required_kinds = extract_json_string_array(spec_src, "required_move_kinds");
+
     int target_steps = static_cast<int>(extract_json_number(spec_src, "trace_steps", 24));
     uint64_t rng_seed = static_cast<uint64_t>(extract_json_number(spec_src, "rng_seed", 261134924));
     ActionParams ap{};
@@ -556,6 +632,19 @@ int main(int argc, char **argv) {
 
     std::mt19937_64 rng(rng_seed);
     Manifold4D M;
+
+    // Validate seed invariants against spec
+    if (!expected_f.empty()) {
+        std::vector<int> actual_f = {M.N0(), M.N1(), M.N2(), M.N3(), M.N4()};
+        if (actual_f != expected_f) {
+            std::cerr << "FATAL: Seed f-vector mismatch against spec!\n";
+            return 1;
+        }
+    }
+    if (M.chi4() != expected_chi4) {
+        std::cerr << "FATAL: Seed chi_4=" << M.chi4() << " != expected_chi4=" << expected_chi4 << "\n";
+        return 1;
+    }
     std::vector<MoveWitness> trace;
     double max_ds_err = 0.0;
 
@@ -623,6 +712,11 @@ int main(int argc, char **argv) {
             return 1;
         }
         MoveWitness mw = M.apply_and_record(pl, ap);
+        if (mw.chi4_after != expected_chi4) {
+            std::cerr << "FATAL: Step " << step << " broke chi_4=" << mw.chi4_after
+                      << " (expected " << expected_chi4 << ")\n";
+            return 1;
+        }
         max_ds_err = std::max(max_ds_err, mw.delta_s_err);
         if (mw.kind == "1-5") counts[0]++;
         else if (mw.kind == "2-4") counts[1]++;
@@ -630,6 +724,18 @@ int main(int argc, char **argv) {
         else if (mw.kind == "4-2") counts[3]++;
         else if (mw.kind == "5-1") counts[4]++;
         trace.push_back(mw);
+    }
+
+    // Validate required_move_kinds from spec
+    const std::array<std::string, 5> kind_names = {"1-5", "2-4", "3-3", "4-2", "5-1"};
+    for (const auto &rk : required_kinds) {
+        int idx = -1;
+        for (int k = 0; k < 5; ++k) if (kind_names[k] == rk) idx = k;
+        if (idx < 0 || counts[idx] <= 0) {
+            std::cerr << "FATAL: Spec required_move_kinds \"" << rk
+                      << "\" was not satisfied (count=" << (idx < 0 ? -1 : counts[idx]) << ")\n";
+            return 1;
+        }
     }
 
     // Write structured JSON certificate

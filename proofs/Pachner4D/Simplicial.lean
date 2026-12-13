@@ -522,6 +522,16 @@ theorem foldUnique_eq_sortDedup {α : Type} [DecidableEq α] [LinOrd α] (xs : L
   · have hz2 : z ∉ dedupSorted (sortBy LinOrd.le xs) := fun h => hz (hiff.mpr h)
     simp [List.Nodup.count hnd1, List.Nodup.count hnd2, hz, hz2]
 
+theorem mem_foldUnique {α : Type} [DecidableEq α] [LinOrd α] (xs : List α) (z : α) :
+    z ∈ foldUnique xs ↔ z ∈ xs := by
+  unfold foldUnique
+  have h := (foldl_insertUnique_inv xs [] trivial List.nodup_nil).2.2 z
+  simpa using h
+
+theorem foldUnique_nodup {α : Type} [DecidableEq α] [LinOrd α] (xs : List α) :
+    (foldUnique xs).Nodup :=
+  (foldl_insertUnique_inv xs [] trivial List.nodup_nil).2.1
+
 def uniqueVerts (K : Complex4D) : List Nat  := foldUnique (K.flatMap pentVerts)
 def uniqueEdges (K : Complex4D) : List Edge := foldUnique (K.flatMap pentEdges)
 def uniqueTris  (K : Complex4D) : List Tri  := foldUnique (K.flatMap pentTris)
