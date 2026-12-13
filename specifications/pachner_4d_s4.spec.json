@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "name": "s4_pachner_4d_live_trace",
+  "seed_manifold": "S4_boundary_Delta5",
+  "seed_vertices": [0, 1, 2, 3, 4, 5],
+  "expected_seed_f_vector": [6, 15, 20, 15, 6],
+  "expected_chi4": 2,
+  "required_move_kinds": ["1-5", "2-4", "3-3", "4-2", "5-1"],
+  "trace_steps": 24,
+  "rng_seed": 261134924,
+  "action_params": {
+    "kappa2": 1.25,
+    "kappa4": 2.40,
+    "beta_r2": 0.15,
+    "beta_meas": 0.10
+  }
+}
