@@ -18,13 +18,13 @@ root = pathlib.Path(sys.argv[1])
 patterns = [
     ("sorry", re.compile(r"\bsorry\b")),
     ("admit", re.compile(r"\badmit\b")),
-    ("axiom", re.compile(r"^\s*axiom\b")),
+    ("axiom", re.compile(r"\baxiom\b")),
     ("native_decide", re.compile(r"\bnative_decide\b")),
-    ("unsafe", re.compile(r"^\s*unsafe\b")),
-    ("partial", re.compile(r"^\s*partial\b")),
+    ("unsafe", re.compile(r"\bunsafe\b")),
+    ("partial", re.compile(r"\bpartial\b")),
     ("implemented_by", re.compile(r"implemented_by")),
     ("extern", re.compile(r"@\[[^\]]*extern")),
-    ("opaque", re.compile(r"^\s*opaque\b")),
+    ("opaque", re.compile(r"\bopaque\b")),
 ]
 hits = []
 for p in sorted(root.rglob("*.lean")):
@@ -74,14 +74,26 @@ import os, re, sys
 
 expected_min = int(sys.argv[1])
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-lines = [l.strip() for l in os.environ["AUDIT_DUMP"].splitlines() if l.strip()]
+
+# Re-join Lean pretty-printer line wraps (each #print axioms entry starts with a single quote `'`)
+records = []
+for raw in os.environ["AUDIT_DUMP"].splitlines():
+    s = raw.strip()
+    if not s:
+        continue
+    if s.startswith("'") or s.startswith("warning:") or s.startswith("error:"):
+        records.append(s)
+    elif records:
+        records[-1] += " " + s
+    else:
+        records.append(s)
 
 thm_count = 0
 bad = []
 rx_deps = re.compile(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$")
 rx_none = re.compile(r"^'([^']+)' does not depend on any axioms$")
 
-for line in lines:
+for line in records:
     if line.startswith("warning:") or line.startswith("error:"):
         bad.append(f"Lean diagnostic: {line}")
         continue

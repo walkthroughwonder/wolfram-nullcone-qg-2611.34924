@@ -21,7 +21,7 @@
     1. `cluster6_tet_incidence`: every 3-simplex appears in 0 or 2 pentachora of `∂Δ⁵(c)`.
     2. `pachner_preserves_closed_pseudomanifold`: every legal 4D move preserves `IsClosed4Pseudomanifold`.
     3. `pachner_biunitary`: every legal 4D move satisfies `applyPachner K' m.dual = some K`.
-    4. `pachner_preserves_fVector_chi4_and_ds`: every legal 4D move satisfies exact `fVector`
+    4. `pachner_preserves_chi4_and_ds`: every legal 4D move satisfies exact `fVector`
        transition equations, preserves `χ₄`, preserves `dsTri`, and preserves `dsTet`.
     5. `pachner_trace_sound_and_biunitary`: arbitrary multi-step trajectories preserve
        closed 4-pseudomanifoldness, `χ₄`, `dsTri`, `dsTet`, and satisfy exact reverse-dual round-trip.
